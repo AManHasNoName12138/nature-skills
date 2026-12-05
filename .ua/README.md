@@ -1,6 +1,6 @@
 # Nature Skills 知识图谱
 
-图谱覆盖 24 个科研技能和共享支持包 `nature-shared`。每个技能都有可定位的入口。沿着清单可以查到它会加载哪些规则，再沿调用和测试关系找到实际执行或验证这些规则的代码。[完整图谱](knowledge-graph.json) · [分析所用源码](https://github.com/AManHasNoName12138/nature-skills/tree/3f036d8db022eadd1efb3058a432d69a3f3debad)
+图谱覆盖 24 个科研技能和共享支持包 `nature-shared`。每个技能都有可定位的入口。沿着清单可以查到它会加载哪些规则，再沿调用和测试关系找到实际执行或验证这些规则的代码。[新成员入门指南](../docs/UA_ONBOARDING.md) · [完整图谱](knowledge-graph.json) · [分析所用源码](https://github.com/AManHasNoName12138/nature-skills/tree/3f036d8db022eadd1efb3058a432d69a3f3debad)
 
 ## 按科研任务浏览
 

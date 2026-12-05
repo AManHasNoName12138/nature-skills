@@ -1,0 +1,4117 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-05T04:51:55Z",
+  "files": {
+    ".agents/plugins/marketplace.json": {
+      "overview": "把仓库根目录登记为本地插件来源，将 Nature Skills 列入 Research 类别并声明安装与认证策略。",
+      "sections": []
+    },
+    ".codex-plugin/plugin.json": {
+      "overview": "这份插件声明把 Nature Skills 作为可发现的 Codex 插件登记起来。第 19 行把插件级元数据衔接到实际保存各科研技能的目录。",
+      "sections": [
+        {
+          "title": "确认插件身份",
+          "lineRange": [
+            2,
+            18
+          ],
+          "explanation": "名称、版本、作者、仓库和许可证共同描述这个插件的身份。关键词覆盖文献、写作、引用与科研绘图，可与首页的技能范围相互对照。",
+          "tourOrder": 1
+        },
+        {
+          "title": "找到技能目录",
+          "lineRange": [
+            19,
+            30
+          ],
+          "explanation": "skills 字段统一指向 ./skills/，因此同一插件可以暴露多个技能目录。其后的 interface 字段给出界面分类和概览，具体工作流要继续到相应 SKILL.md 查看。",
+          "tourOrder": 1
+        },
+        {
+          "title": "从示例请求开始",
+          "lineRange": [
+            31,
+            36
+          ],
+          "explanation": "defaultPrompt 给出三种可作为对话起点的英文请求。第三项把文献整理与引文工作流放进一个任务，读者可沿导览下一步查看检索工具怎样承接它。",
+          "tourOrder": 1
+        }
+      ]
+    },
+    ".gitattributes": {
+      "overview": "指示 Git 将 Markdown 作为文本处理，并在各操作系统上统一使用 LF 行尾。",
+      "sections": []
+    },
+    ".github/requirements-ci.txt": {
+      "overview": "为 GitHub Actions 安装的 Python 依赖锁定版本，供内容契约、技能工具与元数据检查共同使用。",
+      "sections": []
+    },
+    ".github/workflows/test-content-contracts.yml": {
+      "overview": "在相关变更或手动运行时安装受约束的 Python 绘图及测试依赖，运行 scripts/tests 中的内容和脚本回归用例。",
+      "sections": []
+    },
+    ".github/workflows/test-paper-trans.yml": {
+      "overview": "在 Ubuntu 和 Windows 的 Python 3.12 环境执行逐页翻译工具的离线测试，覆盖任务状态、评审与 PDF 交付。",
+      "sections": []
+    },
+    ".github/workflows/test-skill-tooling.yml": {
+      "overview": "分别组织 Python 技能工具、跨平台 Image2PPT 核心、Bun 下载器及 Shell 同步器测试，覆盖不同运行环境和安装漂移。",
+      "sections": []
+    },
+    ".github/workflows/update-star-history.yml": {
+      "overview": "定时或手动重新生成 Star 历史图。数据有变时，由 GitHub Actions 提交图表、缓存和双语 README 的新引用。",
+      "sections": []
+    },
+    ".github/workflows/validate-readme-mirror.yml": {
+      "overview": "在技能介绍或镜像检查器变更时执行双语 README 一致性验证，核对链接、标题结构与共享包说明。",
+      "sections": []
+    },
+    ".github/workflows/validate-repository.yml": {
+      "overview": "这个 GitHub Actions 工作流把仓库元数据、参考目录和趋势图的检查串成一项持续集成任务。沿着 run 字段可以找到实际执行的本地脚本。",
+      "sections": [
+        {
+          "title": "匹配触发路径",
+          "lineRange": [
+            3,
+            33
+          ],
+          "explanation": "拉取请求只要涉及技能目录、双语 README、指定检查脚本或本工作流便可能触发。推送事件还要求分支是 main，因此只改图谱文件的学习分支提交不满足这里的路径条件。",
+          "tourOrder": 9
+        },
+        {
+          "title": "执行仓库检查",
+          "lineRange": [
+            35,
+            51
+          ],
+          "explanation": "任务使用只读仓库权限，在 Ubuntu 运行器上检出代码并准备 Python 3.11。随后运行 python3 scripts/validate-repository.py，对应导览下一份源文件。",
+          "tourOrder": 9
+        },
+        {
+          "title": "验证生成内容",
+          "lineRange": [
+            53,
+            59
+          ],
+          "explanation": "单元测试单独检查趋势图渲染。最后重新运行参考目录生成器，并用 git diff --exit-code 检查生成结果与提交内容是否一致。",
+          "tourOrder": 9
+        }
+      ]
+    },
+    ".github/workflows/validate-skill-index.yml": {
+      "overview": "对技能目录及索引文件的变更运行校验，确认双语入口列出的技能、顺序和链接与实际目录相符。",
+      "sections": []
+    },
+    ".github/workflows/validate-skill-metadata.yml": {
+      "overview": "安装 PyYAML 后运行技能元数据校验器和专门的回归测试，覆盖清单、入口文档与 Codex 界面配置。",
+      "sections": []
+    },
+    ".github/workflows/validate-workflows.yml": {
+      "overview": "调用工作流静态检查器及其回归测试，核对本地脚本路径触发条件和外部 Actions 的版本固定方式。",
+      "sections": []
+    },
+    "RDA-results/RDA_shading_600dpi.tiff": {
+      "overview": "保存遮阴实验探索性 RDA 排序图的 600 dpi、RGB、LZW 无损压缩栅格交付版。",
+      "sections": []
+    },
+    "RDA-results/README.md": {
+      "overview": "这个实例保存遮阴试验现有的冗余分析图件与结果表。阅读顺序可以从处理与区组的关系开始，再判断哪些已报告的模型数值支持探索性描述。",
+      "sections": [
+        {
+          "title": "辨认交付版本",
+          "lineRange": [
+            3,
+            14
+          ],
+          "explanation": "同一排序图分别有 PNG 预览、可编辑 PDF 和 600 dpi TIFF。统计工作簿、原分析脚本和五项交付物的校验和，使读者能找到用于说明结果的版本。",
+          "tourOrder": 4
+        },
+        {
+          "title": "区分样本与区组",
+          "lineRange": [
+            16,
+            20
+          ],
+          "explanation": "三个种植垄各含五种处理，共 15 个独立样地。现有记录只能确认这个设计，不能按样本编号后缀补回地块与垄的对应。因而当前排序用于探索，正式的区组置换 P 值记为不可用。",
+          "tourOrder": 4
+        },
+        {
+          "title": "读懂方差分母",
+          "lineRange": [
+            22,
+            30
+          ],
+          "explanation": "表中的 29.8923% 和 3.7242% 分别指两条排序轴占全部标准化响应方差的比例，模型还单独报告 R² 和校正 R²。图覆盖 15 个样地和 14 个植物响应，保留的环境变量是光照强度与土温。",
+          "tourOrder": 4
+        },
+        {
+          "title": "确认公开材料范围",
+          "lineRange": [
+            32,
+            38
+          ],
+          "explanation": "公开的工作簿去除了含逐条原始值的异常标记页，并保留其余统计表的数值。分析脚本引用私有输入工作簿及可选区组映射，复算时需要另外提供这些原始条件。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "RDA-results/SHA256SUMS.txt": {
+      "overview": "登记排序图的三个格式、统计工作簿和 R 源码共五项交付物的 SHA-256 校验和。",
+      "sections": []
+    },
+    "RDA-results/analysis.R": {
+      "overview": "从私有原始工作簿整理遮阴实验数据，保留光照和土温作解释变量，拟合 RDA、检查敏感性并导出排序图。区组映射决定能否计算正式置换检验。",
+      "sections": []
+    },
+    "RDA-results/statistics.xlsx": {
+      "overview": "保存可分享的排序特征值、相关矩阵、交叉验证、变量选择和推断状态等统计汇总，交付副本已移除含逐条原始值的异常标记页。",
+      "sections": []
+    },
+    "README.md": {
+      "overview": "中文首页把科研任务、可安装单元和代码目录联系起来。第一次阅读时，可以从一个具体交付物出发，再到技能索引找到对应的入口与支持材料。",
+      "sections": [
+        {
+          "title": "按交付物选入口",
+          "lineRange": [
+            127,
+            142
+          ],
+          "explanation": "从表中的一组对照开始读：双语读本和中文组会幻灯片都可以从同一篇 PDF 开始，但各自交付的文件不同。明确目标产物后，再到索引查看对应技能的输入要求。",
+          "tourOrder": 1
+        },
+        {
+          "title": "识别共享依赖",
+          "lineRange": [
+            144,
+            172
+          ],
+          "explanation": "每个顶层技能目录都是一个安装单元。示例中单装 Reader 要一并选取 nature-shared，原因是读本流程还要访问共享术语材料。",
+          "tourOrder": 1
+        },
+        {
+          "title": "沿索引进入技能",
+          "lineRange": [
+            483,
+            512
+          ],
+          "explanation": "索引每行同时给出技能状态、用途、触发词和详情页。查找一个名称后，沿详情页对照实际输入和交付物。表头之前说明了共享包没有单独计入这 24 个工作流。",
+          "tourOrder": 1
+        },
+        {
+          "title": "分清目录职责",
+          "lineRange": [
+            516,
+            545
+          ],
+          "explanation": "目录树给出了从用户说明到执行规范的路径。读者可先用 README 查用法，再查 SKILL.md 的调度步骤，遇到具体场景时才进入 manifest、static 或 references。",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "README_EN.md": {
+      "overview": "面向英文读者介绍各平台安装方式、科研任务示例和 24 项可触发技能，并通过索引链接到各包的英文说明。",
+      "sections": []
+    },
+    "assets/star-history-data.json": {
+      "overview": "按日期缓存上游项目每日新增的 GitHub Star 数量，为增量生成累计趋势图提供基线。",
+      "sections": []
+    },
+    "docs/nature-paper-card-tutorial.md": {
+      "overview": "用中文展示从论文或不完整来源生成 16 节精读卡的流程，说明怎样检查证据定位、方法解释、结论边界与后续想法。",
+      "sections": []
+    },
+    "docs/nature-paper-card-tutorial_EN.md": {
+      "overview": "为英文读者演示 Paper Card 的输入和审阅步骤，解释完整论文与摘要级材料如何影响证据范围。",
+      "sections": []
+    },
+    "docs/open-source-agent-frameworks.md": {
+      "overview": "说明 OpenClaw、OpenCode 和 Hermes 如何发现完整技能目录，保留共享依赖，并选择一组能先运行的科研技能。",
+      "sections": []
+    },
+    "docs/open-source-agent-frameworks_EN.md": {
+      "overview": "提供英文版 OpenClaw、OpenCode 与 Hermes 接入示例，说明本地仓库、技能发现目录及共享引用之间的关系。",
+      "sections": []
+    },
+    "docs/skill-scope-smoke-evaluation.md": {
+      "overview": "记录五个技能上下文对六个合成科研请求的实际响应，展示论文问答、局部修改、写作与离线引文转换的处理范围。",
+      "sections": []
+    },
+    "index.html": {
+      "overview": "提供支持中英文切换的静态项目网站，展示科研工作流、技能条目与安装命令，供访问者浏览和复制。",
+      "sections": []
+    },
+    "pr-body-readme-mirror.md": {
+      "overview": "汇总引入双语技能 README 校验器的变更动机、检查项和本地验证结果，供拉取请求说明使用。",
+      "sections": []
+    },
+    "pr-body-skill-index.md": {
+      "overview": "记录索引校验器如何比对公开技能目录、双语索引顺序和链接，以及对共享包的计数规则。",
+      "sections": []
+    },
+    "pr-body-workflow.md": {
+      "overview": "说明技能元数据检查如何接入 GitHub Actions，并列出声明文件、清单路径和 README 计数的验证范围。",
+      "sections": []
+    },
+    "scripts/autoupdate-skills.sh": {
+      "overview": "按安装目标分别加锁和保存检查时间，快进本地仓库并校验已安装副本，发现上游更新或本地漂移时调用同步脚本修复。",
+      "sections": []
+    },
+    "scripts/generate-star-history.py": {
+      "overview": "用 GitHub GraphQL 游标分页收集 Star 时间，结合每日计数缓存生成累计 SVG 图和带版本的 README 图片路径。",
+      "sections": []
+    },
+    "scripts/tests/test-autoupdate-dest-tilde.sh": {
+      "overview": "用隔离的主目录和伪造的 Git 环境，验证自动更新器向安装器传递展开后的波浪号目标目录。",
+      "sections": []
+    },
+    "scripts/tests/test-autoupdate-state-isolation.sh": {
+      "overview": "在多个目标和并发更新场景中测试状态隔离、失败重试及锁处理，避免某一安装目标阻碍另一目标。",
+      "sections": []
+    },
+    "scripts/tests/test-update-codex-skills-dest-tilde.sh": {
+      "overview": "将带波浪号的路径作为 --dest 参数传给安装器，验证技能安装在临时用户目录下。",
+      "sections": []
+    },
+    "scripts/tests/test-update-codex-skills-safety.sh": {
+      "overview": "在临时目录验证过期清单清理、越界路径与符号链接处理以及失败回滚，使安装器只操作受管技能。",
+      "sections": []
+    },
+    "scripts/tests/test_academic_search_openalex_key.py": {
+      "overview": "模拟 OpenAlex 请求，核对密钥从参数或环境读取、Bearer 头传递、无密钥请求以及限流提示。",
+      "sections": []
+    },
+    "scripts/tests/test_academic_search_work_byline.py": {
+      "overview": "用离线数据验证 OpenAlex 结果优先保留发表署名与作者顺序，并覆盖缺失署名回退、人数限制和重排。",
+      "sections": []
+    },
+    "scripts/tests/test_discussion_argument_language.py": {
+      "overview": "检查共享 Discussion 指南是否将论断、情态词、局限和未来工作与证据绑定，以及写作和润色入口是否引用该指南。",
+      "sections": []
+    },
+    "scripts/tests/test_generate_star_history.py": {
+      "overview": "用模拟响应覆盖 GraphQL 分页和重试、增量 Star 缓存、SVG 坐标与终点标记、数据异常和 README 图片版本更新。",
+      "sections": []
+    },
+    "scripts/tests/test_main_text_discipline.py": {
+      "overview": "检查写作、润色和返修流程对正文结果放置、避免重复和保留必要报告信息的共同要求。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_abstract_guidance.py": {
+      "overview": "验证共享摘要指南及写作、润色分支将核心发现与证据联系起来，并对数值使用和文体来源保持限定。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_ai_graphical_abstract.py": {
+      "overview": "检查图形摘要指南对消息设计、来源标记、人工负责与期刊政策的说明，并验证入口、清单和评估样例能引导到该流程。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_collision_audit.py": {
+      "overview": "使用几何对象与真实 PDF 验证文字相交、裁切和诊断覆盖图，并核对 Python 与 R 出图流程是否调用碰撞审计。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_multipanel_evidence.py": {
+      "overview": "核查组合图指南是否以一个图级论点组织不同证据面板，并检查相关说明、共享 Results 指南和评估样例的连接。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_openrouter_errors.py": {
+      "overview": "模拟 OpenRouter 请求超时、连接重置和图像下载失败，检验生成脚本能返回可读错误信息。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_panel_alignment.py": {
+      "overview": "对规则网格、跨行面板、不等宽与手工坐标布局做几何回归，验证 Matplotlib 最终测量及 Python、R 的对齐门槛。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_pdf_text_audit.py": {
+      "overview": "构造小型 PDF 测试有效文字尺寸的矩阵缩放计算，并验证碰撞审计会拒绝非 PDF 输入。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_script_regressions.py": {
+      "overview": "检查绘图模板路径中的点、英寸与毫米换算、R 赋值语法、后端配置类型和无效布局输入。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_svg_audit.py": {
+      "overview": "生成最小 SVG 样本，检验字号继承、视框和变换缩放、边界裁切、外部引用与不受支持的文档。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_introduction_guidance.py": {
+      "overview": "验证引言指南从背景收束到具体问题，并将写作和润色分支连接到与 Results、Discussion 一致的问题框架。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_results_discussion_guidance.py": {
+      "overview": "检查共享指南是否说明结果的证据递进和讨论的综合作用，并确认各期刊入口及章节片段一致引用这些要求。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_social_science.py": {
+      "overview": "验证社会科学技能入口、清单与九个参考文件，并检查证据状态分类、禁止杜撰和论断强度约束。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_submission_requirements.py": {
+      "overview": "核对旗舰 Nature 投稿规则在写作、图注、统计、AI 披露、伦理与数据可用性技能间的引用和适用阶段。",
+      "sections": []
+    },
+    "scripts/tests/test_nmi_submission_requirements.py": {
+      "overview": "检查 Nature Machine Intelligence 专属的文章类型、投稿材料、图表和数据政策在共享文档、各技能及英汉说明中一致呈现。",
+      "sections": []
+    },
+    "scripts/tests/test_paper2ppt_group_bounds.py": {
+      "overview": "用合成幻灯片 XML 检查组合形状的平移、缩放、旋转和翻转，验证质量审计能识别真实的越界对象。",
+      "sections": []
+    },
+    "scripts/tests/test_update_reference_tocs.py": {
+      "overview": "覆盖 GitHub 标题锚点中的标点、连字符、重名及行内标记，并确认生成目录时忽略围栏内标题。",
+      "sections": []
+    },
+    "scripts/tests/test_validate_skill_metadata.py": {
+      "overview": "用临时技能描述与 Codex YAML 样本验证元数据字段、提示词、引号和共享包禁用隐式调用的处理。",
+      "sections": []
+    },
+    "scripts/tests/test_validate_workflows.py": {
+      "overview": "构造 Actions 配置验证器用例，检查外部 Action 接受完整提交哈希、拒绝可变标签，并允许本地 Action。",
+      "sections": []
+    },
+    "scripts/update-codex-skills.sh": {
+      "overview": "将技能目录和共享包按清单安装到指定位置。支持仅校验、查出多余或缺失文件，并在同步失败时回滚受管内容。",
+      "sections": []
+    },
+    "scripts/update-reference-tocs.py": {
+      "overview": "为超过长度阈值的技能参考文档生成基于二级标题的目录，保留 GitHub 锚点规则并忽略代码围栏中的伪标题。",
+      "sections": []
+    },
+    "scripts/validate-readme-mirror.py": {
+      "overview": "比对每个技能中英文 README 的标题数、文首标题和语言切换链接，并检查共享包的定位说明。",
+      "sections": []
+    },
+    "scripts/validate-readmes.py": {
+      "overview": "联查双语根 README 中的徽章和索引行数，并核对每个技能包都提供两份语言说明与 manifest.yaml。",
+      "sections": []
+    },
+    "scripts/validate-repository.py": {
+      "overview": "这一 Python 工具用标准库检查科研技能仓库的发布结构。它把各类问题收集成带路径的报告，让本地和 CI 可以共用同一个入口。",
+      "sections": [
+        {
+          "title": "区分共享包和公开技能",
+          "lineRange": [
+            19,
+            46
+          ],
+          "explanation": "脚本从自身位置定位仓库和中英文 README，并将 nature-shared 排除在公开技能索引的期望集合之外。ValidationError 保存路径和原因，输出时把仓库内绝对路径转换成相对路径。",
+          "tourOrder": 9
+        },
+        {
+          "title": "校验目录与配置",
+          "lineRange": [
+            49,
+            73
+          ],
+          "explanation": "每个技能必须具备入口、双语 README 和 manifest.yaml 四个文件。结构化配置检查递归读取技能目录中的 JSON 和 TOML，以标准库解析器报告具体语法问题。",
+          "tourOrder": 9
+        },
+        {
+          "title": "检查长文目录",
+          "lineRange": [
+            76,
+            93
+          ],
+          "explanation": "对于 references 下超过 100 行的 Markdown，脚本查找前 40 行是否具有认可的目录标题。这样较长的指南可从文件开头导航。",
+          "tourOrder": 9
+        },
+        {
+          "title": "比对索引和徽章",
+          "lineRange": [
+            96,
+            134
+          ],
+          "explanation": "脚本用实际公开技能目录计算徽章数量，也比较双语 README 的链接集合以发现遗漏和多余项。随后核查列出的技能目录确实包含可打开的 README.md。",
+          "tourOrder": 9
+        },
+        {
+          "title": "汇总检查状态",
+          "lineRange": [
+            137,
+            163
+          ],
+          "explanation": "主函数运行目录、配置和导航检查，再分别验证两个顶层 README。遇到错误时一次性列出具体路径并返回 1，全部通过时报告检查过的目录数并返回 0。",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "scripts/validate-skill-index.py": {
+      "overview": "按 skills/ 的目录比对双语 README 的技能索引与链接，逐项检查两种语言顺序和公开技能计数。",
+      "sections": []
+    },
+    "scripts/validate-skill-metadata.py": {
+      "overview": "校验 SKILL.md 的 YAML 头、Codex 界面字段、共享包调用设置及 manifest.yaml 引用的实际文件路径。",
+      "sections": []
+    },
+    "scripts/validate-workflows.py": {
+      "overview": "读取 GitHub Actions 的 run 与 uses 配置，要求本地脚本受相应事件的路径过滤覆盖，并检查第三方 Action 的提交固定值。",
+      "sections": []
+    },
+    "skills/nature-academic-search/README.md": {
+      "overview": "中文指南演示跨来源检索、标识符查询和引用影响审计，说明 MCP 服务与 OpenAlex 脚本的使用条件。",
+      "sections": []
+    },
+    "skills/nature-academic-search/README_EN.md": {
+      "overview": "英文指南演示跨来源检索、标识符查询和引用影响审计，说明 MCP 服务与 OpenAlex 脚本的使用条件。",
+      "sections": []
+    },
+    "skills/nature-academic-search/SKILL.md": {
+      "overview": "检索技能先把自然语言请求归入一个或多个工作流，再按清单选用工具与参考。这个入口同时区分了本地转换和需要联网核实的任务。",
+      "sections": [
+        {
+          "title": "判断是否需要检索",
+          "lineRange": [
+            10,
+            24
+          ],
+          "explanation": "完整引文记录的离线转换可以直接使用文件管理流程。涉及查找或核验时才读工具清单和分层检索规则，从而明确数据源和故障处理方式。",
+          "tourOrder": 2
+        },
+        {
+          "title": "把请求拆成工作流",
+          "lineRange": [
+            26,
+            41
+          ],
+          "explanation": "入口列出多源检索、引文核验、MeSH 策略、引文文件、文献管理和严格他引六种路径。遇到“查文章并导出引文”可以相继加载两个对应片段。",
+          "tourOrder": 2
+        },
+        {
+          "title": "追到具体数据源",
+          "lineRange": [
+            43,
+            55
+          ],
+          "explanation": "先按核心规则挑选 MCP 工具和回退来源，再执行片段中的步骤。去重、解析和格式转换按任务补充。某个工具失败要记录具体失败并继续可用来源，读者可在服务代码中看到对应的错误汇总。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "skills/nature-academic-search/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记学术检索技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-academic-search/config/mcp-snippet.json": {
+      "overview": "给出通过 uv 启动学术检索 MCP 服务的客户端配置示例。",
+      "sections": []
+    },
+    "skills/nature-academic-search/config/settings-snippet.json": {
+      "overview": "将 academic-search 列入客户端启用的项目 MCP 服务。",
+      "sections": []
+    },
+    "skills/nature-academic-search/config/triggers-academic-search.toml": {
+      "overview": "列出文献检索、引文核对、格式导出等请求的中英文触发表达。",
+      "sections": []
+    },
+    "skills/nature-academic-search/install.sh": {
+      "overview": "安装检索依赖与 MCP 服务，准备 Claude Code 的技能目录和启动配置。",
+      "sections": []
+    },
+    "skills/nature-academic-search/manifest.yaml": {
+      "overview": "按工作流装配共享工具说明、来源路由、检索规范和六套操作指南。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/README.md": {
+      "overview": "列出 MCP 服务暴露的工具、数据来源、配置项和检索调用示例。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/academic_search_server.py": {
+      "overview": "这里将文献数据源包装成 FastMCP 工具。沿 search_papers 追到并发分发函数，可看到每个来源的成功记录、错误以及返回计数是怎样产生的。",
+      "sections": [
+        {
+          "title": "识别来源与标识符",
+          "lineRange": [
+            25,
+            80
+          ],
+          "explanation": "服务启动时为 Crossref、PubMed、arXiv、Scopus 和 ScienceDirect 各准备一个适配器实例。辅助函数按格式识别 DOI、PMID 或 arXiv 编号，并给成功与失败结果提供统一 JSON 表达。",
+          "tourOrder": 2
+        },
+        {
+          "title": "并发汇集来源",
+          "lineRange": [
+            87,
+            156
+          ],
+          "explanation": "_search_all 为选中的来源创建任务，同时保存来源顺序。gather 保留各项异常，使代码能够用这一顺序把单个服务的失败写进 errors，同时将其他成功的结果汇入列表。",
+          "tourOrder": 2
+        },
+        {
+          "title": "打开搜索工具",
+          "lineRange": [
+            163,
+            212
+          ],
+          "explanation": "@mcp.tool() 把 search_papers 暴露给客户端。考察查询词、来源与条数参数如何经过检查再交给分发层，就能区分服务端收到的参数与各来源真正执行的调用。",
+          "tourOrder": 2
+        },
+        {
+          "title": "核对一篇论文",
+          "lineRange": [
+            454,
+            498
+          ],
+          "explanation": "get_paper_by_id 先识别标识符，再选择 Crossref 的 DOI、PubMed 的 PMID 或 arXiv 的取数函数。一个数据源报错时，工具返回带来源信息的错误，调用方据此决定是否换路。",
+          "tourOrder": 2
+        },
+        {
+          "title": "生成引用格式",
+          "lineRange": [
+            501,
+            555
+          ],
+          "explanation": "get_citation 直接向 Crossref 请求 DOI 的格式化引文。对于 PMID 或 arXiv 编号，它先取元数据，再交由本地格式化函数组成引用。",
+          "tourOrder": 2
+        },
+        {
+          "title": "注册受控词查询",
+          "lineRange": [
+            613,
+            651
+          ],
+          "explanation": "lookup_mesh 将词条交给 PubMed 适配器查询，返回主题词匹配信息。文件末尾以 stdio 启动 MCP 服务，前面的工具装饰器在同一个进程内生效。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "skills/nature-academic-search/mcp-server/config.toml": {
+      "overview": "为 PubMed、Crossref、arXiv 等上游服务及默认检索行为提供配置值。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/requirements.txt": {
+      "overview": "约束 MCP、HTTP 请求、XML 处理和 Elsevier 数据源客户端的 Python 依赖。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/__init__.py": {
+      "overview": "标识 MCP 服务器用于容纳各学术数据源适配器的 Python 包。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/arxiv.py": {
+      "overview": "查询 arXiv Atom 接口，处理分类和时间过滤，把预印本记录转换为统一的文献字段。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/crossref.py": {
+      "overview": "从 Crossref 检索作品、按 DOI 取得详情和格式化引文，并保留来源明确的预印本版本关系。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/elsevier_common.py": {
+      "overview": "为 Scopus 和 ScienceDirect 共用的 pybliometrics 客户端初始化配置、整理记录，并转换日期和多值字段。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/pubmed.py": {
+      "overview": "通过 NCBI E-utilities 检索 PubMed、解析文章 XML、按 PMID 获取记录并查询 MeSH 主题词。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/sciencedirect.py": {
+      "overview": "使用 pybliometrics 查询 ScienceDirect 文章及其书目元数据，将结果整理成可序列化的记录。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/sources/scopus.py": {
+      "overview": "封装 Scopus 的文献、摘要、作者、机构、期刊、引文概览与 PlumX 指标查询并统一返回字段。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/__init__.py": {
+      "overview": "将学术检索服务的回归用例声明为可导入的 Python 测试包。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_arxiv_error_entries.py": {
+      "overview": "构造 Atom 响应验证 arXiv 错误条目会从论文结果排除，并保留正常记录。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_citation_errors.py": {
+      "overview": "以模拟响应核对未知 DOI 的错误报告及出版年份缺失时的引文显示。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_crossref_version_relations.py": {
+      "overview": "验证 Crossref 明示的预印本版本关系、目标 DOI 去重顺序和异常关系字段的处理。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_elsevier_live.py": {
+      "overview": "运行 Scopus 和 ScienceDirect 实时接口检查，并验证默认检索与显式选择 Elsevier 来源的区别。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_format_converter_hardening.py": {
+      "overview": "检查格式转换器的目标主机限制与导出路径边界，覆盖 PubMed、Crossref 和 arXiv 下载。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_mcp_tools.py": {
+      "overview": "验证 MCP 的 search_papers 工具会将默认来源与显式要求的 Elsevier 来源正确分派。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_pubmed_parsing.py": {
+      "overview": "用 XML 样例检验嵌套题名、PMCID 去重及冲突处理，并保护 DOI 与既有字段的输出。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_scopus_empty_result.py": {
+      "overview": "用空响应与真实记录验证 Scopus 结果解析，避免产生虚构文献。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_script_converters.py": {
+      "overview": "覆盖独立转换脚本的网络入口、RIS 文本清洗、MEDLINE 作者格式和重试边界。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/tests/test_sources.py": {
+      "overview": "以模拟数据验证 Crossref、PubMed、MeSH 和 arXiv 搜索接口及 DOI、PMID、arXiv 标识符判定。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/utils/__init__.py": {
+      "overview": "标识检索服务共用的配置、异常与日志工具包。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/utils/config.py": {
+      "overview": "从 TOML 与环境变量装载来源配置，向检索适配器提供超时、联系邮箱及结果数限制。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/utils/errors.py": {
+      "overview": "定义检索服务、上游数据源、超时和配置错误的异常类型。",
+      "sections": []
+    },
+    "skills/nature-academic-search/mcp-server/utils/logging.py": {
+      "overview": "配置检索服务的日志输出，将日志记录序列化为 JSON。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/citation-parser.md": {
+      "overview": "按输入格式提取文献标识符，通过解析优先级核对引文并对结果标注状态。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/dedup-engine.md": {
+      "overview": "规定跨库结果以 DOI 为主键，以题名和第一作者为备选键，并说明合并字段时的取舍。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/pubmed-28344011.bib": {
+      "overview": "展示 PMID 28344011 对应的 BibTeX 样例，便于对照文献字段转换。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/pubmed-28344011.nbib": {
+      "overview": "保留 PMID 28344011 的 MEDLINE 标签记录，供对照原始字段和导出格式。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/pubmed-28344011.ris": {
+      "overview": "展示 PMID 28344011 转换后的 RIS 记录，便于与 MEDLINE、BibTeX 版本核查。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/ris-bibtex-format.md": {
+      "overview": "对照 RIS、BibTeX 和 EndNote Tagged 的作者、标识符及出版字段，说明文本清洗规则。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/search-strategy.md": {
+      "overview": "汇总检索式构造、来源选择、去重和结果排序方法。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/source-tiers.md": {
+      "overview": "按可靠性和用途为学术数据源分级，规定来源不可用时的替代路径。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf1-multi-source-search.md": {
+      "overview": "把主题拆成检索式，分派到合适来源并整理、去重多库结果。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf2-citation-verification.md": {
+      "overview": "解析已有参考文献，按标识符和题名核查记录，并标注匹配状态或差异。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf3-mesh-strategy.md": {
+      "overview": "从主题词层级及自由词构建布尔查询式，在 PubMed 试检索并回报命中数量和代表文献。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf4-citation-file-mgmt.md": {
+      "overview": "规定 refs.txt 的批量输入格式与引用文件处理步骤，说明解析或导出失败的处理方式。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf5-reference-mgmt.md": {
+      "overview": "覆盖相关文献查找、BibTeX 生成、标识符转换、引文格式化及获取全文入口。",
+      "sections": []
+    },
+    "skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md": {
+      "overview": "界定自引、合作者引与严格他引，核对引用者身份及证据，并规范影响力审计表格。",
+      "sections": []
+    },
+    "skills/nature-academic-search/scripts/academic_search.py": {
+      "overview": "以标准库访问 OpenAlex，支持关键词、作者与 ORCID 消歧，为无 MCP 的环境提供检索入口。",
+      "sections": []
+    },
+    "skills/nature-academic-search/scripts/converters.py": {
+      "overview": "将 MEDLINE、Crossref JSON 和 arXiv Atom 记录转换为 RIS、BibTeX 或 EndNote Tagged。",
+      "sections": []
+    },
+    "skills/nature-academic-search/scripts/format-converter.py": {
+      "overview": "按标识符或输入文件取得书目记录，调用转换模块批量生成所选格式的引用文件。",
+      "sections": []
+    },
+    "skills/nature-academic-search/scripts/preflight.py": {
+      "overview": "探测配置的检索端点，汇总可达性、耗时和失败信息。",
+      "sections": []
+    },
+    "skills/nature-academic-search/static/core/routing-and-ops.md": {
+      "overview": "依据任务选择检索来源，给出运行环境、备用入口和错误处理约定。",
+      "sections": []
+    },
+    "skills/nature-academic-search/static/core/tools.md": {
+      "overview": "汇总 MCP 检索工具与可复用的引文解析、去重和格式转换模块。",
+      "sections": []
+    },
+    "skills/nature-citation/README.md": {
+      "overview": "中文指南说明如何为手稿逐条寻找支持论断的 Nature、Science、Cell 系列文献，以及如何检查导出记录的作者信息。",
+      "sections": []
+    },
+    "skills/nature-citation/README_EN.md": {
+      "overview": "英文指南说明如何为手稿逐条寻找支持论断的 Nature、Science、Cell 系列文献，以及如何检查导出记录的作者信息。",
+      "sections": []
+    },
+    "skills/nature-citation/SKILL.md": {
+      "overview": "把手稿拆成可引用的论断，按期刊范围检索候选文献，评估证据强度，并导出论断映射与引文管理器文件。",
+      "sections": []
+    },
+    "skills/nature-citation/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记引文匹配技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-citation/data/npj-journals.json": {
+      "overview": "列举已知 npj 期刊题名，为 Nature 期刊范围判定提供可核对的清单。",
+      "sections": []
+    },
+    "skills/nature-citation/evals/evals.json": {
+      "overview": "收录论断分段、期刊范围筛选及引文交付的评估请求和期望结果。",
+      "sections": []
+    },
+    "skills/nature-citation/manifest.yaml": {
+      "overview": "列出必读的论断匹配流程及按需加载的期刊范围、检索策略、引文格式和脚本说明。",
+      "sections": []
+    },
+    "skills/nature-citation/references/journal-scope.md": {
+      "overview": "界定 Nature、Science、Cell 期刊家族与仅旗舰刊选项，并说明名单的公开来源。",
+      "sections": []
+    },
+    "skills/nature-citation/references/ris-endnote.md": {
+      "overview": "说明 RIS、EndNote Tagged 与 Zotero RDF 的字段映射、作者完整性检查及导入操作。",
+      "sections": []
+    },
+    "skills/nature-citation/references/script-usage.md": {
+      "overview": "说明检索导出脚本的参数、长文分批策略和不完整作者元数据的修复。",
+      "sections": []
+    },
+    "skills/nature-citation/references/search-strategy.md": {
+      "overview": "把手稿论断转成可检索的概念，按支持程度分级并记录证据出处。",
+      "sections": []
+    },
+    "skills/nature-citation/scripts/nature_citation.py": {
+      "overview": "对手稿分段并检索 Crossref、PubMed 候选记录，按期刊及作者完整性筛选，生成论断映射、报告和引文导出文件。",
+      "sections": []
+    },
+    "skills/nature-citation/static/core/chinese-mode.md": {
+      "overview": "规定面向中文用户时如何表述引用建议、处理输入并保留原文献字段。",
+      "sections": []
+    },
+    "skills/nature-citation/static/core/principles.md": {
+      "overview": "规定默认期刊范围、证据来源层级和引文选择原则。",
+      "sections": []
+    },
+    "skills/nature-citation/static/core/workflow.md": {
+      "overview": "串联稳定编号分段、候选检索、支持度评估、引文导出与最终报告。",
+      "sections": []
+    },
+    "skills/nature-citation/tests/test_author_exports.py": {
+      "overview": "验证作者顺序、姓名后缀、团体作者、PubMed 补全与多种不完整元数据对引文导出的影响。",
+      "sections": []
+    },
+    "skills/nature-citation/tests/test_journal_scope.py": {
+      "overview": "核对品牌前缀、已知期刊名、空白字符及其他家族记录的期刊范围判定。",
+      "sections": []
+    },
+    "skills/nature-data/README.md": {
+      "overview": "用示例请求说明作者需要提供哪些数据、访问条件与仓储信息，以及投稿时可获得的英文声明和核查表。",
+      "sections": []
+    },
+    "skills/nature-data/README_EN.md": {
+      "overview": "面向英文读者。用示例请求说明作者需要提供哪些数据、访问条件与仓储信息，以及投稿时可获得的英文声明和核查表。",
+      "sections": []
+    },
+    "skills/nature-data/SKILL.md": {
+      "overview": "按数据集和访问条件起草 Data Availability 声明，检查仓储标识符、访问限制及 FAIR 元数据。",
+      "sections": []
+    },
+    "skills/nature-data/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记数据可用性的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-data/manifest.yaml": {
+      "overview": "列出始终加载的立场及流程，并按目标期刊、仓储选择、中英文表达和 FAIR 检查加载相应参考。",
+      "sections": []
+    },
+    "skills/nature-data/references/chinese-author-alignment.md": {
+      "overview": "对照中英文数据共享术语，列出双语信息收集问题和含糊的“可向作者索取”表述的改写方式。",
+      "sections": []
+    },
+    "skills/nature-data/references/fair-metadata-checklist.md": {
+      "overview": "用 FAIR 与 DataCite 字段核对数据集的标识、许可、版本及来源，附数据集 README 模板。",
+      "sections": []
+    },
+    "skills/nature-data/references/nature-article-requirements.md": {
+      "overview": "整理旗舰刊 Nature 对数据、代码、材料的声明位置、强制存储和审稿人访问的分阶段要求。",
+      "sections": []
+    },
+    "skills/nature-data/references/policy-principles.md": {
+      "overview": "用支持论文结论的最小数据集划定共享范围，区分公开、受控、第三方等访问渠道并提示提交检查。",
+      "sections": []
+    },
+    "skills/nature-data/references/repository-and-identifiers.md": {
+      "overview": "按数据类型和访问条件选择仓储，用 DOI 或 accession 等持久标识编写数据集引用并核查记录。",
+      "sections": []
+    },
+    "skills/nature-data/references/source-basis.md": {
+      "overview": "把共享政策、标识符及元数据方面的规则映射到期刊、资助机构和数据标准等来源，供维护时回查。",
+      "sections": []
+    },
+    "skills/nature-data/references/statement-patterns.md": {
+      "overview": "按单个或多个公开数据集、复用资料、受限访问等情形提供可填入真实标识和获取路径的声明样式。",
+      "sections": []
+    },
+    "skills/nature-data/static/core/chinese-mode.md": {
+      "overview": "规定如何接收中文资料、对齐术语，并交付可供投稿的英文声明和待作者确认的中文问题。",
+      "sections": []
+    },
+    "skills/nature-data/static/core/stance.md": {
+      "overview": "规定数据与结论可追溯的默认立场和政策来源优先级，用于处理共享范围及例外。",
+      "sections": []
+    },
+    "skills/nature-data/static/core/workflow.md": {
+      "overview": "从数据清单、访问分类和仓储标识出发，规定声明草稿、正式引用、FAIR 检查及待确认项的交付顺序。",
+      "sections": []
+    },
+    "skills/nature-downloader/.gitattributes": {
+      "overview": "为文档、脚本、配置和 TSV 资产统一 Git 文本换行约定。",
+      "sections": []
+    },
+    "skills/nature-downloader/README.md": {
+      "overview": "中文指南说明如何选择正文与补充材料、设置机构资源入口和出版商凭据，并核查下载清单及待处理状态。",
+      "sections": []
+    },
+    "skills/nature-downloader/README_EN.md": {
+      "overview": "英文指南说明如何选择正文与补充材料、设置机构资源入口和出版商凭据，并核查下载清单及待处理状态。",
+      "sections": []
+    },
+    "skills/nature-downloader/SKILL.md": {
+      "overview": "按论文语言、出版商、开放获取状态和机构授权条件选择全文获取途径，将正文、可选补充材料与获取记录一并交付。",
+      "sections": []
+    },
+    "skills/nature-downloader/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记全文获取技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-downloader/data/publishers.json": {
+      "overview": "登记支持的出版商、配置入口与所需凭据字段，供出版商配置流程读取。",
+      "sections": []
+    },
+    "skills/nature-downloader/data/school.schema.json": {
+      "overview": "定义机构授权入口、学校信息及相关访问配置的 JSON Schema。",
+      "sections": []
+    },
+    "skills/nature-downloader/data/schools.yaml": {
+      "overview": "预留机构预设清单，随发行版提供空模板，供本地配置使用。",
+      "sections": []
+    },
+    "skills/nature-downloader/docs/nature-downloader-reference-research-2026-07-15.md": {
+      "overview": "记录 CNKI 与开放获取下载实现的对照研究及重构设计取舍。",
+      "sections": []
+    },
+    "skills/nature-downloader/docs/superpowers/plans/2026-06-21-nature-downloader-merge.md": {
+      "overview": "记录将文献下载组件合并为 Nature Downloader 的任务划分和验收安排。",
+      "sections": []
+    },
+    "skills/nature-downloader/examples/carsi-retry-template.tsv": {
+      "overview": "提供机构授权重试工作表，记录论文、失败阶段、当前地址、下一步及备注。",
+      "sections": []
+    },
+    "skills/nature-downloader/examples/manifest-template.tsv": {
+      "overview": "演示逐篇登记正文、补充材料、来源、保存位置和状态的下载清单。",
+      "sections": []
+    },
+    "skills/nature-downloader/examples/publisher-verification-template.tsv": {
+      "overview": "为出版商访问核验提供逐条记录来源、当前状态和后续动作的模板。",
+      "sections": []
+    },
+    "skills/nature-downloader/manifest.yaml": {
+      "overview": "整理全文获取的入口、机构浏览器操作和交付核验资料，注明各份参考资料的加载条件。",
+      "sections": []
+    },
+    "skills/nature-downloader/references/delivery-verification-and-failures.md": {
+      "overview": "规定正文与补充材料的命名、验证、Zotero 交接和失败状态记录。",
+      "sections": []
+    },
+    "skills/nature-downloader/references/institutional-browser-workflow.md": {
+      "overview": "说明机构授权浏览器访问的适用情形、认证交接和出版商页面核验。",
+      "sections": []
+    },
+    "skills/nature-downloader/requirements.txt": {
+      "overview": "登记 PDF 文本读取与机构配置校验所需的 Python 软件包。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/batch_download.mjs": {
+      "overview": "按 DOI、题名或链接分派正文与可选补充材料的访问任务，并汇总每篇论文的下载状态和清单。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/browser_pdf_downloader.mjs": {
+      "overview": "提供通过浏览器页面取得文献 PDF 的命令行入口，接收目标页面和输出参数。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/cdp_open_url.mjs": {
+      "overview": "通过现有浏览器调试代理打开指定页面，以便用户继续机构访问流程。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/configure_credentials.py": {
+      "overview": "通过命令行维护和校验出版商服务凭据及联系邮箱，显示配置时遮蔽敏感值。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/configure_school.py": {
+      "overview": "提供从资源入口推断、查看或保存学校配置及运行连接自检的命令行子命令。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/extract_pdf_text.py": {
+      "overview": "使用 pdfplumber 或 pypdf 提取已获取 PDF 的文字，并处理终端中文编码。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/anti-bot.mjs": {
+      "overview": "处理出版商页面返回的验证挑战状态，记录尝试结果和需要用户介入的情形。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/cdp-utils.mjs": {
+      "overview": "封装浏览器调试代理的健康检查、页面导航、标签页生命周期和页面状态读取。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/cnki.mjs": {
+      "overview": "处理 CNKI 题名检索、正文候选和补充材料获取，规范保存名称并记录机构访问状态。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/credentials.mjs": {
+      "overview": "独立保存各出版商凭据，限制文件权限，并生成可展示的脱敏配置。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/direct-download.mjs": {
+      "overview": "从直接响应整理文献正文，用安全文件名和冲突处理保存结果。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/manifest.mjs": {
+      "overview": "清理敏感字段后写出文献路由、正文状态和补充材料选择等交付记录。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/metadata.mjs": {
+      "overview": "规范 DOI，按 DOI 或题名查询 Crossref，并将工作记录转换成路由所需的文献元数据。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/open-access-provider.mjs": {
+      "overview": "协调 PMC 与 Unpaywall 等开放获取来源，按许可及可用性核定正文候选并记录结果。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/open-access.mjs": {
+      "overview": "解析 arXiv Atom、PMC 和 Unpaywall 记录，统一标识符、题名与开放获取候选。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/pdf-utils.mjs": {
+      "overview": "辨认 PDF、HTML 等响应类型，支持缓冲或流式传输并完整写入目标文件。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/provider-registry.mjs": {
+      "overview": "给出出版商标识到服务描述的映射，供下载路由查找支持的出版商。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/provider-utils.mjs": {
+      "overview": "根据响应内容判断正文格式，区分授权失败、无正文和可交付的出版商响应。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/publisher-providers.mjs": {
+      "overview": "按出版商构建已授权的接口请求，校验响应、保存可用正文并返回脱敏结果。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/routing.mjs": {
+      "overview": "根据论文语言、出版商、凭据、直链和补充材料选项决定合适的获取路线。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/school-config.mjs": {
+      "overview": "读取本地机构配置，为浏览器流程提供资源发现入口及学校摘要。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/settings.mjs": {
+      "overview": "定位并装载本地下载器设置，对缺失设置使用默认值。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/status-codes.mjs": {
+      "overview": "统一下载成功、页面访问受限和用户授权交接的状态，兼容既有状态名称。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/lib/wos-supporting-information.mjs": {
+      "overview": "定位 Web of Science 对应文献及补充材料链接，用可追溯的文件名保存附件和记录。",
+      "sections": []
+    },
+    "skills/nature-downloader/scripts/retry_elsevier_api.mjs": {
+      "overview": "将指定 DOI 交给 Elsevier 接口重试流程，输出本次正文请求的结果。",
+      "sections": []
+    },
+    "skills/nature-downloader/src/config.py": {
+      "overview": "使用 Schema 校验并读取、备份、保存机构配置，为其他组件提供学校与认证信息。",
+      "sections": []
+    },
+    "skills/nature-downloader/src/health_check.py": {
+      "overview": "对配置的机构入口进行连通性自检，缓存结果并给出故障排查提示。",
+      "sections": []
+    },
+    "skills/nature-downloader/src/schools_loader.py": {
+      "overview": "加载用户维护的学校预设，提供校名列表与模糊匹配，并兼容缺少 PyYAML 的环境。",
+      "sections": []
+    },
+    "skills/nature-downloader/src/validators.py": {
+      "overview": "分别校验学校名称、数据库清单、SSO 域名、CARSI 和 EZproxy 入口。",
+      "sections": []
+    },
+    "skills/nature-downloader/src/wizard.py": {
+      "overview": "将机构入口识别、访问方式选择、连通性自检和配置保存组织为交互式向导。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/python/test_config_credentials.py": {
+      "overview": "验证命令行从标准输入接收和保存凭据时不会将密钥回显。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/python/test_config_wizard.py": {
+      "overview": "覆盖机构入口推断、预设为空、配置写入与 CNKI 入口更新等向导和 CLI 行为。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/python/test_credential_validation.py": {
+      "overview": "验证凭据校验器区分成功、授权错误和网络故障，检查缺失凭据及日志脱敏。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/python/test_springer_services.py": {
+      "overview": "验证 Springer 标识与服务授权彼此独立，各项配置和校验只使用对应凭据。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/batch-cli.test.mjs": {
+      "overview": "覆盖批量下载的补充材料选择、出版商回退决定、题名输入和命令行校验。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/cnki.test.mjs": {
+      "overview": "核对中文题名识别、CNKI 链接处理、正文格式筛选、命名及补充材料路径。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/credentials.test.mjs": {
+      "overview": "验证本地凭据独立存放、权限受限且对外展示脱敏。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/direct-download-collision.test.mjs": {
+      "overview": "验证同名异文保留为不同文件、重复内容复用既有文件，并核查临时文件清理。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/generic-package.test.mjs": {
+      "overview": "检查发行包未携带本地身份、学校预设和私密配置。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/manifest.test.mjs": {
+      "overview": "验证交付清单记录路由及补充材料选择，并从记录中剔除敏感信息。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/metadata.test.mjs": {
+      "overview": "验证 Crossref 工作记录能被规范为下载器使用的单篇文献实体。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/open-access-provider.test.mjs": {
+      "overview": "验证 PMC 与 Unpaywall 的查找优先级、许可证据和开放获取状态分类。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/open-access.test.mjs": {
+      "overview": "核对 arXiv 标识符与精确题名匹配，验证 PMC、Unpaywall 和预印本的候选解析。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/pdf-utils-atomic-write.test.mjs": {
+      "overview": "检验分块传输完成才发布目标文件，截断或中途失败时保留原文件。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/provider-utils.test.mjs": {
+      "overview": "用多种正文格式、登录页面及错误响应验证内容判型和出版商失败分类。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/publisher-providers.test.mjs": {
+      "overview": "覆盖授权出版商的正文请求、输出格式验证、结果脱敏及失败处理。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/routing.test.mjs": {
+      "overview": "核对中文文献与 CNKI、直链、开放获取及出版商接口之间的分流规则。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/school-config.test.mjs": {
+      "overview": "检验配置目录覆盖、缺失配置和默认文献发现入口的回退。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/springer-services.test.mjs": {
+      "overview": "验证 Springer 元数据、开放获取与全文服务的独立授权及各自的请求路由。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/status-codes.test.mjs": {
+      "overview": "将典型机构认证和出版商页面映射到等待用户交接等标准状态。",
+      "sections": []
+    },
+    "skills/nature-downloader/tests/unit/wos-supporting-information.test.mjs": {
+      "overview": "覆盖 Web of Science 补充材料选择、精确题名匹配、附件识别及保存目录。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/README.md": {
+      "overview": "通过示例请求说明如何提供原始材料、指定项目命名和索引习惯，以及如何使用标准日志与附件清单。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/README_EN.md": {
+      "overview": "面向英文读者。通过示例请求说明如何提供原始材料、指定项目命名和索引习惯，以及如何使用标准日志与附件清单。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/SKILL.md": {
+      "overview": "把文字、照片、语音或表格整理成带实验编号、样品批次、原始附件和异常标记的结构化日志。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记实验记录的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/manifest.yaml": {
+      "overview": "按任务选取实验索引、异常与设备追踪模板，并按实验类型加载腐蚀、电化学或热稳定性样例。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/references/example-electrochemical.md": {
+      "overview": "用虚构的循环伏安记录演示电极、参比、电位窗口和原始材料怎样归入同一实验日志。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/references/example-log.md": {
+      "overview": "用虚构的材料腐蚀浸泡实验示范样品、盐批次、温度历程、结果和异常怎样关联。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/references/example-thermal-stability.md": {
+      "overview": "用虚构的热稳定性实验示范时间温度程序、炉具和冷凝产物记录的组织方式。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/templates/anomaly-log.md": {
+      "overview": "记录偏离预期的现象、影响和处置，并用实验编号关联原始日志。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/templates/equipment-tracking.md": {
+      "overview": "以表格维护设备、坩埚和试剂台账，使耗材或仪器的使用可以回溯到实验。",
+      "sections": []
+    },
+    "skills/nature-experiment-log/templates/experiment-index.md": {
+      "overview": "按日期、类型、样品和状态维护实验日志索引，支持从总表定位单次记录。",
+      "sections": []
+    },
+    "skills/nature-figure/README.md": {
+      "overview": "说明如何提供数据、目标图和输出格式，展示示例预览，以及从后端选择到图件质检的步骤。",
+      "sections": []
+    },
+    "skills/nature-figure/README_EN.md": {
+      "overview": "面向英文读者。说明如何提供数据、目标图和输出格式，展示示例预览，以及从后端选择到图件质检的步骤。",
+      "sections": []
+    },
+    "skills/nature-figure/SKILL.md": {
+      "overview": "本文把科学结论、绘图后端与最终文件检查串联在一起。沿着多面板数据图的路径阅读，可以找到脚本预检、渲染时对齐与最终 PDF 碰撞审查这三类检查各自在何时起作用。",
+      "sections": [
+        {
+          "title": "识别图件类型",
+          "lineRange": [
+            16,
+            41
+          ],
+          "explanation": "图形摘要和可编辑矢量示意图有独立的简报及审查路径。只有需要把观测值绘成图或拼装数据面板时，才进入下面的 Python 或 R 选择流程。",
+          "tourOrder": 5
+        },
+        {
+          "title": "确认实际绘图后端",
+          "lineRange": [
+            43,
+            67
+          ],
+          "explanation": "入口先读制图约定，再按当前要求、已有源文件、任务中已确定的选择和保存的偏好判断后端。确定后仅载入相应片段，以便绘制、导出和预览采用一致的代码与尺寸设置。",
+          "tourOrder": 5
+        },
+        {
+          "title": "把结论交给面板",
+          "lineRange": [
+            69,
+            91
+          ],
+          "explanation": "先写出这张图回答的科学问题与证据关系，多面板图再给不同面板分配推断职责。选定后端的排版规则和审查步骤由此有了明确依据，能检查面板是否支持同一个结果问题。",
+          "tourOrder": 5
+        },
+        {
+          "title": "审查最终导出物",
+          "lineRange": [
+            93,
+            120
+          ],
+          "explanation": "这里给出对成稿 PDF 运行碰撞脚本的调用和结果处置。有阻断项便调整并重新导出，对可能是有意安排的叠放按实际物理尺寸核对，叠加标记 PDF 供定位使用。",
+          "tourOrder": 5
+        },
+        {
+          "title": "按期刊核对交付",
+          "lineRange": [
+            122,
+            145
+          ],
+          "explanation": "旗舰刊 Nature 与 Nature Machine Intelligence 分别引用自己的阶段、版式和图注说明。综合刊样例提供视觉参考，真正的提交限制仍要对照目标期刊文件。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "skills/nature-figure/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记科研绘图的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/THIRD_PARTY_NOTICES.md": {
+      "overview": "记录 figures4papers 的上游来源、署名与许可核查状态，说明第三方脚本和预览图的使用条件。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py": {
+      "overview": "以 Spearman 相关为纵轴，对比 CellSpliceNet 的消融结果，演示条形与数值标注布局。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py": {
+      "overview": "把同一组方法的 Spearman、Pearson 相关和决定系数排成紧凑的并列面板。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py": {
+      "overview": "分别为线虫和人类数据绘制多种方法的指标比较图，展示跨物种并列基准的安排。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py": {
+      "overview": "在二维瑞士卷模拟点上形成扩散矩阵，展示流形点序和转移概率的图形表达。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py": {
+      "overview": "按误差及相关指标绘制 Cflows 完整方法、消融变体与基线的均值和误差条。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py": {
+      "overview": "按示例数据集排列基因调控推断方法的表现，以共享图例和误差条组织比较。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py": {
+      "overview": "把轨迹预测指标分成并列面板，按示例数据集和方法汇总差异。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Dispersion/plot_idea.py": {
+      "overview": "在二维圆盘中抽样并绘制带光照效果的球面概念图，展示散布范围变化。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py": {
+      "overview": "用箭头和球面弧线表现去相关、正交化、欧氏排斥和角度分散四种几何直觉。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py": {
+      "overview": "读取四个影像集及其混合样本的频谱数据，绘制频率半径与平均振幅的分布和汇总曲线。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py": {
+      "overview": "读取配套指标表，用条形图展示示例基准中多方法的表现，以及组件消融结果。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py": {
+      "overview": "为条形图示例提供按数据集、方法和组件组合整理好的基准与消融指标。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py": {
+      "overview": "将示例推理吞吐量、性质变化和成功率整理为速度与效果比较面板。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py": {
+      "overview": "在合成响应曲面上布置孔洞，并保留峰值周围区域，用于展示不连续的流形概念图。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py": {
+      "overview": "以高斯项叠加的曲面绘制示意性流形，演示颜色和观察角度的设置。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py": {
+      "overview": "对照参数扫描过程中性质的中位变化和成功比例，展示双方向目标的响应趋势。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py": {
+      "overview": "比较后训练数据占比和超参数取值对示例基准分数的影响，用曲线呈现消融结果。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py": {
+      "overview": "按评测任务拆分极坐标轴，叠画各方法表现并统一同一基准的取值范围。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_concept.py": {
+      "overview": "将答案概率分布与模拟的潜在流形排在同一图中，用密度和曲线说明概念差异。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py": {
+      "overview": "按后训练步数绘制多种方法在视觉依赖任务上的表现曲线。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py": {
+      "overview": "分提示方式和模型绘制数学、逻辑题的预测概率，比较暴力尝试情形。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py": {
+      "overview": "按数学与逻辑问题类别分面，展示不同语言模型的答对比例。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py": {
+      "overview": "把评测细分至几何、数论、组合等子类，分别绘制多模型的正确率面板。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py": {
+      "overview": "用并排条形比较改写数学或逻辑题后的正确性与答案改变概率。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py": {
+      "overview": "将模型对机器和人类答案的数学纠错表现拆成面板进行比较。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py": {
+      "overview": "以热图统计眼科综述中不同临床应用与验证阶段的文献数量。",
+      "sections": []
+    },
+    "skills/nature-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py": {
+      "overview": "按月累计眼科研究的纯文本与多模态文献数量，并标注模型发布等时间节点。",
+      "sections": []
+    },
+    "skills/nature-figure/evals/evals.json": {
+      "overview": "以生态绘图、CSV 模板、后端选择、图形摘要和矢量审查等任务及预期行为评估技能。",
+      "sections": []
+    },
+    "skills/nature-figure/manifest.yaml": {
+      "overview": "登记核心制图约定、Python 或 R 后端片段，以及图形摘要、矢量示意图、模板、期刊版式和质量审查的读取条件。",
+      "sections": []
+    },
+    "skills/nature-figure/references/ai-graphical-abstract-workflow.md": {
+      "overview": "从期刊政策和传播目标起草图形摘要简报，限定 AI 的角色，并记录人工核查、披露与来源。",
+      "sections": []
+    },
+    "skills/nature-figure/references/api.md": {
+      "overview": "汇总 Python 绘图样式、面板标签、配色与数值布局辅助函数，并给出可编辑图形导出的约定。",
+      "sections": []
+    },
+    "skills/nature-figure/references/asset-adaptation.md": {
+      "overview": "评估现成图形资产与新数据的适配性，核对字段映射、变换、缺失和样本保留，并记录来源。",
+      "sections": []
+    },
+    "skills/nature-figure/references/backend-selection.md": {
+      "overview": "按任务和用户偏好选择 Python 或 R，把所选后端、依赖及混合工具的允许边界说明清楚。",
+      "sections": []
+    },
+    "skills/nature-figure/references/chart-types.md": {
+      "overview": "按图型解释雷达图、三维概念图、分类散点及消融面板等的适用数据和布局。",
+      "sections": []
+    },
+    "skills/nature-figure/references/common-patterns.md": {
+      "overview": "给出多指标条形面板、独立图例区、分类比较等可复用的拼版和标注方案。",
+      "sections": []
+    },
+    "skills/nature-figure/references/demos.md": {
+      "overview": "按九个上游项目索引 figures4papers 的示例图型，说明来源与再用条件，并指向仓库自有实现。",
+      "sections": []
+    },
+    "skills/nature-figure/references/design-theory.md": {
+      "overview": "从字体、轴线、配色、布局与导出约束解释如何在期刊最终尺寸下保持图件可读。",
+      "sections": []
+    },
+    "skills/nature-figure/references/figure-contract.md": {
+      "overview": "要求绘图前明确主结论、图型、面板分工、数据映射和呈现约束，并记录隐私与设计选择。",
+      "sections": []
+    },
+    "skills/nature-figure/references/figure-legend-conventions.md": {
+      "overview": "从 Nature Communications 的计算机科学论文样本归纳图表题注的结构、时态、标签及独立可读性。",
+      "sections": []
+    },
+    "skills/nature-figure/references/multipanel-evidence-architecture.md": {
+      "overview": "从一个结果问题为各面板分配不同的推断职责，依据证据链调整图和面板的顺序。",
+      "sections": []
+    },
+    "skills/nature-figure/references/nature-2026-observations.md": {
+      "overview": "用 2026 年 Nature 样本说明示意图主导、暗背景图像、临床三联图和高密度分类面板等版式。",
+      "sections": []
+    },
+    "skills/nature-figure/references/nature-article-requirements.md": {
+      "overview": "区分 Nature 初投和生产阶段的图件，逐项核对图注、版心、字体与主图提交文件。",
+      "sections": []
+    },
+    "skills/nature-figure/references/openrouter-image-generation.md": {
+      "overview": "说明如何为 OpenRouter 准备图像草稿简报、参考图和参数，并在生成后核对科学内容与来源。",
+      "sections": []
+    },
+    "skills/nature-figure/references/qa-contract.md": {
+      "overview": "将统计图注、图像完整性、脚本预检和渲染后的碰撞及对齐检查串为交付前质量审查。",
+      "sections": []
+    },
+    "skills/nature-figure/references/r-template-index.md": {
+      "overview": "说明如何在保护私有素材路径的前提下，按图型检索 R 模板并检查新数据与模板的对应关系。",
+      "sections": []
+    },
+    "skills/nature-figure/references/r-workflow.md": {
+      "overview": "给出 R 后端从制图约定、ggplot2 与 patchwork 拼版到面板对齐验证、导出的步骤。",
+      "sections": []
+    },
+    "skills/nature-figure/references/template-catalog.md": {
+      "overview": "列出五类 CSV 驱动的 Python 模板及其列结构、统计边界、异常输入检查与导出格式。",
+      "sections": []
+    },
+    "skills/nature-figure/references/tutorials.md": {
+      "overview": "用分组条形图、消融比较、图例面板等演示从原始指标到发表版图形的组织过程。",
+      "sections": []
+    },
+    "skills/nature-figure/references/vector-schematic-style-rules.md": {
+      "overview": "约束可编辑矢量示意图的字体、配色、箭头、层次及编号，确保缩至期刊版心后仍能阅读。",
+      "sections": []
+    },
+    "skills/nature-figure/references/vector-schematic-workflow.md": {
+      "overview": "说明如何确认简报、按期刊定画布、绘制 SVG，随后进行自动审查和实际尺寸目视检查。",
+      "sections": []
+    },
+    "skills/nature-figure/requirements.txt": {
+      "overview": "限定 PyMuPDF 版本，供从最终 PDF 提取页面几何和核查遮挡时安装。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/audit_figure_collisions.py": {
+      "overview": "碰撞检查读取已经导出的 PDF 页面。它把文字、描边、填色和图像位置放入同一坐标系，从而能够对 Python 或 R 绘制的成图应用一致的几何规则。",
+      "sections": [
+        {
+          "title": "组织逐页对象",
+          "lineRange": [
+            40,
+            92
+          ],
+          "explanation": "TextBox 和 StrokePath 分别保留文字边界与描边线段，PageGeometry 按页聚合它们。发现对象同时保存严重程度、定位框和相关文本，使后续报告可以回到确切位置。",
+          "tourOrder": 5
+        },
+        {
+          "title": "度量相交程度",
+          "lineRange": [
+            93,
+            215
+          ],
+          "explanation": "矩形重叠量使用较小矩形的面积作分母，因而小标签被大对象压住时也能被察觉。线段与矩形相交另用裁剪算法判断，三次曲线先拆成可检测的线段。",
+          "tourOrder": 5
+        },
+        {
+          "title": "从 PDF 重建几何",
+          "lineRange": [
+            250,
+            363
+          ],
+          "explanation": "用 PyMuPDF 读取文字行、绘制轨迹、描边、填充和图片。脚本尝试用字形轨迹修正文字的宽松边界，这会直接影响后续对轻微相交的判断。",
+          "tourOrder": 5
+        },
+        {
+          "title": "区分失败与警告",
+          "lineRange": [
+            379,
+            489
+          ],
+          "explanation": "两段文字明显重叠、描边穿过文字或文字越过页面边缘会产生失败项。文字部分压住填充或图像时先保留警告，因为图内数值或图像标注可能是有意安排。",
+          "tourOrder": 5
+        },
+        {
+          "title": "汇总并生成定位图",
+          "lineRange": [
+            492,
+            615
+          ],
+          "explanation": "按页积累发现，再根据几何对象和可审查程度产生总结果。可选输出会在 PDF 副本上画框标记相关对象，便于把报告与最终版面对应起来。",
+          "tourOrder": 5
+        },
+        {
+          "title": "理解退出状态",
+          "lineRange": [
+            617,
+            656
+          ],
+          "explanation": "文本报告列出总数与各项发现，exit_code 将状态映射为命令行退出码。严格模式把警告也当作阻断条件，调用方可据此选择人工复核或要求先修图。",
+          "tourOrder": 5
+        },
+        {
+          "title": "接入交付流程",
+          "lineRange": [
+            693,
+            755
+          ],
+          "explanation": "命令行可接收阈值、报告文件和叠加图路径，再将参数传给 audit_pdf。报告便于机器读取，只有实际发现了问题且请求叠图时才生成加框的 PDF。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "skills/nature-figure/scripts/audit_panel_alignment.py": {
+      "overview": "在物理点单位下测量面板边界、标签锚点与间距，对共享行列的偏差生成审查报告或叠加图。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/audit_pdf_text.py": {
+      "overview": "解析 PDF 内容流里的文字、字体大小和变换矩阵，核对成稿实际字号并识别字符间距异常。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/audit_svg_schematic.py": {
+      "overview": "以期刊成图的实际尺寸检查 SVG 文字、几何和编辑性，按严重程度汇总发现。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/figure_safety.py": {
+      "overview": "提供单调网格插值和基于误差范围安排标签高度的数值辅助函数。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/generate_openrouter_schematic.py": {
+      "overview": "将简报和参考图组成 OpenRouter 图像请求，处理返回结果并把示意图草稿写入本地。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/nature_figure_backend.py": {
+      "overview": "通过命令行读取、设置或清除持久化的 Python 或 R 绘图后端偏好。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/panel_alignment.R": {
+      "overview": "在 patchwork 成图的最终尺寸测量面板边界，保存布局并调用通用对齐审查器。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/plot_templates.py": {
+      "overview": "读取 CSV 生成火山图、ROC、气泡图、边际分布图或配对图，一并输出矢量、位图和样本计数记录。",
+      "sections": []
+    },
+    "skills/nature-figure/scripts/validate_figure.py": {
+      "overview": "在渲染前静态检查 Python 或 R 制图脚本的语法、字体、数据处理、后端一致性和导出格式。",
+      "sections": []
+    },
+    "skills/nature-figure/static/core/contract.md": {
+      "overview": "要求绘图前确认后端、数据完整性和五项制图约定，定义依赖缺失时的处理方式。",
+      "sections": []
+    },
+    "skills/nature-figure/static/core/stance.md": {
+      "overview": "规定科研图件的配色和沟通立场、用户资料隐私及任务适用范围。",
+      "sections": []
+    },
+    "skills/nature-figure/static/fragments/backend/python.md": {
+      "overview": "串联 Matplotlib 和 seaborn 的 Python 路径，由样式初始化、面板对齐进入可编辑导出。",
+      "sections": []
+    },
+    "skills/nature-figure/static/fragments/backend/r.md": {
+      "overview": "给出 ggplot2、patchwork 和 ComplexHeatmap 等 R 后端的起步方式和后续质量检查入口。",
+      "sections": []
+    },
+    "skills/nature-figure/tests/test_figure_safety.py": {
+      "overview": "用合成 PDF 和绘图代码核查字号、字符间距、多面板对齐、插值和标注安全条件。",
+      "sections": []
+    },
+    "skills/nature-figure/tests/test_schematic_url_safety.py": {
+      "overview": "在离线测试中核对示意图生成器对返回的远程图像地址、协议及本地目标的处理。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/README.md": {
+      "overview": "介绍如何将截图或扫描幻灯片恢复为对象级可编辑的 PPTX，以及图像后端、逐页重建和渲染复核所需的输入。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/README_EN.md": {
+      "overview": "用英文介绍如何将截图或扫描幻灯片恢复为对象级可编辑的 PPTX，以及图像后端、逐页重建和渲染复核所需的输入。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/SKILL.md": {
+      "overview": "当素材已经是幻灯片截图、扫描件或仅含图像的演示文稿时，这条流程逐页重建可编辑对象。每一页的状态、图形和视觉复核有不同的记录，最终由各页清单重新组装演示文稿。",
+      "sections": [
+        {
+          "title": "识别入口和清单",
+          "lineRange": [
+            8,
+            48
+          ],
+          "explanation": "本地 cli/image2ppt/cli.py 提供确定性的命令入口。page_jobs.json 记录任务状态，每页 manifest.json 保存页面内容，deck_manifest.json 用于最终组装。",
+          "tourOrder": 8
+        },
+        {
+          "title": "界定写入与素材",
+          "lineRange": [
+            50,
+            94
+          ],
+          "explanation": "页面相关输出留在对应页目录，整套演示文稿的最终文件在运行目录中通过临时文件发布。图像后端和素材来源的选择需与运行记录一致。",
+          "tourOrder": 8
+        },
+        {
+          "title": "建立任务并领页",
+          "lineRange": [
+            95,
+            137
+          ],
+          "explanation": "预检后，prepare 创建一次运行，run hints 可以重建文字提示。run next、工作提示生成脚本和 run dispatch 串起获取任务、生成指令与认领页面的流程。",
+          "tourOrder": 8
+        },
+        {
+          "title": "还原对象并验收",
+          "lineRange": [
+            139,
+            185
+          ],
+          "explanation": "先按语义区域测量图形和连接，再将每个对象的表示方式记录到版本为 2 的页面清单。逐页构建、渲染对照和 QA 合格后才能用 run record 登记完成。",
+          "tourOrder": 8
+        },
+        {
+          "title": "合并并重验整稿",
+          "lineRange": [
+            187,
+            210
+          ],
+          "explanation": "run finalize 读取各页清单重建 PPTX，并保留源演讲者备注。最终脚本重新渲染所有幻灯片、检查箭头结构和备注完整性，把结果写入 final/image2ppt_qa.json。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "skills/nature-image2ppt/agents/openai.yaml": {
+      "overview": "配置页面重建在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/__init__.py": {
+      "overview": "声明 image2ppt Python 包的版本，公共命令由相邻的 cli 模块提供。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/cli.py": {
+      "overview": "建立从已安装的 image2ppt 命令到技能内置运行时的入口，并传递命令行参数。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/__init__.py": {
+      "overview": "标记公共 CLI 后方的确定性运行时包，供页面准备、构建和验证模块共用。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/_input_normalization.py": {
+      "overview": "将图片、PDF、PPT 或 PPTX 转成逐页源图，读取原稿的页面尺寸与演讲者备注，并记录输入文件。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/_page_artifacts.py": {
+      "overview": "解析图片素材输入、限制输出留在所属页面目录，调用色键处理与组件拆分工具，并生成原图与重建图的对照图。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/build_pptx_from_manifest.py": {
+      "overview": "依据页面清单，把像素坐标、文字、形状、图片与备注写入 OOXML，打包单页或整套 PPTX，并可绘制预览。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/configure_image_backend.py": {
+      "overview": "为本次任务确定图像后端与模型，把一致的后端配置写入整套演示文稿和逐页请求。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/deck_run_state.py": {
+      "overview": "管理演示任务清单、逐页作业与运行状态的读写，计算可派发的页面和剩余并发名额，约束产物路径。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/deck_text_hints.py": {
+      "overview": "为已准备的每页生成 text_hints.json，按可用性选择 PaddleOCR 或本地像素测量。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/finalize_deck_run.py": {
+      "overview": "确认各页清单和验证结果满足组装条件，再构建并校验最终演示文稿。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/formula_renderer.py": {
+      "overview": "选择可用的 LaTeX 引擎编译公式，转换为页面图像资产，并写入带公式出处与尺寸的清单片段。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/image_gen.py": {
+      "overview": "为页面资产统一提供图像生成与编辑命令，根据模型和配置选择 Codex 或兼容 Images API 的后端并保存结果。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/main.py": {
+      "overview": "定义 image2ppt 命令树，将环境诊断、任务准备、逐页派发、记录、公式渲染和成稿导出分发给对应模块。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/make_page_contact_sheet.py": {
+      "overview": "将源页与重建页并排合成检查图，供逐页视觉复核。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/paddle_text_hints.py": {
+      "overview": "提交图像或 PDF 给 PaddleOCR 服务，读取文字块并换算成与源图像素对齐的布局提示。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/page_job_status.py": {
+      "overview": "汇总待处理、已派发与已记录的页面及可用名额，向调用方报告当前进度。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/page_text_metrics.py": {
+      "overview": "以灰度和二值图像测量文本墨迹的包围框、行带及字高，为定位文字和估算字号提供依据。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/prepare_deck_run.py": {
+      "overview": "规范化输入后确定整套幻灯片和内容区尺寸，为每页建立请求文件，并初始化任务清单。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/process_asset_sheet.py": {
+      "overview": "依据记录的图像任务找到素材图版，拆分并登记处理产物，供页面清单引用。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/record_imagegen_result.py": {
+      "overview": "把已完成的图像生成结果登记到所属页面，核对文件与来源信息，供后续素材处理使用。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/record_page_dispatch.py": {
+      "overview": "记录页面任务已派发的状态与提示词来源，保持每页的任务状态可追溯。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/record_page_result.py": {
+      "overview": "接收页面清单与验证文件，核实重建结果满足页面约束后记录完成状态。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/remove_chroma_key.py": {
+      "overview": "根据背景键色估算每个像素的透明度并消除边缘溢色，将素材转换为带透明通道的图片。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/reset_page_job.py": {
+      "overview": "将失败或不再活动的页面作业重置为待处理，允许通过同一套记录流程重新派发。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/runtime_env.py": {
+      "overview": "读取项目或用户配置，识别可用的 OCR、图像后端、渲染与字体依赖，生成环境诊断报告。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/split_alpha_components.py": {
+      "overview": "根据透明通道识别前景连通区域，合并相近碎片，逐个导出素材和索引预览。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/text_hints.py": {
+      "overview": "对源页进行二值化和版面分割，估算文本行框、字高与字号，并可绘制定位覆盖图。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/image2ppt/runtime/validate_pptx.py": {
+      "overview": "检查清单中的对象、公式、文字与图片来源，再检查 PPTX 包的关系、内容与备注，以确认页面可交付。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/cli/pyproject.toml": {
+      "overview": "声明 image2ppt 的 Python 依赖、打包方式和公共命令入口。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/config.example.yaml": {
+      "overview": "展示图像服务、模型及 OCR 的配置格式，供本地创建运行配置参考。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/manifest.yaml": {
+      "overview": "登记 Image2PPT 运行时的版本、迁移来源和入口，标明随技能分发的资源。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/prompts/page-worker-base.md": {
+      "overview": "定义页面重建任务的基础提示词，列出输入目录、清单、验证与可返回的文件。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/prompts/page-worker.md": {
+      "overview": "为基础提示词补充 Image2PPT 的对象、区域、箭头与视觉复核要求。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/assets-provenance-contract.md": {
+      "overview": "区分图像生成作业和页面组装，规定素材清单记录所用来源和生成结果的方式。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/cli-helper.md": {
+      "overview": "列出 CLI 命令树及参数，给出环境预检、任务管理、逐页构建与验收的调用示例。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/manifest-arrow-extension.md": {
+      "overview": "定义连接线箭头与带文字的实心箭头在标准清单中的扩展形式，要求各自保持为单个 PowerPoint 对象。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/manifest-schema.md": {
+      "overview": "解释整稿、逐页请求、结果与验证文件间的关系，以及可编辑文本、图形和图片对象的清单字段。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/object-routing.md": {
+      "overview": "给出识别页面区域、选择原生对象或独立素材的顺序，并说明如何避免把箭头拆成碎片。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/ocr-text-hints-contract.md": {
+      "overview": "规定 OCR 后端、文字筛选、像素测量及降级顺序，说明如何保存与复用逐页文字提示。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/page-decision-tree.md": {
+      "overview": "按页面盘点、背景辨识、前景素材分离、原生对象重建的顺序指导逐页决策。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/qa-contract.md": {
+      "overview": "列出页面、箭头、复合区域、渲染与终稿检查，并规定逐页视觉观察如何留证。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/region-decomposition.md": {
+      "overview": "指导将复合图拆为可编辑节点与关系，记录几何测量和必须保留的视觉锚点。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/runtime-dependencies.md": {
+      "overview": "列出 Python 包、系统渲染器和配置项，供安装及运行前检查。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/references/workflow.md": {
+      "overview": "列出页面与整稿产物的写入归属、权威清单，以及准备、派发、回收、合并和验收的状态顺序。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/requirements.txt": {
+      "overview": "列出图像处理、PDF 渲染等本地功能需要的 Python 包及版本范围。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/schemas/page-manifest-v2.schema.json": {
+      "overview": "用 JSON Schema 声明第二版页面清单的字段和对象约束，供程序检查。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/build_page_worker_prompt.py": {
+      "overview": "从本地基础模板与 Image2PPT 补充模板组装逐页提示词，填入当前任务和页面路径。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/inspect_arrow_atomicity.py": {
+      "overview": "对照清单和幻灯片 XML，核实每个箭头对应一个命名的 PowerPoint 对象，并检查内嵌文字。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/inspect_region_decomposition.py": {
+      "overview": "将区域、节点与边的测量证据同清单对象比对，检查位置、尺寸及区域分解是否完整。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/postprocess_manifest_arrows.py": {
+      "overview": "重写 PPTX 中与清单箭头对应的幻灯片 XML，为连接器设置端点，为实心箭头保留内部文字。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/render_image2ppt_qa.py": {
+      "overview": "调用 PowerPoint 或 LibreOffice 渲染演示文稿，保存可供逐页视觉复核的图像和对照数据。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/run_final_image2ppt_qa.py": {
+      "overview": "在整稿组装后处理箭头，重新执行 PPTX 验证、渲染与逐页证据检查，形成终稿报告。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/run_image2ppt_qa.py": {
+      "overview": "对已构建页面执行箭头、区域和渲染等补充检查，将结果并入标准验证文件。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/runtime_paths.py": {
+      "overview": "将公共命令、运行脚本和辅助资源解析到技能自带目录，并报告所需文件是否存在。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/scripts/visual_review_evidence.py": {
+      "overview": "生成逐页视觉复核模板，校验具体观察记录以及它们与当前源图、渲染图的哈希是否一致。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/support.py": {
+      "overview": "建立带原生箭头、页面清单和视觉证据的测试样本，并封装单页和整稿的测试构建。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_console_portability.py": {
+      "overview": "用旧版 Windows 代码页验证页面 QA 的 JSON 输出可正常写入控制台。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_deck_slide_size.py": {
+      "overview": "验证普通源图按每英寸 96 像素换算，以及超宽或超高输入按 PowerPoint 的尺寸限制缩放。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_dispatch_concurrency.py": {
+      "overview": "检查逐页状态报告对默认六个并发名额和剩余容量的计算。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_formula_renderer.py": {
+      "overview": "验证 LaTeX 文档和公式资产记录、引擎缺失时的反馈以及中间工作目录的保留逻辑。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_independence.py": {
+      "overview": "检查运行时、提示词和操作文档只依赖技能内资源或正常安装的 Python 包。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_input_normalization_alpha.py": {
+      "overview": "验证输入图片的透明像素在白底上合成，涵盖半透明、调色板与 RGB 模式。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_input_normalization_opc_targets.py": {
+      "overview": "以相对、绝对及含父目录的关系路径验证对 PPTX 内部幻灯片部件的解析。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_isolated_lifecycle.py": {
+      "overview": "从独立拷贝的技能目录执行完整的逐页重建生命周期，检验运行时自包含性。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_manifest_arrows.py": {
+      "overview": "验证箭头的原生对象数、文字归属、后处理对演讲者备注的保留，以及页级与整稿 QA。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_migration_parity.py": {
+      "overview": "比较运行资源与迁移基线，检验基础提示词和配置补充的组合顺序。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_multi_agent_backend.py": {
+      "overview": "覆盖 CLI 与图像后端选择、素材导入，以及逐页准备、派发、重置、验收和最终重建的集成行为。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_ocr_http.py": {
+      "overview": "用模拟 HTTP 响应验证 PaddleOCR 的提交、轮询、错误降级与多页处理，再检查文字提示如何用于 PPTX。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_paddle_result_url_safety.py": {
+      "overview": "验证 OCR 结果下载地址的协议和主机检查，在无网络连接的测试中覆盖合法与非法响应。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_page_hints.py": {
+      "overview": "借助合成字符和页面图像验证行框识别、字号聚类、OCR 坐标换算及离线提示的生成。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_path_confinement.py": {
+      "overview": "验证页面、公式、报告与最终成品的读写路径限制在各自的任务目录内。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_pdf_backend.py": {
+      "overview": "检查 PDF 渲染的 DPI、多页顺序、页面尺寸与颜色，以及旧式 PPT 转换保持目标分辨率。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_project_metadata.py": {
+      "overview": "检查版本、依赖清单、文档、示例配置与页面 Schema 是否相互一致。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_quality_contracts.py": {
+      "overview": "用不同版本的页面清单验证前景素材来源、公式登记、几何证据与文本对齐等质量规则。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_region_decomposition.py": {
+      "overview": "用知识图谱布局样例验证节点和关系的几何测量，并检查变形圆和整体位图的处理。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_render_guard.py": {
+      "overview": "检查 PowerPoint 导出的资源释放顺序及源图与实际渲染证据的区分。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_runtime_config.py": {
+      "overview": "检查配置写入的文件权限，以及序列化、刷新或替换出错后旧配置的保留。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_runtime_paths.py": {
+      "overview": "检查运行资源归属、CLI 固定路径和诊断信息的解析，覆盖目录边界。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_script_inventory.py": {
+      "overview": "核对本地命令入口与预检脚本清单，并检查符号链接的实际指向。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_slide_layout.py": {
+      "overview": "核对源页尺寸、内容框与 OOXML 坐标，验证文本大小、对齐、旋转和预览居中效果。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_state_e2e.py": {
+      "overview": "以实际逐页任务文件串联准备、派发、记录和终稿组装，验证状态流转。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_structure_reconstruction.py": {
+      "overview": "构建含 42 个原生节点的图示，核查最终 PPTX 中节点、关系和原子箭头仍然完整。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_thin_profile.py": {
+      "overview": "检查技能只使用一套任务状态与清单生命周期，并核对页面提示词、命令路径及最终验收声明。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_visual_review_evidence.py": {
+      "overview": "检查视觉复核模板随箭头情况添加检查项，并将证据绑定到当前产物路径。",
+      "sections": []
+    },
+    "skills/nature-image2ppt/tests/test_visual_review_runtime.py": {
+      "overview": "验证具体的结构化观察与图像哈希是通过视觉复核的必要条件。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/README.md": {
+      "overview": "中文指南通过持续监测场景介绍检索、评分、推送和归档的输入输出，并说明与一次性学术检索的衔接。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/README_EN.md": {
+      "overview": "英文指南通过持续监测场景介绍检索、评分、推送和归档的输入输出，并说明与一次性学术检索的衔接。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/SKILL.md": {
+      "overview": "把定期文献监测组织为多源发现、六维筛选、重点阅读、摘要推送和去重归档五个阶段。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记文献监测技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/manifest.yaml": {
+      "overview": "为定期监测按任务加载关键词模板、评分、空白分析、推送格式和归档说明。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/cron-setup.md": {
+      "overview": "核对计划任务的触发、推送与归档记录，并给出失败后的恢复途径。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/gap-analysis.md": {
+      "overview": "从文献样本构建研究地图，筛查研究空白并把候选问题整理为可核查的研究方向。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/note-template.md": {
+      "overview": "定义归档笔记的 YAML 书目信息和正文栏目，使论断、方法、发现与批判性笔记可检索。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/push-format.md": {
+      "overview": "用字段模板和示例规范文献摘要推送，覆盖评分、来源、重点发现与投递记录。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/review-compilation-workflow.md": {
+      "overview": "说明如何从已归档笔记盘点文献、补齐空白、搭建综述结构、规划图表并导出 BibTeX。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/references/scoring-system.md": {
+      "overview": "定义筛选候选论文的六个评分维度、权重上限、计算检查及校准示例。",
+      "sections": []
+    },
+    "skills/nature-literature-pipeline/templates/literature-push-template.md": {
+      "overview": "提供可填写的检索关键词、评分、投递目标和归档路径等配置模板。",
+      "sections": []
+    },
+    "skills/nature-paper-card/README.md": {
+      "overview": "介绍单篇精读卡的十六节结构、输入材料和证据定位方式，并给出完整资料与仅有摘要时的使用示例。",
+      "sections": []
+    },
+    "skills/nature-paper-card/README_EN.md": {
+      "overview": "用英文介绍单篇精读卡的十六节结构、输入材料和证据定位方式，并给出完整资料与仅有摘要时的使用示例。",
+      "sections": []
+    },
+    "skills/nature-paper-card/SKILL.md": {
+      "overview": "精读卡先盘点论文证据，再组织方法、主张、局限和研究设想。Reader 的来源映射可以直接作为这一步的输入，来源可定位的程度决定了卡片能够怎样引证。",
+      "sections": [
+        {
+          "title": "验证来源位置",
+          "lineRange": [
+            24,
+            58
+          ],
+          "explanation": "对 PDF 或 Reader 的来源映射运行 prepare_paper.py，获得 source_bundle.json。只有经过核验的 PDF 页索引可作为页码引用，缺页号的材料仍可借章节、图表或来源块定位。",
+          "tourOrder": 3
+        },
+        {
+          "title": "建立主张证据表",
+          "lineRange": [
+            60,
+            85
+          ],
+          "explanation": "按论文论证结构选择主要文体，真正混合的贡献才增加第二视角。然后盘点主要图、表、实验、对照与局限，将每项核心主张连到实际支持材料和未解决的缺口。",
+          "tourOrder": 3
+        },
+        {
+          "title": "编排十六节卡片",
+          "lineRange": [
+            87,
+            102
+          ],
+          "explanation": "外部核查有特定用途和来源状态，作者自己的背景叙述应保留其出处。最终按固定 16 节写入 paper-card.md，材料不足的位置显式标注可评估范围。",
+          "tourOrder": 3
+        },
+        {
+          "title": "核验成稿锚点",
+          "lineRange": [
+            104,
+            139
+          ],
+          "explanation": "审查器根据页码可用性接收相应参数，并输出审查报告。人工复核重点包括数字是否与原文一致、主要图表是否覆盖、作者陈述与精读者推论是否分明。",
+          "tourOrder": 3
+        },
+        {
+          "title": "识别交接方向",
+          "lineRange": [
+            150,
+            158
+          ],
+          "explanation": "需要全篇双语材料时由 Reader 提供提取结果和稳定来源映射，需要验证领域背景时可调用检索技能。这个相邻技能列表也解释了同一篇论文为何还可继续流向幻灯片等其他产物。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "skills/nature-paper-card/agents/openai.yaml": {
+      "overview": "配置论文精读卡在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-paper-card/evals/evals.json": {
+      "overview": "以典型精读请求和预期输出检验单篇论文精读卡的路由、证据与限制说明。",
+      "sections": []
+    },
+    "skills/nature-paper-card/manifest.yaml": {
+      "overview": "声明精读卡的通用材料、论文类型分支、按需参考文档与辅助脚本。",
+      "sections": []
+    },
+    "skills/nature-paper-card/references/card-schema.md": {
+      "overview": "规定精读卡各栏的内容，从基本信息和研究问题一直到实验证据、局限及可验证的研究设想。",
+      "sections": []
+    },
+    "skills/nature-paper-card/references/evidence-and-provenance.md": {
+      "overview": "区分原文、外部证据、推断等出处，规定页码和区块定位符，以及资料矛盾或不足时如何标注。",
+      "sections": []
+    },
+    "skills/nature-paper-card/references/research-idea-gates.md": {
+      "overview": "通过可追溯性、假设、相对已有工作的差异、验证方案与失败条件审查新研究设想。",
+      "sections": []
+    },
+    "skills/nature-paper-card/scripts/audit_paper_card.py": {
+      "overview": "将精读卡与来源包比对，核验页码、必备章节及证据引用，输出分级的问题报告。",
+      "sections": []
+    },
+    "skills/nature-paper-card/scripts/prepare_paper.py": {
+      "overview": "从 PDF 或 nature-reader 的来源映射创建可复查的来源包，整理文本、页码、候选章节和图表说明。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/core/output-contract.md": {
+      "overview": "规定精读卡交付时的证据状态说明、必备结构与质量检查项。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/core/principles.md": {
+      "overview": "规定精读卡的范围与语言，要求区分文中结论、外部证据和分析者推断。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/core/workflow.md": {
+      "overview": "从盘点材料和建立证据清单开始，将主张与实验对应，再分析方法、外部背景和后续研究问题。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/clinical.md": {
+      "overview": "按研究设计、入组人群、暴露或干预、对照、随访与结局检查临床证据能支持的推断。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/discovery.md": {
+      "overview": "区分相关、必要、充分及机制层面的证据，结合干预、对照、重复实验与备选解释拆解发现。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/materials.md": {
+      "overview": "从制备条件、表征和比较对象追溯材料结构、性能与机理之间的证据。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/methods.md": {
+      "overview": "分析算法或系统的输入输出、模块、训练与推理成本，并将消融实验对应到各项方法主张。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/resource.md": {
+      "overview": "检查数据集、基准或资源的构建与验证，区分资源本身和模型带来的收益。",
+      "sections": []
+    },
+    "skills/nature-paper-card/static/fragments/paper_type/review.md": {
+      "overview": "考察检索、筛选、分类及证据综合方法，关注异质性、偏倚和敏感性对结论的影响。",
+      "sections": []
+    },
+    "skills/nature-paper-card/tests/test_audit_page_ranges.py": {
+      "overview": "检验实际页序、印刷页码和稀疏来源映射的范围检查，验证不存在的页码会触发审计失败。",
+      "sections": []
+    },
+    "skills/nature-paper-card/tests/test_prepare_paper.py": {
+      "overview": "检查来源映射的页码规范化，确保缺失、非数字或无效定位符保留为未知，并保留相应文本。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/README.md": {
+      "overview": "用中文介绍从论文、代码和发明笔记整理可追溯权利要求及技术交底书的输入、交付物与人工复核环节。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/README_EN.md": {
+      "overview": "向英文读者说明中国发明专利初稿和技术交底书的适用任务、所需来源材料、文档格式与相关技能。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/SKILL.md": {
+      "overview": "根据材料类型、任务及发明类别选择起草规则，将证据台账、权利要求、附图和验证报告串成可复核的中文专利流程。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/agents/openai.yaml": {
+      "overview": "为 Codex 配置技能显示名、简短介绍及默认调用提示，指向将研究材料转成有来源依据的专利草稿。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/evals/evals.json": {
+      "overview": "用三个请求评估完整申请、扫描 PDF 的不确定公式和论文专利对照审计，逐项约定期望的证据与输出。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/manifest.yaml": {
+      "overview": "声明始终加载的原则、流程和交付契约，并按来源形式、任务模式和发明类别选择片段及参考文件。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/cn-patent-drafting-guide.md": {
+      "overview": "从证据提取、独立与从属权利要求、说明书支撑到最终审计，说明怎样把论文中的具体技术方案写成中文发明专利初稿。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/corpus-derived-patterns.md": {
+      "overview": "从五组论文与中国专利配对样本归纳常见改写方式，说明学术贡献、算法链条和实验细节如何转化为有证据支持的专利特征。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/corpus-pair-audit.md": {
+      "overview": "逐组评估五个论文与专利样本的技术匹配强弱，记录配对依据、时间线及对比时需要核实的差异。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/correction_handler.md": {
+      "overview": "指导对已有交底书定位纠错内容、核实事实并调整关联章节，随后另存带时间戳的新稿并记录变更。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/disclosure_builder.md": {
+      "overview": "给出技术交底书生成阶段的章节、文件命名、脱敏、符号和系统图要求，定义交付 Markdown 与 Word 时需说明的保护重点。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/disclosure_preview.md": {
+      "overview": "在撰写全文前用技术问题、创新步骤和与最近现有技术的差异形成预览，供发明人确认或调整方向。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/disclosure_self_check.md": {
+      "overview": "用方案闭环、公式、参数、图文一致性及保护点清单检查已写出的交底书，并将发现的问题用于修订正文。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/intake.md": {
+      "overview": "在交底书工作开始时采集技术主题、拟保护的对象和联系人信息，形成可用于后续扫描的案件摘要。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/iteration_context.md": {
+      "overview": "规定在既有交底书上继续工作的读取顺序、合并或纠错路由、新版本命名及修订对话记录要求。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/merger.md": {
+      "overview": "说明如何把新增材料与定稿逐项比对、处理冲突并合并到新的时间戳版本，同时留下发明人可追溯的修订记录。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/patent-disclosure-skill-MIT-LICENSE.txt": {
+      "overview": "保存所引用交底书技能的 MIT 许可文本，说明复制、修改、分发和版权声明的条件。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/patent_points_analyzer.md": {
+      "overview": "指导从扫描材料里筛选、说明并组合候选专利点，把技术问题、实现手段和可验证效果联系起来。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/prior_art_search.md": {
+      "overview": "为选定专利点组织分层关键词和国知局公布公告检索，对照最接近的已公开方案，留存可核对的来源和差异。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/project_scan.md": {
+      "overview": "规定如何清点项目文档、源码与 Office 材料，整理模块、技术链条和证据位置，供候选专利点分析复用。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/template_reference.md": {
+      "overview": "提供技术交底书的章节模板、Mermaid 图例、背景与保护点写法以及公式一致性、脱敏检查示例。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/disclosure/tooling.md": {
+      "overview": "说明交底书辅助工具的调用方式与输入输出，涵盖国知局检索、Office 材料抽取、图式渲染、Word 导出和修订日志。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/draft-schema.md": {
+      "overview": "以结构化 JSON 示例规定来源定位、证据台账、权利要求、公式、附图及审阅字段，供校验和 Word 渲染共同使用。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/references/patent-figure-guide.md": {
+      "overview": "说明从独立权利要求的有序步骤生成黑白流程图、选择方法图及摘要附图，并核对图号、节点、箭头与实施方式的对应。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/requirements.txt": {
+      "overview": "列出 PDF 文本提取、Office 数学、Word 和演示文稿转换、图像排版与绘制所需的 Python 依赖。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/audit_claims.py": {
+      "overview": "拆解编号的中文权利要求，检查引用方向、前置基础、从属关系和表述形式，输出带位置的结构审计结果。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/build_patent_package.py": {
+      "overview": "校验结构化草稿后渲染附图、四份正式 DOCX 与完整审阅稿，同时导出草稿副本、权利要求文本和验证报告。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/cnipa_epub_crawler.py": {
+      "overview": "用 Playwright 提交国知局公布公告检索并读取结果页 HTML，支持保存网页或向同目录解析器返回结果。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/cnipa_epub_parse.py": {
+      "overview": "将国知局公布公告结果页的列表、卡片或详情链接解析为标题、公开号、详情 URL 和可取得的摘要。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/cnipa_epub_search.py": {
+      "overview": "协调国知局关键词查询、结果解析和去重，以单行 JSON 交付命中记录，并将进度与提示分流至标准错误。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/docx_to_md.py": {
+      "overview": "用 Mammoth 读取 Word 技术资料并转换为 Markdown，将内嵌图片提取到媒体目录并写入相对链接。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/iteration_dialog_log.py": {
+      "overview": "把用户说明、合并或纠正摘要、交付文件名及本地和 UTC 时间追加到案件的交底书修订记录中。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/math_render.py": {
+      "overview": "识别 Markdown 中的行内与块级 LaTeX，使用 Matplotlib 渲染 PNG，再以隐藏引用保留原公式和 Word 可用的图像。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/md_to_docx.py": {
+      "overview": "将交底书 Markdown 的标题、列表、表格、注释内公式图和流程图排成 Word 文档，并按版心大小缩放图件。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/mermaid_render.py": {
+      "overview": "调用 Mermaid CLI 渲染图块，连同可选的公式位图写入带隐藏引用的 Markdown，并衔接 Word 导出。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/package.json": {
+      "overview": "声明交底书渲染目录依赖的 Mermaid CLI 版本，供本地 mmdc 将 Mermaid 流程图转换为图像。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/pptx_to_md.py": {
+      "overview": "按页读取 PowerPoint 文本与组合形状，抽取嵌入图像并以相对媒体路径写出可扫描的 Markdown。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/disclosure/requirements-cnipa.txt": {
+      "overview": "列出访问国知局公布公告网页的可选 Playwright 依赖，供专利查新脚本使用。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/extract_pdf_text.py": {
+      "overview": "用 pypdf 从单个文件或目录内的可搜索 PDF 逐页提取正文，在 UTF-8 文本中保留页码分隔符。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/init_patent_project.py": {
+      "overview": "初始化论文、补充材料、图件、工作区和交付目录，写入案件登记与发明人笔记模板，并支持将技能工具随项目复制。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/math_to_omml.py": {
+      "overview": "先将 LaTeX 解析为 MathML，再递归转成可编辑的 Word Office Math 元素，处理分式、上下标和根式等结构。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/render_flowchart_svg.py": {
+      "overview": "从专利草稿里的节点和连线校验权利要求步骤映射，排版并生成黑白 SVG 流程图，支持另存 PNG。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/render_patent_docx.py": {
+      "overview": "读取结构化草稿，按指定分件写入权利要求、说明书、摘要、摘要附图或带审阅附件的 DOCX，并插入原生 Word 公式。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/scripts/validate_patent_draft.py": {
+      "overview": "校验来源编号、证据与权利要求映射、术语、实施例、公式和附图，列出阻断错误及需要人工核实的事项。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/core/output-contract.md": {
+      "overview": "定义分件 DOCX、结构化草稿、图件和审计报告等交付内容，以及特征可追溯性、公式覆盖与图文一致性的质量门槛。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/core/principles.md": {
+      "overview": "要求把每项重要技术特征与证据和术语表对应，标明缺失与待确认事项，并为发明人及代理人保留复核空间。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/core/workflow.md": {
+      "overview": "将正式申请从材料入库、技术披露和权利要求草拟推进至说明书、图式、摘要与最终质量核查。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/invention/algorithm-software.md": {
+      "overview": "要求算法或软件发明交代数据输入、转换、核心运算和具体技术输出，将实验配置与权利要求的必要特征区分处理。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/invention/apparatus-system.md": {
+      "overview": "从实体部件、连接、空间关系、信号或物料传递及工作状态描述装置与系统的结构配合。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/invention/mixed.md": {
+      "overview": "为跨类别发明确立主要保护对象，在有来源依据时安排方法、装置、产品等后备保护范围并维持技术关系一致。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/invention/process-material.md": {
+      "overview": "从原料、顺序、条件、范围、特性及测量方法提取工艺与材料特征，保存披露的单位和边界。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/source/mixed-project.md": {
+      "overview": "分别登记论文、补充资料、代码、笔记与已有专利的来源，核实配对关系并标注每项材料能够支撑的内容。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/source/pasted-text.md": {
+      "overview": "为粘贴文本建立段落级来源编号，按当前交付物评估缺失的图式、公式或实现信息是否需向发明人补充。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/source/pdf-text.md": {
+      "overview": "调用文本抽取脚本保留可搜索 PDF 的页码，并抽查正文覆盖、公式和图件与原版的一致性。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/source/scanned-pdf.md": {
+      "overview": "为扫描件按页定位 OCR 内容，标记不确定的公式、符号、表格和图注，并将影响权利要求的重要细节交由核实。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/claim-set.md": {
+      "overview": "将任务限定在权利要求集，连同发明概念、证据台账、特征映射、审计结果和待确认问题一并交付。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/disclosure-analysis.md": {
+      "overview": "针对技术披露分析识别可保护的技术链、支撑依据、后备特征和实施缺口，提取待发明人补充的问题。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/disclosure-iteration.md": {
+      "overview": "处理对已有技术交底书的补料、纠错或保护重点调整，依据用户意图选择合并或纠正并形成新稿。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/full-draft.md": {
+      "overview": "从材料录入贯穿全部起草与核查阶段，先拟权利要求，再写说明书和摘要，并分别放置正式内容与内部审阅依据。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/paper-patent-audit.md": {
+      "overview": "为论文与既有专利独立定位来源，逐项比较技术特征并标明相同、更宽、更窄、改名或仅一方披露。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/static/fragments/task/technical-disclosure.md": {
+      "overview": "将专利点挖掘、项目扫描、查新、预览、成文与自检按步骤连接，交付供代理人继续修改的中文技术交底书。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_audit_claims.py": {
+      "overview": "验证“所述”术语的前置基础及引用的从属权利要求，区分缺少引入、同一条引入和由上位权利要求引入的情况。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_inline_math_paren.py": {
+      "overview": "覆盖带内层括号和相邻公式的行内 LaTeX，核对 Markdown 渲染与 Word 隐藏图像引用之间的分隔。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_math_to_omml_superscript.py": {
+      "overview": "验证 MathML 上下标转换为 Word OMML 时，底数、上标和下标进入正确子元素。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_md_to_docx_source_overwrite.py": {
+      "overview": "用临时 Markdown 检验 Word 导出会拒绝与输入相同的目标路径，从而保留原稿。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_mermaid_render.py": {
+      "overview": "检查 Windows 下 npx 路径解析、含空格参数和缺失 Mermaid 运行时的提示信息。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_validation.py": {
+      "overview": "构造带证据、权利要求、公式及附图的有效专利草稿，再验证缺失特征映射或必需方程会被报告。",
+      "sections": []
+    },
+    "skills/nature-paper-to-patent/tests/test_validation_figure_node_ids.py": {
+      "overview": "修改有效草稿中的流程图，使两个节点共享同一标识，验证专利草稿校验器会报错。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/README.md": {
+      "overview": "介绍按原 PDF 页序选择翻译范围、核查逐页图片及合并中文 PDF 的流程，说明续跑和选页更新方法。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/README_EN.md": {
+      "overview": "用英文介绍按原 PDF 页序选择翻译范围、核查逐页图片及合并中文 PDF 的流程，说明续跑和选页更新方法。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/SKILL.md": {
+      "overview": "指导将英文论文的全部或选定页面逐页翻译为中文图片型 PDF，记录每页生成与人工对照结果，沿用原页序和尺寸。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/agents/openai.yaml": {
+      "overview": "配置论文翻译在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/manifest.yaml": {
+      "overview": "登记单页原位翻译提示词及管理拆页、检查记录和 PDF 合并的脚本。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/references/image-translation-prompt.md": {
+      "overview": "给出单页翻译提示模板，约束译文与原内容、栏位、图表、公式及页面位置逐项对应。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/requirements.txt": {
+      "overview": "声明拆分 PDF 与处理生成页面图像所需的 PyMuPDF 和 Pillow。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/scripts/pages.py": {
+      "overview": "渲染论文源页，管理逐页调用、选图和复核账本，将已确认页面按原顺序合并为中文 PDF，支持中断恢复和选页更新。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/tests/test_json_channel.py": {
+      "overview": "在成功和错误分支检查命令输出始终为可解析的 JSON，避免依赖警告混入协议通道。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/tests/test_pages.py": {
+      "overview": "使用临时 PDF 与图片验证逐页调用预算、并发记录、恢复、历史版本选择及最终文件发布。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/tests/test_pdf_publication.py": {
+      "overview": "验证最终 PDF 在可写文件描述符上同步后能被重新打开读取。",
+      "sections": []
+    },
+    "skills/nature-paper-trans/tests/test_review_gate.py": {
+      "overview": "确认仅导出 PDF 时也需复核新图片，并保留真实的复核状态。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/README.md": {
+      "overview": "中文指南用公式微例、设计取舍和证据核查说明怎样准备组会精读，并交代与审稿、翻译和写作技能的分工。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/README_EN.md": {
+      "overview": "英文指南用公式微例、设计取舍和证据核查说明怎样准备组会精读，并交代与审稿、翻译和写作技能的分工。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/SKILL.md": {
+      "overview": "从研究起点、关键假设、机制和对照重建单篇论文的论证，区分贡献中真正承担作用的环节及其证据边界。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记论文精读技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/manifest.yaml": {
+      "overview": "登记基础精读协议，并在深入审查证据或适配论文类型时加载相应清单和共享分类。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/references/deep-reading-protocol.md": {
+      "overview": "规定论文精读顺序、可手算的微例和论证重建步骤，检验读者能否独立讲清关键机制。",
+      "sections": []
+    },
+    "skills/nature-paper-xray/references/evidence-boundary.md": {
+      "overview": "从数字一致性、基线、选择偏差、数据泄漏、成本与适用范围检查证据能支撑多强的结论。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/README.md": {
+      "overview": "介绍如何根据论文与阅读笔记策划中文汇报，选取原文图件并交付带演讲者备注的 PPTX。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/README_EN.md": {
+      "overview": "用英文介绍如何根据论文与阅读笔记策划中文汇报，选取原文图件并交付带演讲者备注的 PPTX。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/SKILL.md": {
+      "overview": "它从论文或阅读笔记组织学术汇报，交付物是一份含原文图件和讲者备注的中文演示文稿。读这份入口能看到，文章中的证据类型如何改变幻灯片的讲述顺序。",
+      "sections": [
+        {
+          "title": "区分新稿与改稿",
+          "lineRange": [
+            8,
+            23
+          ],
+          "explanation": "已有演示文稿的局部修改会复用原有论文、素材与叙事。新稿读取 manifest 及常驻的九步流程、质量规则和共享术语清单。",
+          "tourOrder": 8
+        },
+        {
+          "title": "选择汇报叙事",
+          "lineRange": [
+            24,
+            39
+          ],
+          "explanation": "路由把文章分为发现、方法、资源、临床、材料与综述六类。例如方法论文沿问题到解决方案展开，而资源论文沿构建到验证展开。",
+          "tourOrder": 8
+        },
+        {
+          "title": "交付并审查幻灯片",
+          "lineRange": [
+            41,
+            63
+          ],
+          "explanation": "建稿时先确立论证主线，再依次应用工具链、文体片段、制作流程与质量规则。生成 PPTX 后调用 scripts/audit_pptx_quality.py，修复高严重性问题后重跑并记录最终报告。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "skills/nature-paper2ppt/agents/openai.yaml": {
+      "overview": "配置论文汇报在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/manifest.yaml": {
+      "overview": "把论文类型映射到相应的叙事模板，并按需要加载版式、原文图表处理和自检规范。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/references/design-and-layout.md": {
+      "overview": "指导如何控制页中文字量、安排证据层级和视觉节奏，使版面适应图表与论文论点。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/references/figure-assets.md": {
+      "overview": "规定如何从原论文选取、裁剪并复核图表，使每个图件支撑明确论点，同时保留出处与必要标签。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/references/self-review.md": {
+      "overview": "列出逐页自审清单、问题严重等级与程序检查方法，并说明何时应检查渲染后的效果。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/scripts/audit_pptx_quality.py": {
+      "overview": "读取 PPTX XML，检查文字密度、对象越界、图片裁剪及对齐，按严重程度输出 Markdown 质检报告。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/core/output-and-quality.md": {
+      "overview": "规定成品 PPTX、素材出处、引文与质量检查的交付要求，并给出无法导出时的处理方式。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/core/principles.md": {
+      "overview": "规定面向中文学术听众的汇报目标、支持的源材料和证据优先的叙事原则。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/core/toolchain.md": {
+      "overview": "说明制作学术幻灯片的首选工具链和精简路径，以及工具不可用时的处理。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/core/workflow.md": {
+      "overview": "串联原文提取、论文归类、中文提纲、图件裁剪、逐页制作及成品复核。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/clinical.md": {
+      "overview": "以人群与研究设计为起点，沿主要结局、效应大小和不确定性安排临床汇报。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/discovery.md": {
+      "overview": "以科学问题和初始观察为起点，将支持发现或机制的证据组织为逐页论证。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/materials.md": {
+      "overview": "围绕设计、性质、性能和机理安排材料或工程研究的图表与汇报顺序。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/methods.md": {
+      "overview": "沿问题、现有方法缺口、关键设计和实验验证安排算法或技术方案的汇报。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/resource.md": {
+      "overview": "沿资源构建、覆盖范围、质量验证及典型用途组织数据集或基准论文的汇报。",
+      "sections": []
+    },
+    "skills/nature-paper2ppt/static/fragments/paper_type/review.md": {
+      "overview": "以领域主题与证据分布为骨架，组织综述、评论和观点文章的汇报。",
+      "sections": []
+    },
+    "skills/nature-paper2word/README.md": {
+      "overview": "介绍如何按期刊、学校或参考论文排版 Markdown 稿件，生成支持原生公式、三线表、题注和引文的 DOCX。",
+      "sections": []
+    },
+    "skills/nature-paper2word/README_EN.md": {
+      "overview": "用英文介绍如何按期刊、学校或参考论文排版 Markdown 稿件，生成支持原生公式、三线表、题注和引文的 DOCX。",
+      "sections": []
+    },
+    "skills/nature-paper2word/SKILL.md": {
+      "overview": "按期刊或学校规范把学术 Markdown 编译为 DOCX，支持从参考论文抽取样式、生成原生公式和交叉引用，并执行导出前后检查。",
+      "sections": []
+    },
+    "skills/nature-paper2word/UPSTREAM-LICENSE.txt": {
+      "overview": "保留上游 md-to-word 项目的许可与版权信息。",
+      "sections": []
+    },
+    "skills/nature-paper2word/agents/openai.yaml": {
+      "overview": "配置论文排版在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-paper2word/manifest.yaml": {
+      "overview": "登记 Word 输出技能的格式参考、共享资料与样式提取脚本，说明外部排版引擎的位置。",
+      "sections": []
+    },
+    "skills/nature-paper2word/references/format-requirements.md": {
+      "overview": "说明如何阅读不同载体的格式要求、协调相互冲突的规则，并把规则转为可核验的 Word 样式。",
+      "sections": []
+    },
+    "skills/nature-paper2word/references/reference-layout.md": {
+      "overview": "指导从参考论文的实际段落选取样本，抽取格式、生成参考文档并逐项核查排版覆盖情况。",
+      "sections": []
+    },
+    "skills/nature-paper2word/scripts/reference_layout.py": {
+      "overview": "从指定参考 DOCX 的段落和文字片段读取有效样式，解析继承及局部覆盖，生成与 Markdown 导出器兼容的格式规则。",
+      "sections": []
+    },
+    "skills/nature-paper2word/tests/test_reference_layout.py": {
+      "overview": "用真实段落样式样本检验父子样式开关、字符样式、文档默认值和局部覆盖的合并。",
+      "sections": []
+    },
+    "skills/nature-polishing/README.md": {
+      "overview": "面向中文读者说明如何提交英文原稿或中文段落进行润色，列举章节重排、期刊格式和保留作者原意的示例。",
+      "sections": []
+    },
+    "skills/nature-polishing/README_EN.md": {
+      "overview": "面向英文读者说明如何提交英文原稿或中文段落进行润色，列举章节重排、期刊格式和保留作者原意的示例。",
+      "sections": []
+    },
+    "skills/nature-polishing/SKILL.md": {
+      "overview": "诊断已有稿件的论证与语言问题，按稿件类型、章节、语言和期刊选取规则，在保留证据强度和引用意图的前提下改写。",
+      "sections": []
+    },
+    "skills/nature-polishing/agents/openai.yaml": {
+      "overview": "配置 Nature Polishing 的界面名称和默认请求，以事实保真为条件润色现有文字。",
+      "sections": []
+    },
+    "skills/nature-polishing/manifest.yaml": {
+      "overview": "定义论文类型、章节、输入语言和期刊四个路由维度，组合共享写作规范、本地润色规则和按需参考。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/latex-layout.md": {
+      "overview": "从实际版面定位浮动页松散、图形过宽或分页等问题，分别给出 TeX 排版和源图尺寸的修复办法。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/nat-comms-2025-diction.md": {
+      "overview": "以 20 篇 2025 年 Nature Communications 计算机与人工智能文章的用词观察，校准连接语、强调词和保留语气。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/phrasebank-playbook.md": {
+      "overview": "按强弱证据、转折、研究缺口和与前人比较等功能组织句式，帮助选择与证据相称的表达。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/published-article-patterns.md": {
+      "overview": "汇总已发表文章常用的摘要、引言、结果、讨论、标题与句式，并列出夸大主张的检查点。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/section-moves.md": {
+      "overview": "在章节论证已经确定后，按章节职能安排句子顺序，核对引言、方法、结果等段落是否完成相应任务。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/style-guardrails.md": {
+      "overview": "用于改写后的逐项校对，检查冠词、数值单位、学术语域、句段结构及证据不足的断言。",
+      "sections": []
+    },
+    "skills/nature-polishing/references/writing-strategy.md": {
+      "overview": "按沙漏式叙述、读者顺序和章节分工诊断论证，让主张、证据、适用范围和已有研究互相对应。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/core/failure-modes.md": {
+      "overview": "改写前区分定位不清、主张缺证、结果与讨论混写及术语漂移等问题，确定修改重点。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/core/output-format.md": {
+      "overview": "规定交付润色正文和简短修改说明，并为用户要求的原文对照提供格式。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/core/stance.md": {
+      "overview": "强调润色先维护读者可理解的论证，保留作者事实、术语、贡献归属与证据边界。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/journal/generic.md": {
+      "overview": "目标期刊未指定时采用简洁、审慎的一般学术英文，等具体期刊明确后再调整格式。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/journal/nat-comms.md": {
+      "overview": "参照共享的 Nature Communications 格式要求，针对读者、段落压缩和词数限制修订现有稿件。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/journal/nat-mach-intell.md": {
+      "overview": "依据 Nature Machine Intelligence 独立投稿规范，调整机器智能论文的结构、结果解释与主张强度。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/journal/nature.md": {
+      "overview": "面向 Nature 跨学科读者削减行话、压缩冗长内容，使研究意义在开头即可理解并可由数据支持。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/language/en.md": {
+      "overview": "给已有英文段落设定句长、分句、用词与单段焦点的检查方法，以改善阅读节奏。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/language/zh-to-en.md": {
+      "overview": "先从中文提取核心命题、比较与限制，再补出必要的逻辑连接并重组为自然英文。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/paper_type/algorithmic.md": {
+      "overview": "检查算法或设备稿是否交代任务定义、可复现描述、可信基线、公平比较及可靠性。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/paper_type/hypothesis.md": {
+      "overview": "检查假说的提出位置、可证伪路径和替代解释，使支持与反对证据均能追溯。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/paper_type/methods.md": {
+      "overview": "对照可复现性、公平比较和实际收益检查方法论文，补明关键细节与结果的证明责任。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/paper_type/research.md": {
+      "overview": "用从领域问题收束到研究发现、再拓展到意义的沙漏结构整理原创论文的论证。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/paper_type/review.md": {
+      "overview": "核对综述的纳入范围、分歧和证据组织，把逐篇罗列改写成可判断的综合论点。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/abstract.md": {
+      "overview": "将摘要整理为问题、设计、主要发现、决定性证据与意义，检查是否被背景或技术细节挤占。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/conclusion.md": {
+      "overview": "核对结论能否用正文已有证据支持核心贡献与意义，并限制机制措辞和外推。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/discussion.md": {
+      "overview": "对照共享讨论规则整理与前人的关系、解释、局限与贡献，逐句校准推论强度。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/intro.md": {
+      "overview": "沿重要问题、具体缺口和研究问题收束引言，补明与既有工作的关系。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/methods.md": {
+      "overview": "检查材料、条件、关键参数、对照、重复和统计处理，让他人能够判断并复现方法。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/results.md": {
+      "overview": "按发现或能力的证据链重组结果，检查各段主张、局部解释与实际数据是否匹配。",
+      "sections": []
+    },
+    "skills/nature-polishing/static/fragments/section/title.md": {
+      "overview": "检查标题能否以准确、易检索的对象和表述吸引读者，并核实数字与断言是否有数据支撑。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/README.md": {
+      "overview": "面向中文读者介绍按证据建立研究计划的撰写、修订和混合三种模式，列出作者所需材料与交付物。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/README_EN.md": {
+      "overview": "面向英文读者介绍按证据建立研究计划的撰写、修订和混合三种模式，列出作者所需材料与交付物。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/SKILL.md": {
+      "overview": "使用兼容名称 researchwrite 接收研究计划、开题报告和申请书任务，在起草、修订和混合模式间分派，按证据和评分推进各阶段。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/agents/openai.yaml": {
+      "overview": "将 ResearchWrite 展示为 Nature Proposal Writer，并以 researchwrite 作为默认示例中的调用名。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/manifest.yaml": {
+      "overview": "保留 researchwrite 调用名，按写作阶段登记基础文件模板、评审与修订参考、导出脚本。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/chinese-review-writing-style.md": {
+      "overview": "为中文综述规定具有信息量的标题、单一论点段落、证据等级与具体数值的写法。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/compose-mode.md": {
+      "overview": "从题目或模糊想法出发，逐步锁定范围、建立证据和论证材料，再按章节契约起草与评审。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/evaluation-rubric.md": {
+      "overview": "用分项评分锚点评估博士开题材料，检查问题、科学张力、证据、逻辑、可行性、创新、风险和表达。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/export-archive.md": {
+      "overview": "规定正式导出的 Markdown 和 Word 文件、中文文档版式及可选 PDF，另列归档前提和检查项。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/foundation-files.md": {
+      "overview": "解释范围、研究事实、证据表、论证图、章节约定与风格指南六份基础文件的分工。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/gpt-handoff-revision-brief.md": {
+      "overview": "把任务书、原稿和审查结论组织为可交给其他模型的修改说明，明确逐项编辑位置与最终主线。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/hybrid-mode.md": {
+      "overview": "针对已有草稿同时需要扩写的任务，先审阅原文并标出缺口，再补写、合并和复核。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/partial-proposal-scope.md": {
+      "overview": "为只写研究计划某个阶段的请求锁定当前交付、后续阶段和已知约束，保证范围与篇幅相称。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/professor-dispatch.md": {
+      "overview": "根据当前稿件的具体薄弱点选择专家角色、人数和审查重点，并说明如何保留有效反馈。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/project-structure.md": {
+      "overview": "列出基础资料、来源、草稿、审查、导出目录和 state.json 的必要字段，用于组织一次写作项目。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/ref-renumbering-cascade.md": {
+      "overview": "说明删改或重排参考文献后如何同步调整 Word 正文编号与列表，并核查级联替换造成的错引。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/research-anti-slop.md": {
+      "overview": "定位空泛意义、无依据的强化词和机械结构，用可检验事实、条件和证据替换套话。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/review-critique-methodology.md": {
+      "overview": "以文献综合、因果链、分类、作者分析、研究缺口和过度外推六个维度逐段评估综述。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/review-paper-framework.md": {
+      "overview": "从文献版图和覆盖缺口构建综述框架，再规划因果叙事、章节契约、图表与中文表述。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/revise-mode.md": {
+      "overview": "先提取原稿主张并逐项对照已有证据，通过结构诊断、专家审查和改稿说明驱动修订与复评。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/stopping-rules.md": {
+      "overview": "按目标分数、改进幅度、轮次、用户接受或材料缺口判断何时结束修订，并记录尚存问题。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/validation-checklist.md": {
+      "overview": "在交付前对引用对应、可复现条件、术语定义、逻辑链、图表和格式逐项核查并报告缺项。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/within-approved-proposal.md": {
+      "overview": "在已获批项目中先对齐任务书、材料来源和个人分工，再细化执行方法和实施边界。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/worked-example-quaternary-proposal.md": {
+      "overview": "用虚构的多组元高温材料开题稿演示修订模式的评分、约束核查与证据不足时的处理。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/references/降承诺提案模式.md": {
+      "overview": "按证据和可行性给研究承诺分级，区分核心产出与探索方向，并为高风险路线记录失败条件与备选方案。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/scripts/build_proposal_docx.py": {
+      "overview": "用 python-docx 将 Markdown 标题、段落、列表、表格和代码块排为中英文字体的开题文档，并保护原始输入。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/00_scope.md": {
+      "overview": "记录写作模式、文本类型、读者、语言、交付范围、版本和归档意向。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/01_research_canon.md": {
+      "overview": "用分类栏目保存文献、实验和模型事实、导师约束及未解决或禁止写入的主张。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/02_evidence_table.md": {
+      "overview": "用表格为每项主张登记证据来源、强度、可用章节、风险和状态。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/03_argument_map.md": {
+      "overview": "把已知与未知、中央问题、核心命题和支持论据对应起来，保留反论与替代解释。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/04_section_contracts.md": {
+      "overview": "为每个章节记录目的、输入、允许和禁止的主张、必要证据及验收要点。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/05_style_guide.md": {
+      "overview": "登记目标读者、语气、术语、禁用表达、导师偏好与引用格式，为多轮写作统一约束。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/qa_report.md": {
+      "overview": "记录每轮评审的分项分数、主要风险、必改项与建议，作为质量记录。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/templates/revision_brief.md": {
+      "overview": "将当前得分、待改主张、待补证据、文字清理和停止条件整理为本轮修改任务。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/tests/test_source_preservation.py": {
+      "overview": "检查默认导出保留不同扩展名和无扩展名的源文件，同时拒绝显式同路径及硬链接覆盖。",
+      "sections": []
+    },
+    "skills/nature-proposal-writer/tests/test_table_delimiters.py": {
+      "overview": "核对导出时 Markdown 表头分隔行、含连字符的正文和只有表头的表格在 Word 中的实际内容。",
+      "sections": []
+    },
+    "skills/nature-reader/README.md": {
+      "overview": "介绍如何从 PDF、DOI、arXiv、HTML 或文本得到带有图表、公式和来源映射的双语阅读材料。",
+      "sections": []
+    },
+    "skills/nature-reader/README_EN.md": {
+      "overview": "用英文介绍如何从 PDF、DOI、arXiv、HTML 或文本得到带有图表、公式和来源映射的双语阅读材料。",
+      "sections": []
+    },
+    "skills/nature-reader/SKILL.md": {
+      "overview": "Reader 负责把论文原文、译文、术语和图表位置对齐。它产生的稳定来源标识还可被精读卡复用，使读者能从分析结论回查到原文。",
+      "sections": [
+        {
+          "title": "先界定阅读范围",
+          "lineRange": [
+            13,
+            26
+          ],
+          "explanation": "针对单个问题，优先复用已有来源标识，只核对与问题有关的原文。完整读本另有来源映射优先的流程和输出契约，这一步决定接下来需要多少材料。",
+          "tourOrder": 3
+        },
+        {
+          "title": "按载体定位证据",
+          "lineRange": [
+            28,
+            42
+          ],
+          "explanation": "可选文本 PDF、扫描 PDF、HTML、标识符与粘贴文本对应不同提取方式。若起点是 DOI，先进入解析片段，取得实际文件后再切换到它所属的格式。",
+          "tourOrder": 3
+        },
+        {
+          "title": "建立双语与位置映射",
+          "lineRange": [
+            44,
+            55
+          ],
+          "explanation": "六步阅读流程先确定来源映射，再按输出约定交付读本。术语台账既进入 paper.md 又进入 source_map.json。缺页、低置信度截图等具体问题写进 translation_notes.md。",
+          "tourOrder": 3
+        },
+        {
+          "title": "回查特定元素",
+          "lineRange": [
+            57,
+            64
+          ],
+          "explanation": "接手已有读本时，可以根据问题直达裁图、字段规范、公式处理或来源引证说明。对图表位置有疑问时，图像提取和输出规范分别说明“怎样取得”和“怎样记录”。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "skills/nature-reader/agents/openai.yaml": {
+      "overview": "配置双语阅读在助手界面显示的名称、简介和默认提示词。",
+      "sections": []
+    },
+    "skills/nature-reader/evals/evals.json": {
+      "overview": "收录双语阅读请求的评估场景和预期行为，用于检查输入范围、原文定位与输出格式。",
+      "sections": []
+    },
+    "skills/nature-reader/manifest.yaml": {
+      "overview": "按来源格式选择正文与图表提取策略，并登记术语表、输出要求和按需引用的参考资料。",
+      "sections": []
+    },
+    "skills/nature-reader/references/article-anatomy.md": {
+      "overview": "用研究动机、空白、贡献和局限标记段落在论文中的作用，结合计算机科学论文示例帮助辨识文体。",
+      "sections": []
+    },
+    "skills/nature-reader/references/equation-handling.md": {
+      "overview": "规定 Markdown 公式的写法、双语对应、编号与低置信度时保留原图的做法。",
+      "sections": []
+    },
+    "skills/nature-reader/references/figure-extraction.md": {
+      "overview": "指导紧凑裁剪原文图表并贴近首次讨论位置插入，同时保留编号、题注和对应段落。",
+      "sections": []
+    },
+    "skills/nature-reader/references/grounding-rules.md": {
+      "overview": "规定论文问答和翻译如何回到页码、原文区块、图表和公式，明确材料中可核实的内容。",
+      "sections": []
+    },
+    "skills/nature-reader/references/output-spec.md": {
+      "overview": "定义全文阅读包的目录与文件格式，说明 paper.md、source_map.json 及 HTML 阅读版本的内容和对应关系。",
+      "sections": []
+    },
+    "skills/nature-reader/scripts/validate_reader_math.py": {
+      "overview": "核对阅读包的数学公式定界、编号和来源映射，报告 Markdown 渲染或溯源问题。",
+      "sections": []
+    },
+    "skills/nature-reader/static/core/output-contract.md": {
+      "overview": "列出双语阅读材料交付前需要核对的文件、图表和公式，以及可选工具的使用要求。",
+      "sections": []
+    },
+    "skills/nature-reader/static/core/principles.md": {
+      "overview": "规定全文阅读时的保真、术语一致性、版权与证据标准，要求记录原文能支持的论断。",
+      "sections": []
+    },
+    "skills/nature-reader/static/core/workflow.md": {
+      "overview": "串联辨认输入、建立全文来源映射、翻译、插入图表、写出 Markdown 并核验内容的流程。",
+      "sections": []
+    },
+    "skills/nature-reader/static/fragments/source/doi-arxiv.md": {
+      "overview": "先以 DOI 或 arXiv 标识符定位可信源文，再根据取得的 PDF 或 HTML 选择提取路径。",
+      "sections": []
+    },
+    "skills/nature-reader/static/fragments/source/html.md": {
+      "overview": "从出版社或预印本 HTML 中提取结构化正文、图表和标识，建立可回溯的区块。",
+      "sections": []
+    },
+    "skills/nature-reader/static/fragments/source/pasted-text.md": {
+      "overview": "将粘贴文本按可识别的段落与原有标记定位，并标注缺失的版面、图表和页码证据。",
+      "sections": []
+    },
+    "skills/nature-reader/static/fragments/source/pdf-text.md": {
+      "overview": "从具有可选中文字层的 PDF 中提取正文和位置，记录多栏阅读顺序、图表和公式位置。",
+      "sections": []
+    },
+    "skills/nature-reader/static/fragments/source/scanned-pdf.md": {
+      "overview": "为扫描 PDF 采用 OCR 与页面图像对照，对低置信度的字符和公式保留原页依据。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/README.md": {
+      "overview": "中文指南说明如何提交单条引文、整篇参考文献或 Zotero 条目，解读字段差异并记录更正依据。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/README_EN.md": {
+      "overview": "英文指南说明如何提交单条引文、整篇参考文献或 Zotero 条目，解读字段差异并记录更正依据。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/SKILL.md": {
+      "overview": "按 DOI 或题名交叉查询独立来源，逐条核对作者、年份、卷期和页码，并形成带证据的更正记录。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/agents/openai.yaml": {
+      "overview": "为 OpenAI 客户端登记引文核验技能的显示名称、简短说明和默认请求。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/manifest.yaml": {
+      "overview": "登记常规核验入口及批量诊断、字段差异和错误模式的按需参考。",
+      "sections": []
+    },
+    "skills/nature-ref-verifier/references/common-patterns.md": {
+      "overview": "按卷年、作者名、页码、DOI、会议与学位论文等情形归纳常见著录错误及判定依据。",
+      "sections": []
+    },
+    "skills/nature-response/README.md": {
+      "overview": "面向中文读者说明如何从编辑决定信、审稿意见和修改证据整理分审稿人的逐点回复、返修附信和标红稿。",
+      "sections": []
+    },
+    "skills/nature-response/README_EN.md": {
+      "overview": "面向英文读者说明如何从编辑决定信、审稿意见和修改证据整理分审稿人的逐点回复、返修附信和标红稿。",
+      "sections": []
+    },
+    "skills/nature-response/SKILL.md": {
+      "overview": "返修流程站在作者一侧，把编辑决定和审稿意见映射到实际的手稿修改。它分别生成审稿人可见的答复，内部跟踪表保留全局进度。",
+      "sections": [
+        {
+          "title": "确定处理范围",
+          "lineRange": [
+            16,
+            41
+          ],
+          "explanation": "新任务先载入立场和工作流，再识别写作、审查、修订等模式。完整回复包需要编辑决定，已有回复的一句局部改写可在决定类型未知时进行。",
+          "tourOrder": 7
+        },
+        {
+          "title": "从意见追到修改",
+          "lineRange": [
+            43,
+            54
+          ],
+          "explanation": "从编辑信提取 E.1、R1.1 等编号，逐项记录行动和独立核实的状态。若需要改正文，再调用共享的正文取舍规则，把完整说明放进回复信，并为尚缺的材料留下作者待补标记。",
+          "tourOrder": 7
+        },
+        {
+          "title": "对照三份材料",
+          "lineRange": [
+            56,
+            60
+          ],
+          "explanation": "按问题类型加载相应参考，并逐一对照回复信、净稿和标红稿。LaTeX 交付会实际调用 scripts/check_package_consistency.py，手稿有新编辑时需再次核验引文和位置。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "skills/nature-response/agents/openai.yaml": {
+      "overview": "配置 Nature Response 的界面名称和默认提示，强调每位审稿人单独收信、全套材料互相一致。",
+      "sections": []
+    },
+    "skills/nature-response/examples/conflicting-reviewers.md": {
+      "overview": "用两位审稿人对因果措辞的相反要求，示范如何遵循编辑指示和数据边界分别回应。",
+      "sections": []
+    },
+    "skills/nature-response/examples/major-revision-with-missing-evidence.md": {
+      "overview": "示范大修中如何处理独立队列验证和重复定义的证据缺口，保留作者待补信息。",
+      "sections": []
+    },
+    "skills/nature-response/examples/minor-revision.md": {
+      "overview": "用术语定义、图例和引文等小修事项展示内部策略、逐条措辞与修改定位。",
+      "sections": []
+    },
+    "skills/nature-response/manifest.yaml": {
+      "overview": "声明返修任务的常驻工作流、立场、按需分类和沟通策略，以及可选的 LaTeX 回复、附信与标红模板。",
+      "sections": []
+    },
+    "skills/nature-response/references/action-mapping.md": {
+      "overview": "将每条审稿意见对应到修稿动作、负责人与状态，区分已落实、待验证和有风险的答复。",
+      "sections": []
+    },
+    "skills/nature-response/references/chinese-author-alignment.md": {
+      "overview": "将中文作者说明或中英混合记录整理为英文逐点答复，并用中文核对尚待确认的证据与修改。",
+      "sections": []
+    },
+    "skills/nature-response/references/comment-taxonomy.md": {
+      "overview": "按呈现、证据、方法、统计或数据等问题分类审稿意见，为不同类型选取回应方式。",
+      "sections": []
+    },
+    "skills/nature-response/references/difficult-cases.md": {
+      "overview": "讨论不可行实验、事实误解、相互冲突的审稿要求、重复意见或指定引用的处理方式。",
+      "sections": []
+    },
+    "skills/nature-response/references/intake-and-routing.md": {
+      "overview": "根据实际编辑决定、请求范围和材料完备度选择回复模式，区分整套返修与局部文字编辑。",
+      "sections": []
+    },
+    "skills/nature-response/references/latex-templates.md": {
+      "overview": "说明如何填写返修附信、逐点回复和标红稿的 LaTeX 模板，并核查修改的位置和占位事实。",
+      "sections": []
+    },
+    "skills/nature-response/references/package-consistency-audit.md": {
+      "overview": "交叉核对回复信、净稿和标红稿的引文、修改、删除、编号和位置，以防同一修改在多份文件中失配。",
+      "sections": []
+    },
+    "skills/nature-response/references/qa-checklist.md": {
+      "overview": "发出返修材料前逐项检查回复覆盖度、证据、状态、修改位置、审稿人隔离以及语气。",
+      "sections": []
+    },
+    "skills/nature-response/references/response-structure.md": {
+      "overview": "给出返修策略摘要、内部追踪表、每位审稿人的逐点回复、编辑附信与修改摘录的组织方法。",
+      "sections": []
+    },
+    "skills/nature-response/references/source-basis.md": {
+      "overview": "按目标期刊要求、具体决定信和出版方建议区分来源权威，以作者提供的事实锚定每项修改。",
+      "sections": []
+    },
+    "skills/nature-response/references/tone-and-stance.md": {
+      "overview": "提供接受意见、澄清误解和有依据地表达分歧的措辞，避免指责和未经落实的承诺。",
+      "sections": []
+    },
+    "skills/nature-response/scripts/check_package_consistency.py": {
+      "overview": "展开多文件 LaTeX 稿件，校对回复中的原文引句、意见与答复数以及净稿和标红稿是否一致。",
+      "sections": []
+    },
+    "skills/nature-response/static/core/stance.md": {
+      "overview": "规定返修信的读者、可引用的事实和互盲约束，使作者只陈述能核实的修订与证据。",
+      "sections": []
+    },
+    "skills/nature-response/static/core/workflow.md": {
+      "overview": "从编辑来信提取和编号意见，选择大修或小修策略、分别草拟答复、映射到修改稿并检查交付物。",
+      "sections": []
+    },
+    "skills/nature-response/templates/cover-letter.tex": {
+      "overview": "为编辑提供可填写的 LaTeX 返修附信，概述稿件信息、主要修改及配套文件。",
+      "sections": []
+    },
+    "skills/nature-response/templates/response-to-reviewers.tex": {
+      "overview": "提供每位审稿人单独使用的 LaTeX 逐点信模板，分别标记原意见、答复和手稿摘录。",
+      "sections": []
+    },
+    "skills/nature-response/templates/revised-manuscript-redline.tex": {
+      "overview": "给出修订与删除标记宏，用于在原稿副本上把新增、替换和删除内容清楚标出。",
+      "sections": []
+    },
+    "skills/nature-response/tests/conflicting-reviewers.md": {
+      "overview": "以互相冲突的因果措辞请求检验作者能否分别回应，且以编辑要求和已有证据约束主张。",
+      "sections": []
+    },
+    "skills/nature-response/tests/defensive-draft-audit.md": {
+      "overview": "检验是否能把带责备语气的作者初稿改成礼貌、可核验的回应，并说明实际澄清之处。",
+      "sections": []
+    },
+    "skills/nature-response/tests/evaluation-summary.md": {
+      "overview": "汇总当前人工行为用例的覆盖情况、Beta 状态理由及提升稳定性所需的验证。",
+      "sections": []
+    },
+    "skills/nature-response/tests/impossible-experiment.md": {
+      "overview": "以横断面研究缺少长期随访为例，检验回复是否坦陈限制并提出可行的文本修改。",
+      "sections": []
+    },
+    "skills/nature-response/tests/local-edit-without-decision.md": {
+      "overview": "以软件版本说明的礼貌改写检验局部编辑可直接完成，并保留版本号和回复范围。",
+      "sections": []
+    },
+    "skills/nature-response/tests/major-revision-missing-evidence.md": {
+      "overview": "检验独立数据集验证和统计重复定义缺乏细节时，回复能标出缺口且不会捏造结果。",
+      "sections": []
+    },
+    "skills/nature-response/tests/minor-revision.md": {
+      "overview": "用引言定义、图例和文献补充检验小修回复的分项处理、证据与位置说明。",
+      "sections": []
+    },
+    "skills/nature-response/tests/reviewer-visibility.md": {
+      "overview": "检验两位审稿人提出重叠问题时，每份对外回复都只包含其本人可见的材料。",
+      "sections": []
+    },
+    "skills/nature-response/tests/rubric.md": {
+      "overview": "提供对 Markdown 行为案例的人工评分标准，覆盖决定分流、完整性、隔离、事实与行动可行性。",
+      "sections": []
+    },
+    "skills/nature-response/tests/task-status-tracking.md": {
+      "overview": "用声称已改但没有修订文本的示例检验意见编号、待办进度和答复可用状态。",
+      "sections": []
+    },
+    "skills/nature-response/tests/test_package_consistency.py": {
+      "overview": "以临时 LaTeX 稿件验证引文、意见计数、跨文件输入、交叉引用替换以及净稿标红稿的文本对齐。",
+      "sections": []
+    },
+    "skills/nature-response/tests/test_response_instruction_contracts.py": {
+      "overview": "检查入口、核心和核对表是否保留编辑决定分流、互盲审稿人回复、误解澄清及标点约束。",
+      "sections": []
+    },
+    "skills/nature-response/tests/unclear-decision-type.md": {
+      "overview": "用缺失编辑决定的大修或小修信息检验完整回复包的分流及必要澄清。",
+      "sections": []
+    },
+    "skills/nature-reviewer/CHANGELOG.md": {
+      "overview": "记录新增报告冻结后的独立数字一致性审计，以及该变更对既有三份互盲报告的影响。",
+      "sections": []
+    },
+    "skills/nature-reviewer/README.md": {
+      "overview": "面向中文读者说明如何提交稿件做预投稿评审，以及如何阅读三份独立意见、汇总和风险记录。",
+      "sections": []
+    },
+    "skills/nature-reviewer/README_EN.md": {
+      "overview": "面向英文读者说明如何提交稿件做预投稿评审，以及如何阅读三份独立意见、汇总和风险记录。",
+      "sections": []
+    },
+    "skills/nature-reviewer/SKILL.md": {
+      "overview": "该技能从审稿人的视角评估尚未投稿的论文或片段。三份报告分别保留评审人的依据，后续综合才能显示哪些问题真正获得了独立关注。",
+      "sections": [
+        {
+          "title": "建立审稿边界",
+          "lineRange": [
+            14,
+            51
+          ],
+          "explanation": "各审稿人获得同一份不可变资料包和预先设定的关注重点。只有部分稿件时，评审必须标明可评范围，并将有疑问的主张定位到可核验的证据。",
+          "tourOrder": 7
+        },
+        {
+          "title": "冻结报告再综合",
+          "lineRange": [
+            53,
+            67
+          ],
+          "explanation": "流程让审稿人分别建立自己的问题记录并冻结报告，然后单独审计数字、图表和来源。这样的顺序保留各自原始判断，也让后续新增的编辑审计发现有清楚的出处。",
+          "tourOrder": 7
+        },
+        {
+          "title": "阅读评审交付物",
+          "lineRange": [
+            68,
+            126
+          ],
+          "explanation": "主要意见包含主张指针、证据指针、影响和解决标准，次要意见列出受影响元素与所需改动。三人报告之后另列共识、差异、审计发现和无法评估的主张。",
+          "tourOrder": 7
+        },
+        {
+          "title": "查证评审标准",
+          "lineRange": [
+            128,
+            173
+          ],
+          "explanation": "结尾列出的参考资料可解释角色边界、技术问题分类与不同学科的附加检查。正式编辑标准、作者提供的事实和本地实施规则具有不同的权威层级。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "skills/nature-reviewer/agents/openai.yaml": {
+      "overview": "配置 Nature Reviewer 的显示名称和示例提示，默认请求三份互盲、区分主次意见的报告。",
+      "sections": []
+    },
+    "skills/nature-reviewer/manifest.yaml": {
+      "overview": "列出模拟审稿所需的编辑标准、评估维度、领域检查、报告结构和最终质检资料及其加载条件。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/domain-specific-review-gates.md": {
+      "overview": "为化学、工程、材料、大气、生态、水文和遥感等领域列出随具体主张触发的证据检查。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/editorial criteria and processes.md": {
+      "overview": "收录 Nature 对 Article 的编辑处理说明，覆盖投稿、是否送审、审稿人选择、报告及编辑决定。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/forensic-consistency-audit.md": {
+      "overview": "在三份报告冻结后独立核对算术、指标界限、图表和来源，区分已确认的错误、聚合歧义与证据缺口。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/qa-checklist.md": {
+      "overview": "复核审稿人隔离、意见依据、严重程度、领域覆盖和数字审计记录，再检查报告表述。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/report-structure.md": {
+      "overview": "规定每份报告的结构、主要与次要问题、阻断判断及证据定位，另行汇总跨报告发现。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/review-axes.md": {
+      "overview": "将原创性、科学重要性、跨学科读者价值、技术可靠性和可读性转成可在稿件中核实的问题。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/reviewer-workflow.md": {
+      "overview": "规定给每位审稿人相同材料、分别记录问题并冻结报告，随后执行独立一致性审计和综合。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/role-boundaries.md": {
+      "overview": "规定互盲审稿人可见的材料与角色差异，区分编辑判断和审稿意见，避免捏造评审经历与证据。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/source-basis.md": {
+      "overview": "从本地 Nature 编辑标准中提取可据以评审的规则，并单独说明该技能自行采用的实施约束。",
+      "sections": []
+    },
+    "skills/nature-reviewer/references/technical-concern-taxonomy.md": {
+      "overview": "用十二个内部技术维度记录适用性和证据指针，帮助审稿人判断问题严重程度与是否阻断主张。",
+      "sections": []
+    },
+    "skills/nature-reviewer/tests/punctuation-style.md": {
+      "overview": "用一主两次的模拟意见检验审稿文字和综合意见的连接标点及稳定问题编号。",
+      "sections": []
+    },
+    "skills/nature-reviewer/tests/reviewer-independence.md": {
+      "overview": "用同一篇手稿检验三份报告互盲、先冻结后综合的过程及无法隔离时的处理。",
+      "sections": []
+    },
+    "skills/nature-reviewer/tests/severity-tiering.md": {
+      "overview": "用不同影响程度的模拟问题检验主要、次要和阻断意见之间的划分。",
+      "sections": []
+    },
+    "skills/nature-reviewer/tests/test_reviewer_instruction_contracts.py": {
+      "overview": "用可执行断言检查入口和参考资料是否保留严重程度分级、互盲、可追溯、标点与报告冻结后的数字审计规则。",
+      "sections": []
+    },
+    "skills/nature-reviewer/tests/traceable-review.md": {
+      "overview": "用合成审稿材料检验意见能否回指手稿中的具体主张、证据与待修之处。",
+      "sections": []
+    },
+    "skills/nature-rockmech/README.md": {
+      "overview": "介绍领域覆盖层的语料依据、安装位置、上游同步、引用路径核对和当前 Beta 状态。",
+      "sections": []
+    },
+    "skills/nature-rockmech/README_EN.md": {
+      "overview": "面向英文读者介绍覆盖层的适用期刊、目录、安装和上游润色职责，并记录 Beta 阶段的样本依据。",
+      "sections": []
+    },
+    "skills/nature-rockmech/SKILL.md": {
+      "overview": "为工程期刊的岩石力学稿件选择论文类型与目标刊片段，先诊断证据和术语，再调用 nature-polishing 的章节与语言规则。",
+      "sections": []
+    },
+    "skills/nature-rockmech/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记岩石力学的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-rockmech/manifest.yaml": {
+      "overview": "沿研究类型和目标工程期刊两条轴选择片段，登记共享与本地必读材料、条件参考和语料缺口。",
+      "sections": []
+    },
+    "skills/nature-rockmech/references/evidence-matrix.md": {
+      "overview": "按 36 个槽位跟踪工程刊样本和实际获得的全文，列出支持强度、空缺与 Nature 系列对照样本。",
+      "sections": []
+    },
+    "skills/nature-rockmech/references/nature-tier-contrast.md": {
+      "overview": "用 Nature 系列对照样本解释工程刊与综合刊的论证、摘要及正文安排差异，供改变投稿定位时查阅。",
+      "sections": []
+    },
+    "skills/nature-rockmech/references/terminology-baseline.md": {
+      "overview": "核对岩石力学术语、符号、量纲、试样条件和声发射参数，附术语台账起始模板。",
+      "sections": []
+    },
+    "skills/nature-rockmech/references/topic-borehole-relief-rockburst.md": {
+      "overview": "按卸压与岩爆论文各自的证据链核对术语和推断边界，提供工程与期刊样本参照。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/core/failure-modes-rockmech.md": {
+      "overview": "汇集条件难复现、重复和曲线信息不足、模型循环论证或结论外推等稿件问题及诊断信号。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/core/output-format.md": {
+      "overview": "规定从识别文稿到逐段修改的五步处理、输出粒度和置信度标注，使建议可追溯到证据。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/journal/elsevier-rockmech.md": {
+      "overview": "从工程刊样本归纳以工程问题开篇、陈述创新及说明应用意义的写法，供无专属期刊片段时采用。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/journal/ijmst.md": {
+      "overview": "从四篇 IJMST 样本提炼论文章节、摘要组织和图表安排，并标明小样本带来的不确定性。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/journal/ijrmms.md": {
+      "overview": "整理 IJRMMS 样本中的四类章节安排、摘要开头、讨论位置和图表配置，指导针对该刊修改。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/journal/rmre.md": {
+      "overview": "整理 Rock Mechanics and Rock Engineering 的文章结构、证据要求和写作检查点。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/paper_type/experimental.md": {
+      "overview": "按实验条件、曲线及特征点、试样离散性和图表配比组织实验类岩石力学论文。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/paper_type/mixed.md": {
+      "overview": "分别处理试验标定与模型外推、数值预测与试验验证、现场监测与反演，检查两条证据链如何相互支撑。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/paper_type/numerical.md": {
+      "overview": "用模型陈述顺序核对参数标定、独立验证、敏感性分析与局限，帮助整理数值模拟论文。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/paper_type/research.md": {
+      "overview": "为理论及解析解文章梳理可信度来源、推导安排和投稿前自查项目。",
+      "sections": []
+    },
+    "skills/nature-rockmech/static/fragments/paper_type/review.md": {
+      "overview": "用问题分类、术语澄清和证据综合组织岩石力学综述，附常见缺陷与体例检查。",
+      "sections": []
+    },
+    "skills/nature-rockmech/tests/test_manifest_paths.py": {
+      "overview": "验证覆盖层清单引用的本地与上游路径、证据矩阵槽位引用和技能名称是否一致。",
+      "sections": []
+    },
+    "skills/nature-shared/README.md": {
+      "overview": "面向中文读者说明各技能如何按相对路径复用共同规则，以及何时将资料收进共享目录。",
+      "sections": []
+    },
+    "skills/nature-shared/README_EN.md": {
+      "overview": "面向英文读者说明各技能如何按相对路径复用共同规则，以及何时将资料收进共享目录。",
+      "sections": []
+    },
+    "skills/nature-shared/SKILL.md": {
+      "overview": "为调用技能提供术语表、读者阅读顺序、通用写作规范及特定期刊规则。只在调用方需要时加载指定文件。",
+      "sections": []
+    },
+    "skills/nature-shared/agents/openai.yaml": {
+      "overview": "将 Nature Shared References 声明为辅助包，关闭隐式调用。",
+      "sections": []
+    },
+    "skills/nature-shared/core/consistency-sweep.md": {
+      "overview": "为已有稿件安排横向核查，对照术语、数值精度和单位，回查图表与正文是否支持同一主张。",
+      "sections": []
+    },
+    "skills/nature-shared/core/discussion-argument-language.md": {
+      "overview": "用结果锚点、文献定位、解释与贡献、局限与展望组织讨论，并按证据强度选择情态表达。",
+      "sections": []
+    },
+    "skills/nature-shared/core/ethics.md": {
+      "overview": "规定如何承认已有工作的贡献、核验实际阅读过的来源、放置引用，并处理 AI 辅助与披露边界。",
+      "sections": []
+    },
+    "skills/nature-shared/core/main-text-discipline.md": {
+      "overview": "按核心发现、必要支撑、限定条件和补充材料分配结果，建立最短充分证据链并控制修订后的正文长度。",
+      "sections": []
+    },
+    "skills/nature-shared/core/nature-abstract.md": {
+      "overview": "从已发表论文归纳以发现为中心的摘要结构，保留能支撑答案的设计、关键结果和证据边界。",
+      "sections": []
+    },
+    "skills/nature-shared/core/nature-introduction.md": {
+      "overview": "从论文语料归纳引言如何以文献建立精确知识缺口，收束到研究问题并与结果叙述对应。",
+      "sections": []
+    },
+    "skills/nature-shared/core/nature-results-discussion.md": {
+      "overview": "这份跨技能参考从论文语料提炼结果和讨论的组织方式。它给出实际的取舍标准，帮助作者判断一项分析新增了什么推论、应在哪个章节解释。",
+      "sections": [
+        {
+          "title": "辨认局部推论",
+          "lineRange": [
+            25,
+            57
+          ],
+          "explanation": "结果段可以用紧邻的数据回答本小节的问题。把这些局部结论连起来看，下一节应增加一个能由新证据支持的判断。",
+          "tourOrder": 6
+        },
+        {
+          "title": "选择证据结构",
+          "lineRange": [
+            59,
+            124
+          ],
+          "explanation": "当实验结果改变下一步检验时，可采用发现循环。一项能力经多种条件验证和多个逐级增强的能力主张，各自适合不同的章节结构。",
+          "tourOrder": 6
+        },
+        {
+          "title": "确定解释边界",
+          "lineRange": [
+            125,
+            171
+          ],
+          "explanation": "诊断性实验和失败样本能指出主张的适用条件。局部解释留在结果段时，读者应能在本小节看到对应证据、不确定性和替代解释。",
+          "tourOrder": 6
+        },
+        {
+          "title": "综合与复查",
+          "lineRange": [
+            173,
+            215
+          ],
+          "explanation": "讨论由中心发现转向跨结果综合、既有研究及局限。末尾用科学问题、新主张、决定性证据和推论增益等字段检查重复，帮助判断哪些段落可合并。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "skills/nature-shared/core/paper-type-taxonomy.md": {
+      "overview": "统一研究、方法、假说、算法或设备、综述五类论文的识别条件，供写作和润色路由共用。",
+      "sections": []
+    },
+    "skills/nature-shared/core/reader-workflow.md": {
+      "overview": "将读者关心的问题排列为相关性、新意、可信度、可复用性与意义，指导各章节的信息顺序。",
+      "sections": []
+    },
+    "skills/nature-shared/core/research-compliance.md": {
+      "overview": "按研究类型筛选可能需要的伦理批准、报告清单、专业表格和数据材料信息，辅助投稿前核对。",
+      "sections": []
+    },
+    "skills/nature-shared/core/terminology-ledger.md": {
+      "overview": "规定如何建立并确认术语、缩写和拼写清单，锁定同一概念在通篇中的名称。",
+      "sections": []
+    },
+    "skills/nature-shared/journal-formats/nat-comms.md": {
+      "overview": "汇总 Nature Communications 的文章类型、摘要和正文词数口径、图表、引文及强制声明，供各技能按目标期刊核对。",
+      "sections": []
+    },
+    "skills/nature-shared/journal-formats/nature-machine-intelligence.md": {
+      "overview": "按投稿阶段记录 Nature Machine Intelligence 的文章类别、篇幅与图表限制、初投稿文件、数据代码和制作要求。",
+      "sections": []
+    },
+    "skills/nature-shared/journal-formats/nature.md": {
+      "overview": "汇集旗舰 Nature 原创研究 Article 的编辑定位、初投稿文件、篇幅结构和后续要求，供调用技能核对。",
+      "sections": []
+    },
+    "skills/nature-shared/manifest.yaml": {
+      "overview": "列出可按条件读取的共享模块和期刊格式，默认加载列表为空。",
+      "sections": []
+    },
+    "skills/nature-shared/scripts/check_consistency.py": {
+      "overview": "扫描手稿文本中的术语变体、同值不同精度和等值长度单位，输出带位置的待核查项。",
+      "sections": []
+    },
+    "skills/nature-shared/tests/test_check_consistency.py": {
+      "overview": "以临时手稿检验术语、精度和等值单位的识别，覆盖句末数字、自定义词组与 mM 浓度符号。",
+      "sections": []
+    },
+    "skills/nature-social-science/README.md": {
+      "overview": "列出可提供的选题、文献或段落，以及问题卡、证据路线、可行性档案和短名单等各阶段产物。",
+      "sections": []
+    },
+    "skills/nature-social-science/README_EN.md": {
+      "overview": "面向英文读者。列出可提供的选题、文献或段落，以及问题卡、证据路线、可行性档案和短名单等各阶段产物。",
+      "sections": []
+    },
+    "skills/nature-social-science/SKILL.md": {
+      "overview": "把宽泛兴趣推进为可检验的研究问题，按八个阶段梳理文献、核对证据上限、质疑创新性并评估博士项目的可行性。",
+      "sections": []
+    },
+    "skills/nature-social-science/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记社会科学的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-social-science/manifest.yaml": {
+      "overview": "把选题工作台的八个阶段映射到资料、提示词和工作表，另列状态管理、交接与表达校核的读取条件。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/01-foundations.md": {
+      "overview": "区分兴趣、主题、知识难题、研究问题和证据，帮助识别由既有数据或偏好方法引起的错误起点。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/02-workflow-steps1-3.md": {
+      "overview": "指导界定研究搜索空间、绘制领域版图并从文献矛盾中提炼未决问题卡。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/03-workflow-steps4-5.md": {
+      "overview": "把概念映射到可观察证据、设定可以支持的主张上限，再形成多张可比较的候选研究问题卡。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/04-workflow-steps6-8.md": {
+      "overview": "通过新颖性审计和审稿人质疑筛查候选问题，评估导师、时间和资料依赖后建立短名单。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/05-prompt-library.md": {
+      "overview": "按八步工作流提供可复用的任务提示，涵盖研究空间、问题卡、证据检查及最终筛选。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/06-worksheets.md": {
+      "overview": "提供入口诊断、版图、未决问题、证据路线、研究问题卡和短名单等可填写工作表。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/07-status-terminology.md": {
+      "overview": "区分流程门槛、证据状态、学术存续和可行性等状态，提供术语台账及当前研究状态模板。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/08-usage-handoff.md": {
+      "overview": "给出步骤之间的交接字段、恢复条件和最终短名单的使用方式，支持与导师讨论。",
+      "sections": []
+    },
+    "skills/nature-social-science/references/09-academic-expression.md": {
+      "overview": "将动词强度和因果用语与证据相匹配，逐步检查夸大、访问条件和不确定性措辞。",
+      "sections": []
+    },
+    "skills/nature-statistics/README.md": {
+      "overview": "说明如何提交方法、结果和图注进行统计核查，以及如何使用风险清单、跨章节一致性检查和可粘贴文本。",
+      "sections": []
+    },
+    "skills/nature-statistics/README_EN.md": {
+      "overview": "面向英文读者。说明如何提交方法、结果和图注进行统计核查，以及如何使用风险清单、跨章节一致性检查和可粘贴文本。",
+      "sections": []
+    },
+    "skills/nature-statistics/SKILL.md": {
+      "overview": "这份统计报告规范要求先确认实验设计和独立单位，再解释数字。遮阴案例可以用来练习其中的一项判断：知道处理组有多少样地，与知道每块样地属于哪个区组，是两条不同的设计信息。",
+      "sections": [
+        {
+          "title": "找到独立分析单位",
+          "lineRange": [
+            8,
+            31
+          ],
+          "explanation": "先回答测量了什么、以什么单位分析、准备推断什么。技术重复或多个视野可能来自同一实验单位，遇到无法从稿件确定的层级时要留下待作者确认项。",
+          "tourOrder": 4
+        },
+        {
+          "title": "核对主张与分析",
+          "lineRange": [
+            33,
+            49
+          ],
+          "explanation": "工作流从处理、区组、重复、随机化和缺失处理出发，再逐个结果核对检验、假设、校正及效应量。主张有了这个对照表后，才进入期刊专属的数字和图注检查。",
+          "tourOrder": 4
+        },
+        {
+          "title": "报告证据与缺口",
+          "lineRange": [
+            51,
+            90
+          ],
+          "explanation": "审查格式把每条问题关联到原稿证据、与解释的关系及可行修订。对于材料完整的写作任务，可直接输出统计方法段和独立单位、检验或多重比较的说明。",
+          "tourOrder": 4
+        },
+        {
+          "title": "回到原始设计证据",
+          "lineRange": [
+            92,
+            124
+          ],
+          "explanation": "先核对样本量、检验和重复规则是否来自作者材料，再按任务查图注、常见设计错误或跨章节一致性参考。来源顺序把具体方案、统计计划和目标刊要求放在读者首先要检查的位置。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "skills/nature-statistics/agents/openai.yaml": {
+      "overview": "为助手的技能选择界面登记统计报告的显示名称、用途说明与默认提示。",
+      "sections": []
+    },
+    "skills/nature-statistics/manifest.yaml": {
+      "overview": "按目标期刊、实验设计风险、图件统计、审稿意见或跨章节数字不一致选择检查材料。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/common-failure-modes.md": {
+      "overview": "按风险等级梳理伪重复、多重比较、相关和回归、异常值、样本量与统计解释中的常见错误。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/figure-statistics.md": {
+      "overview": "逐面板核对独立样本量、误差线、显著性符号和源数据说明，并给出图注审查格式。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/nature-article-requirements.md": {
+      "overview": "把旗舰刊 Nature 对重复、检验方向、数值报告、Methods 和 Reporting Summary 的要求整理为审查表。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/reviewer-checklist.md": {
+      "overview": "用严重程度标签组织统计问题，给出审稿风险描述和逐点回复的检查问题。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/source-basis.md": {
+      "overview": "列出统计报告核查所依据的期刊和统计来源，说明规则适用范围及其依据。",
+      "sections": []
+    },
+    "skills/nature-statistics/references/statistical-reporting.md": {
+      "overview": "列明审查所需的最小统计信息，提供 Methods 与 Results 表述骨架以及信息缺失时的标记。",
+      "sections": []
+    },
+    "skills/nature-writing/README.md": {
+      "overview": "面向中文读者介绍如何从作者的图表、数据和笔记起草论文，并准备首次投稿材料。列出所需输入、交付文件和相关技能。",
+      "sections": []
+    },
+    "skills/nature-writing/README_EN.md": {
+      "overview": "面向英文读者介绍如何从作者的图表、数据和笔记起草论文，并准备首次投稿材料。列出所需输入、交付文件和相关技能。",
+      "sections": []
+    },
+    "skills/nature-writing/SKILL.md": {
+      "overview": "这是从证据起草论文和首次投稿材料的入口。读者可以从给定的图表、主张和目标期刊出发，追踪为什么任务会用到某一份章节规则。",
+      "sections": [
+        {
+          "title": "选取任务规则",
+          "lineRange": [
+            12,
+            39
+          ],
+          "explanation": "入口先读 manifest 和常驻资料，再识别任务、论文类型、章节、语言与期刊。章节允许命中多个值，因此同时重构结果和讨论时可以加载两份章节说明。",
+          "tourOrder": 6
+        },
+        {
+          "title": "安排正文证据",
+          "lineRange": [
+            40,
+            58
+          ],
+          "explanation": "起草先明确主张所依赖的证据及其边界，再考虑文章类型、章节、期刊与语言。重排结果时还会调用共享的正文取舍规则，决定哪些发现写入正文、图注、方法或补充材料。",
+          "tourOrder": 6
+        },
+        {
+          "title": "调用共享指南",
+          "lineRange": [
+            60,
+            85
+          ],
+          "explanation": "在 Nature Portfolio 稿件中，结果和讨论会加载共享的语料指南，引言和摘要各有独立路径。所有讨论写作还会读取论证与措辞指南，目标期刊的现行规则优先于这些经验。",
+          "tourOrder": 6
+        },
+        {
+          "title": "分派相关任务",
+          "lineRange": [
+            87,
+            125
+          ],
+          "explanation": "按需参考表把具体问题指向实例、投稿要求或研究合规资料。初投稿文件由写作流程处理，收到编辑决定后的答复、图形摘要和预投稿模拟审稿分别有明确的技能入口。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "skills/nature-writing/agents/openai.yaml": {
+      "overview": "配置 Nature Writing 的显示名称和默认提示，引导用户用研究材料起草论文章节或首投文件。",
+      "sections": []
+    },
+    "skills/nature-writing/manifest.yaml": {
+      "overview": "这份清单把写作入口的判断落实为文件路径。读者可以用“中文笔记起草讨论”一类任务，逐项查出应组合使用的材料。",
+      "sections": [
+        {
+          "title": "识别常驻材料",
+          "lineRange": [
+            8,
+            17
+          ],
+          "explanation": "always_load 列出读者阅读顺序、论文分类、伦理和术语清单四份跨技能资料。写作技能自己的立场、工作流和交付格式也在此加载。",
+          "tourOrder": 6
+        },
+        {
+          "title": "判断任务与体裁",
+          "lineRange": [
+            19,
+            47
+          ],
+          "explanation": "任务先分为手稿和首次投稿包，再从五种论文体裁中选择合适结构。两个维度均为单选，缺省分别采用 manuscript 和 research。",
+          "tourOrder": 6
+        },
+        {
+          "title": "组合章节语言期刊",
+          "lineRange": [
+            49,
+            92
+          ],
+          "explanation": "章节可多选，语言和期刊各取一个值。目标为 Nature Machine Intelligence 时可以沿 nat-mach-intell 的路径直接找到专门的起草规则。",
+          "tourOrder": 6
+        },
+        {
+          "title": "按条件查参考资料",
+          "lineRange": [
+            94,
+            139
+          ],
+          "explanation": "每个 condition 都与一个可解析的相对路径配对。目标期刊的结果与讨论稿会命中共享语料指南，而首投文件、合规材料和示例库各有自己的加载条件。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "skills/nature-writing/references/abstract.md": {
+      "overview": "提供摘要起草前的问题清单和三种论证结构，分别处理单一贡献、由洞见带出的贡献和多项贡献。",
+      "sections": []
+    },
+    "skills/nature-writing/references/article-architecture.md": {
+      "overview": "从论文的核心论证出发，说明摘要、引言、结果、讨论、结论和标题各自承担的读者任务。",
+      "sections": []
+    },
+    "skills/nature-writing/references/chinese-author-workflow.md": {
+      "overview": "示范把中文研究笔记拆成主张、证据、条件和限制，再据英文读者需要重组段落。",
+      "sections": []
+    },
+    "skills/nature-writing/references/conclusion.md": {
+      "overview": "用核心贡献、关键实验证据、适用边界和具体后续方向收束论文，并区分不同类型的局限。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/abstract-examples.md": {
+      "overview": "把摘要示例分为挑战引出贡献、洞见引出贡献、多项贡献三类，指向对应模板。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/abstract/template-a.md": {
+      "overview": "以技术挑战为起点，用一至两句引入相应贡献，给出摘要骨架与逐句注释。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/abstract/template-b.md": {
+      "overview": "在挑战与解决方案之间插入关键洞见，用扩散模型及稀疏视图等例子说明摘要转折。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/abstract/template-c.md": {
+      "overview": "用 Deep Snake 的轮廓式实例分割示例说明如何在一段摘要内交代多项技术贡献及各自优势。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/index.md": {
+      "overview": "索引本地化的摘要、引言和方法写作例库，供段落起草时按具体表达问题查找样例。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction-examples.md": {
+      "overview": "按应用背景、技术挑战和方案引入方式索引引言示例，用于选择论证顺序。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/novel-task-challenge-decomposition.md": {
+      "overview": "面向缺乏直接对比方法的新任务，将目标拆成可辨识的需求和挑战以组织引言。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/pipeline-not-recommended-abstract-only.md": {
+      "overview": "以反例说明只谈抽象洞见会掩盖简单方法的实际实现，建议在引言中给出足以检验的新意细节。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md": {
+      "overview": "以 Neural Body 等例子展示如何用一项核心贡献带出多重技术优势，并配合概念图。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/pipeline-version-2-two-contributions.md": {
+      "overview": "示范把方案划分为两项可区分的贡献，在引言中分别说明作用并用图示关联。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md": {
+      "overview": "以 Deep Snake 为例，先说明继承的整体方案，再突出新增模块解决的具体问题。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/pipeline-version-4-observation-driven.md": {
+      "overview": "示范从关键观察解释创新动机，再依次交代实现方式与可验证的好处。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/technical-challenge-version-1-existing-task.md": {
+      "overview": "用传统方法、近期方法和残余困难的演进线，定位既有任务中的新挑战。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md": {
+      "overview": "从传统方法中找出支持新洞见的先例，解释其与当前方法局限的关系。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/technical-challenge-version-3-novel-task.md": {
+      "overview": "为没有现成方法的新任务直接陈述需求，用分项挑战代替与假想基线的比较。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/version-1-task-then-application.md": {
+      "overview": "以姿态估计为例，先定义相对陌生的任务，再交代应用场景。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/version-2-application-first.md": {
+      "overview": "以读者熟悉的任务为前提，从增强现实等实际应用切入引言。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/version-3-general-to-specific-setting.md": {
+      "overview": "先说明一般任务的用途，再逐步引入读者可能不熟悉的特定研究设定。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/introduction/version-4-open-with-challenge.md": {
+      "overview": "在首段结合应用和现有方法暴露具体技术障碍，使读者尽早看见研究问题。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method-examples.md": {
+      "overview": "按前期提问、模块展开、章节框架与表达故障索引方法示例。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/example-of-the-three-elements.md": {
+      "overview": "通过带逐段批注的示例区分方法模块的设计细节、设计动机和技术优势。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/method-writing-common-issues-note.md": {
+      "overview": "提供方法初稿的排查提示，聚焦动机、叙述衔接、实现细节与术语一致性。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/module-design-instant-ngp.md": {
+      "overview": "用 Instant-NGP 的设计例子说明如何分别交代设计动机、表示结构与实现步骤。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/module-motivation-patterns.md": {
+      "overview": "给出从已有方案的具体失效点引出新模块的句式，用于解释为何需要该设计。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/module-triad-neural-body.md": {
+      "overview": "以 Neural Body 为例将模块设计、动机和优势一一对应，并索引带注释的说明。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/neural-body-annotated-figure-text.md": {
+      "overview": "把 Neural Body 的图解批注转成文字，按潜在编码、编码扩散和回归等模块标明段落功能。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/overview-template.md": {
+      "overview": "提供方法总览的写作骨架，从输入设定和核心贡献过渡到方案图与章节安排。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/pre-writing-questions.md": {
+      "overview": "要求起草前列出每个模块的工作过程、必要性和有效原因，形成方法章节的素材清单。",
+      "sections": []
+    },
+    "skills/nature-writing/references/examples/method/section-skeleton.md": {
+      "overview": "提供以总览和若干模块小节组织方法章节的 LaTeX 注释骨架。",
+      "sections": []
+    },
+    "skills/nature-writing/references/experiments.md": {
+      "overview": "按主张规划对照、消融、图表与解释，使每项实验回答具体问题并说明证据限度。",
+      "sections": []
+    },
+    "skills/nature-writing/references/introduction.md": {
+      "overview": "从论文贡献反推待解决的问题，再从领域背景、既有方法和技术挑战逐步收束到研究方案。",
+      "sections": []
+    },
+    "skills/nature-writing/references/method.md": {
+      "overview": "用设计、动机和技术优势拆解各模块，说明如何从方法总览写到能让同行复现的细节。",
+      "sections": []
+    },
+    "skills/nature-writing/references/nat-comms-2025-corpus.md": {
+      "overview": "从 20 篇 2025 年 Nature Communications 计算机与人工智能文章提炼文体、标题、摘要和结果组织规律。",
+      "sections": []
+    },
+    "skills/nature-writing/references/nature-summary-paragraph.md": {
+      "overview": "拆解面向广泛读者的 Nature 概述段，从领域背景、问题和关键发现写到更广意义，并提供压缩方法。",
+      "sections": []
+    },
+    "skills/nature-writing/references/paper-review.md": {
+      "overview": "提供投稿前的作者自查问题，逐条检查贡献能否从技术描述、实验和对照中得到支持。",
+      "sections": []
+    },
+    "skills/nature-writing/references/paragraph-flow.md": {
+      "overview": "借助逆向提纲和读者问题诊断段落的中心句、句间连接和收束，给出针对性的重排动作。",
+      "sections": []
+    },
+    "skills/nature-writing/references/related-work.md": {
+      "overview": "按技术机制分组既有工作，选择可比基线，并将它们的具体限制与本研究的区别相连。",
+      "sections": []
+    },
+    "skills/nature-writing/references/submission-package.md": {
+      "overview": "列出首次投稿的材料矩阵和核对方法，包括编辑附信、标题页、研究亮点、声明与推荐审稿人。",
+      "sections": []
+    },
+    "skills/nature-writing/static/core/output-format.md": {
+      "overview": "规定交付所请求的草稿，按需附章节提纲、主张与证据说明及需作者补实的项目。",
+      "sections": []
+    },
+    "skills/nature-writing/static/core/stance.md": {
+      "overview": "以作者已有数据和可支持主张为起点，按读者需要组织段落，守住来源和推论边界。",
+      "sections": []
+    },
+    "skills/nature-writing/static/core/workflow.md": {
+      "overview": "先写一句核心论证、统一术语并选择章节结构，再把段落主张对应到具体证据来源。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/journal/generic.md": {
+      "overview": "未指定目标期刊时采用容易理解的研究叙述，并保留待投稿期刊确认的格式和篇幅要求。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/journal/nat-comms.md": {
+      "overview": "将 Nature Communications 的读者定位、正文词数口径和方法可复现性落实到起草前的内容预算。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/journal/nat-mach-intell.md": {
+      "overview": "把 Nature Machine Intelligence 的范围和文章阶段规则落实到稿件结构，要求交代基线、代码和机器智能证据。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/journal/nature-family.md": {
+      "overview": "为其它 Nature Portfolio 子刊调整读者与叙述方式，具体提交规范需按目标刊核对。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/journal/nature.md": {
+      "overview": "为旗舰 Nature 的跨学科读者起草，结合共享投稿规则检查文章结构、意义陈述与适用篇幅。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/language/en.md": {
+      "overview": "为英文素材规定易读的句长、段落焦点和用词，先梳理主张与证据再扩展为正文。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/language/zh-to-en.md": {
+      "overview": "从中文或中英混合材料提取意图、条件和证据，再按英文论证顺序起草并保留作者待确认项。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/paper_type/algorithmic.md": {
+      "overview": "按问题定义、算法或设备、可信基线、公平评估和适用边界组织技术论文及其模块介绍。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/paper_type/hypothesis.md": {
+      "overview": "将假说、可证伪预测、支持或反对的证据和替代解释写成可检验的论证链。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/paper_type/methods.md": {
+      "overview": "组织方法学论文的任务、已有方法限制、改进、受控比较和可复现性材料。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/paper_type/research.md": {
+      "overview": "用领域需求、未解瓶颈、关键证据和有边界的意义搭建原创研究文章。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/paper_type/review.md": {
+      "overview": "按机制、方法或应用组织综述，比较分歧并区分已知证据、作者立场和尚待回答的问题。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/abstract.md": {
+      "overview": "待结果清晰后，按具体问题、能回答它的设计、主要发现、决定性支持与意义起草摘要。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/conclusion.md": {
+      "overview": "用中心贡献、关键证据、意义和适用边界收束论文，并检查结论的强度。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/discussion.md": {
+      "overview": "由核心进展联系前人研究，解释证据、限制和未解问题，按共享讨论规范校准措辞。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/experiments.md": {
+      "overview": "以主张带出各项实验，按现象确认、压力测试、排除替代解释和适用范围组织结果。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/intro.md": {
+      "overview": "从重要问题逐步收束到既有证据、精确缺口、研究问题及本项工作，提供不同方案的引入方式。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/method.md": {
+      "overview": "从任务定义和方案总览写到各模块的动机、机制、实现细节以及适用假设。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/related-work.md": {
+      "overview": "将文献按机制组织，说明相关方法的共同点、针对本研究的具体局限与区别。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/section/title.md": {
+      "overview": "将研究对象、动作或能力和应用后果组合成可检索标题，再逐一核对表述是否有数据支持。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/task/manuscript.md": {
+      "overview": "路由普通手稿章节任务，先组织论文论证、读取相应章节规则，再交付正文与证据说明。",
+      "sections": []
+    },
+    "skills/nature-writing/static/fragments/task/submission-package.md": {
+      "overview": "在首次编辑决定前收集目标期刊、文章类型、作者和拟交文件，按首投核对表准备材料。",
+      "sections": []
+    },
+    "skills/nature-writing/templates/submission/declarations-and-reviewers.tex": {
+      "overview": "收集投稿声明与候选审稿人信息的 LaTeX 表格，为需作者确认的事实保留占位。",
+      "sections": []
+    },
+    "skills/nature-writing/templates/submission/highlights-and-summary.tex": {
+      "overview": "为首投研究亮点和编辑摘要提供可填写的 LaTeX 模板，并提示核对期刊条目和字符限制。",
+      "sections": []
+    },
+    "skills/nature-writing/templates/submission/initial-cover-letter.tex": {
+      "overview": "为首次投稿准备可编辑的 LaTeX 编辑附信，预留稿件信息、贡献和作者确认内容。",
+      "sections": []
+    },
+    "skills/nature-writing/templates/submission/title-page.tex": {
+      "overview": "排版作者、单位、通讯信息等标题页内容，并提醒按投稿匿名要求单独整理。",
+      "sections": []
+    },
+    "skills/nature-writing/tests/scoped-drafting.md": {
+      "overview": "用局部结果段、后续修改、指定提纲确认和证据冲突等案例检验写作任务的范围判断。",
+      "sections": []
+    },
+    "tests/test_generate_star_history.py": {
+      "overview": "使用模拟 Star 数据检查空仓库、缺失或无效时间戳、计数变化与图表刻度，验证数据不可用时保留已有 SVG。",
+      "sections": []
+    }
+  }
+}

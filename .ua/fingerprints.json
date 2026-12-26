@@ -1,28 +1,9 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "3f036d8db022eadd1efb3058a432d69a3f3debad",
-  "generatedAt": "2026-12-05T04:47:49.924Z",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "b7c2b0b814304d0f041c51bebddf8fd6812a5154",
+  "generatedAt": "2026-12-26T09:14:35.907Z",
   "files": {
-    ".agents/plugins/marketplace.json": {
-      "filePath": ".agents/plugins/marketplace.json",
-      "contentHash": "956cdf27e61f762185441647938f1fa5d10f4bafc43010a9eb6e7a7d21ca755d",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 21,
-      "hasStructuralAnalysis": false
-    },
-    ".codex-plugin/plugin.json": {
-      "filePath": ".codex-plugin/plugin.json",
-      "contentHash": "d202209c2eadfc6774c79c1579e1a134bd13224b3fcb89af5596af4597f9a847",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 39,
-      "hasStructuralAnalysis": false
-    },
     ".gitattributes": {
       "filePath": ".gitattributes",
       "contentHash": "dbc0e2c3c85f13c86c7075580f68b008b678d91cd7eb301272dc5713ed3692db",
@@ -135,7 +116,7 @@
     },
     "RDA-results/RDA_shading_600dpi.tiff": {
       "filePath": "RDA-results/RDA_shading_600dpi.tiff",
-      "contentHash": "c1a70e4f545cd6b9833d7e6afe5f6be481249c339e3531df43cfa4ff1599138e",
+      "contentHash": "42ea50c408ed3b422a30e67a39d260f8e4f62041cba154237e88c9b6dc5464c8",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -175,7 +156,7 @@
     },
     "RDA-results/statistics.xlsx": {
       "filePath": "RDA-results/statistics.xlsx",
-      "contentHash": "258303503e614a5722121986097c731a35e08f41ca4271b08e16321ef8225fe3",
+      "contentHash": "7b7d0c567a72c661041fc80e9a640a94fed29cbd2f4d2d5d9ff6efff92f68000",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -185,32 +166,42 @@
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "3162534ffc7f33e9b48fd28ee4a56fca6b444e4be3865cb55b42590c5cde9c40",
+      "contentHash": "5b0583d982f7be8702adde872bfc8607c1b095cb32bfd50b28f89eeba7da62fe",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 673,
+      "totalLines": 321,
       "hasStructuralAnalysis": false
     },
     "README_EN.md": {
       "filePath": "README_EN.md",
-      "contentHash": "71b257262bd329a01084e819b3a9c41206625592f79fb9fb6fcea1c98e6da4c0",
+      "contentHash": "0d2198aec9b132284b19c0d8a676d363c7dc0485a9fe5962e553857bf77b965f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 761,
+      "totalLines": 346,
       "hasStructuralAnalysis": false
     },
     "assets/star-history-data.json": {
       "filePath": "assets/star-history-data.json",
-      "contentHash": "d63efa7b919bad60029ad99bcc89f57bcc7a57064d7f33dd3f3330f0dcb28f2a",
+      "contentHash": "b662a12579c623d020d967d617b57bf8188e8154c39a0dd6413375975597d2df",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 229,
+      "totalLines": 253,
+      "hasStructuralAnalysis": false
+    },
+    "docs/UA_ONBOARDING.md": {
+      "filePath": "docs/UA_ONBOARDING.md",
+      "contentHash": "c98a4b7a34ce53d51bd2b1106083eed026e6c6f6536953006530e48aeecb24ca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 75,
       "hasStructuralAnalysis": false
     },
     "docs/nature-paper-card-tutorial.md": {
@@ -265,12 +256,12 @@
     },
     "index.html": {
       "filePath": "index.html",
-      "contentHash": "1218e775871dfd7f852635ccb3c3c658f0f729c213e1733785c791cd2ab14154",
+      "contentHash": "a098a16f029528f622f2eb8fbc29215d5fc6d95e662515ed4c8322031d178fee",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 2833,
+      "totalLines": 416,
       "hasStructuralAnalysis": false
     },
     "pr-body-readme-mirror.md": {
@@ -1071,6 +1062,18 @@
           "specifiers": [
             "mock"
           ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
         }
       ],
       "exports": [
@@ -1362,6 +1365,18 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
           ]
         }
       ],
@@ -1673,6 +1688,66 @@
           "specifiers": [
             "Path"
           ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.transforms",
+          "specifiers": [
+            "ScaledTranslation"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
         }
       ],
       "exports": [
@@ -1779,7 +1854,7 @@
     },
     "scripts/tests/test_nature_figure_script_regressions.py": {
       "filePath": "scripts/tests/test_nature_figure_script_regressions.py",
-      "contentHash": "f43f94548e5b45b65ca48cf688b69833a110979af64e253e4ff71122953759ce",
+      "contentHash": "edf3411affe7ce6316d5da0c6a4f9677fb18002b1b3a26e4dcea2b4ae4089130",
       "functions": [
         {
           "name": "load_module",
@@ -1800,6 +1875,15 @@
           "properties": [],
           "exported": true,
           "lineCount": 12
+        },
+        {
+          "name": "HeatmapTutorialTests",
+          "methods": [
+            "test_paired_heatmap_preserves_zero_and_unavailable_values"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
         },
         {
           "name": "ValidateFigureWidthTests",
@@ -1876,6 +1960,12 @@
           ]
         },
         {
+          "source": "xml.etree.ElementTree",
+          "specifiers": [
+            "ET"
+          ]
+        },
+        {
           "source": "pathlib",
           "specifiers": [
             "Path"
@@ -1885,11 +1975,12 @@
       "exports": [
         "load_module",
         "PlotTemplatePathTests",
+        "HeatmapTutorialTests",
         "ValidateFigureWidthTests",
         "BackendConfigTests",
         "PanelAlignmentInputTests"
       ],
-      "totalLines": 87,
+      "totalLines": 108,
       "hasStructuralAnalysis": true
     },
     "scripts/tests/test_nature_figure_svg_audit.py": {
@@ -1967,6 +2058,138 @@
         "SvgSchematicAuditTests"
       ],
       "totalLines": 92,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/tests/test_nature_figure_title_spacing.py": {
+      "filePath": "scripts/tests/test_nature_figure_title_spacing.py",
+      "contentHash": "454ebd6c5fbc065086bd6fe935b454d86c84464751ee4aa4345168c6470ac375",
+      "functions": [],
+      "classes": [
+        {
+          "name": "TitleSpacingTests",
+          "methods": [
+            "setUp",
+            "figure",
+            "test_templates_and_constrained_layout",
+            "test_shared_title_spacing_preserves_other_layouts",
+            "test_export_measures_shared_title_after_spacing",
+            "test_single_panel_titles_are_measured_in_points",
+            "test_overpadded_suptitle_is_independent_of_panel_alignment",
+            "test_occupied_space_is_not_blank",
+            "test_hidden_and_slide_titles_are_ignored",
+            "test_top_colorbar_uses_real_space",
+            "test_exemption_and_invalid_manifest",
+            "test_tall_grid_can_have_overlapping_titles_despite_small_pad",
+            "test_preflight_is_literal_and_width_sensitive",
+            "test_volcano_export_keeps_size_and_labels_below_title"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 150
+        }
+      ],
+      "imports": [
+        {
+          "source": "importlib.util",
+          "specifiers": [
+            "importlib.util"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "patch"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "mpl"
+          ]
+        },
+        {
+          "source": "matplotlib.backends.backend_agg",
+          "specifiers": [
+            "FigureCanvasAgg"
+          ]
+        },
+        {
+          "source": "matplotlib.figure",
+          "specifiers": [
+            "Figure"
+          ]
+        },
+        {
+          "source": "audit_panel_alignment",
+          "specifiers": [
+            "audit"
+          ]
+        },
+        {
+          "source": "validate_figure",
+          "specifiers": [
+            "validate"
+          ]
+        },
+        {
+          "source": "plot_templates",
+          "specifiers": [
+            "templates"
+          ]
+        },
+        {
+          "source": "figure_safety",
+          "specifiers": [
+            "apply_journal_suptitle_spacing"
+          ]
+        },
+        {
+          "source": "audit_figure_collisions",
+          "specifiers": [
+            "collisions"
+          ]
+        },
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "pymupdf"
+          ]
+        }
+      ],
+      "exports": [
+        "TitleSpacingTests"
+      ],
+      "totalLines": 180,
       "hasStructuralAnalysis": true
     },
     "scripts/tests/test_nature_introduction_guidance.py": {
@@ -2287,7 +2510,7 @@
     },
     "scripts/tests/test_paper2ppt_group_bounds.py": {
       "filePath": "scripts/tests/test_paper2ppt_group_bounds.py",
-      "contentHash": "1ee24fb999e757f00941675d2bb3318fdce0aa30d4601f68c5e19105387b643f",
+      "contentHash": "1982119a417da84c22de1852f2ba5d615aa2598a8867c68bd7d81db124102690",
       "functions": [
         {
           "name": "shape",
@@ -2365,6 +2588,39 @@
           ],
           "exported": true,
           "lineCount": 9
+        },
+        {
+          "name": "connector",
+          "params": [
+            "x",
+            "y",
+            "w",
+            "h",
+            "preset",
+            "attrs"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_connector_bounds_in_audit",
+          "params": [
+            "tmp_path"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_rotated_straight_connectors_use_only_the_two_endpoints",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_connectors_do_not_generate_alignment_warnings",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
         }
       ],
       "classes": [],
@@ -2409,9 +2665,13 @@
         "test_scaled_and_nested_groups_compose",
         "test_group_rotation_and_flip_transform_corners",
         "test_images_tables_and_ungrouped_shapes_remain_supported",
-        "test_real_out_of_bounds_group_still_blocks"
+        "test_real_out_of_bounds_group_still_blocks",
+        "connector",
+        "test_connector_bounds_in_audit",
+        "test_rotated_straight_connectors_use_only_the_two_endpoints",
+        "test_connectors_do_not_generate_alignment_warnings"
       ],
-      "totalLines": 67,
+      "totalLines": 113,
       "hasStructuralAnalysis": true
     },
     "scripts/tests/test_update_reference_tocs.py": {
@@ -3120,6 +3380,12 @@
           "specifiers": [
             "Any"
           ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
         }
       ],
       "exports": [
@@ -3225,6 +3491,12 @@
           "specifiers": [
             "Any"
           ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
         }
       ],
       "exports": [
@@ -3241,22 +3513,22 @@
     },
     "skills/nature-academic-search/README.md": {
       "filePath": "skills/nature-academic-search/README.md",
-      "contentHash": "a8886a2c2ddb89f336c6d3c24a535b580981bfdd917cd2b4cdaa730f4ae27f25",
+      "contentHash": "3c4c5e9162ee8c341e3e7c159ad7f4b6448da1270e8ca2e1e077de2bc1a60ed3",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 55,
+      "totalLines": 59,
       "hasStructuralAnalysis": false
     },
     "skills/nature-academic-search/README_EN.md": {
       "filePath": "skills/nature-academic-search/README_EN.md",
-      "contentHash": "6de1a94fcbdf00392f7c34ee0d6b76ca1a5a5c218405c49fde4eea091aa66a8d",
+      "contentHash": "247a9fd1b69c215a0995ec299de30281552fad6ac693edfa462dedb4dfac7bfc",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 55,
+      "totalLines": 59,
       "hasStructuralAnalysis": false
     },
     "skills/nature-academic-search/SKILL.md": {
@@ -4503,6 +4775,24 @@
           "specifiers": [
             "DataSourceError"
           ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
         }
       ],
       "exports": [
@@ -4574,6 +4864,24 @@
           "specifiers": [
             "DataSourceError"
           ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "academic_search_server"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "academic_search_server"
+          ]
         }
       ],
       "exports": [
@@ -4618,6 +4926,12 @@
           "source": "sources.crossref",
           "specifiers": [
             "CrossRefSource"
+          ]
+        },
+        {
+          "source": "copy",
+          "specifiers": [
+            "copy"
           ]
         }
       ],
@@ -4703,6 +5017,12 @@
           "specifiers": [
             "ScienceDirectSource",
             "ScopusSource"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "mcp"
           ]
         }
       ],
@@ -4862,6 +5182,24 @@
           "source": "json",
           "specifiers": [
             "json"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "mcp"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "academic_search_server"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "academic_search_server"
           ]
         }
       ],
@@ -5031,6 +5369,18 @@
           "specifiers": [
             "patch"
           ]
+        },
+        {
+          "source": "sources.scopus",
+          "specifiers": [
+            "ScopusSource"
+          ]
+        },
+        {
+          "source": "sources.scopus",
+          "specifiers": [
+            "_search_entries"
+          ]
         }
       ],
       "exports": [
@@ -5125,6 +5475,12 @@
           "specifiers": [
             "MagicMock",
             "patch"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
           ]
         }
       ],
@@ -5290,6 +5646,270 @@
           "source": "pytest",
           "specifiers": [
             "pytest"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "requests",
+          "specifiers": [
+            "real_requests"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.crossref",
+          "specifiers": [
+            "CrossRefSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.pubmed",
+          "specifiers": [
+            "PubMedSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "utils.errors",
+          "specifiers": [
+            "DataSourceError"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "sources.arxiv",
+          "specifiers": [
+            "ArxivSource"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_detect_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_resolve_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_resolve_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_resolve_id_type"
+          ]
+        },
+        {
+          "source": "academic_search_server",
+          "specifiers": [
+            "_resolve_id_type"
           ]
         }
       ],
@@ -5575,12 +6195,12 @@
     },
     "skills/nature-academic-search/references/source-tiers.md": {
       "filePath": "skills/nature-academic-search/references/source-tiers.md",
-      "contentHash": "c10b0fe4c2c35c3d73d1a59b2d9557d0568a83607cfe2e1644d8d0d72106af83",
+      "contentHash": "ba1f4249b0aeb684b374d13c7325ee673f395546f1f3c3ea715d6d9da1c5ceb6",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 63,
+      "totalLines": 66,
       "hasStructuralAnalysis": false
     },
     "skills/nature-academic-search/references/workflows/wf1-multi-source-search.md": {
@@ -5635,12 +6255,12 @@
     },
     "skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md": {
       "filePath": "skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md",
-      "contentHash": "b8490243e85be0570924a4b672d180c8f29ed8731a4fdd667e41f5b76f7fea3e",
+      "contentHash": "7d6d6b2d0bff72cfb8049f97fbd21e0659366f52e3668a03326c4043a981b9a0",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 245,
+      "totalLines": 249,
       "hasStructuralAnalysis": false
     },
     "skills/nature-academic-search/scripts/academic_search.py": {
@@ -6191,6 +6811,44 @@
             "convert_from_arxiv",
             "get_extension"
           ]
+        },
+        {
+          "source": "converters",
+          "specifiers": [
+            "convert_from_medline",
+            "convert_from_crossref",
+            "convert_from_arxiv"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urlopen"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "_sys"
+          ]
+        },
+        {
+          "source": "preflight",
+          "specifiers": [
+            "check_endpoints"
+          ]
         }
       ],
       "exports": [
@@ -6279,12 +6937,12 @@
     },
     "skills/nature-academic-search/static/core/routing-and-ops.md": {
       "filePath": "skills/nature-academic-search/static/core/routing-and-ops.md",
-      "contentHash": "f304ca13f8d63f6a594112a71b42b5e7539bf10721f08475686edf67f6d629af",
+      "contentHash": "a48d89cebd96fd1b319e5cdc26f72497fe2a9b4f86d9a86feb461cb988ef4b88",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 109,
+      "totalLines": 197,
       "hasStructuralAnalysis": false
     },
     "skills/nature-academic-search/static/core/tools.md": {
@@ -7387,12 +8045,12 @@
     },
     "skills/nature-citation/static/core/principles.md": {
       "filePath": "skills/nature-citation/static/core/principles.md",
-      "contentHash": "fb3bdeab3b7f89f4dee5776fce3633038b65f4159471746d4d845dc036c6b868",
+      "contentHash": "e0d25749ae92f407b833d671fca17aca7c1bb0ab58d9dacb1a09353afb5a1521",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 48,
+      "totalLines": 50,
       "hasStructuralAnalysis": false
     },
     "skills/nature-citation/static/core/workflow.md": {
@@ -8780,6 +9438,18 @@
           "specifiers": [
             "Path"
           ]
+        },
+        {
+          "source": "pdfplumber",
+          "specifiers": [
+            "pdfplumber"
+          ]
+        },
+        {
+          "source": "pypdf",
+          "specifiers": [
+            "PdfReader"
+          ]
         }
       ],
       "exports": [
@@ -9951,6 +10621,12 @@
       "contentHash": "e4feb497b86cc4340e2bb73eeb5046c2a10168bf90c745ea85260a6ed0e884d3",
       "functions": [
         {
+          "name": "PROVIDER_CONFIG_URLS.arguments[0].arguments[0].arguments[0]",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
           "name": "safeSourceUrl",
           "params": [
             "value"
@@ -10558,6 +11234,12 @@
             "Any",
             "Optional"
           ]
+        },
+        {
+          "source": "jsonschema",
+          "specifiers": [
+            "jsonschema"
+          ]
         }
       ],
       "exports": [
@@ -10739,6 +11421,12 @@
           "specifiers": [
             "Any",
             "Optional"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
           ]
         }
       ],
@@ -10926,6 +11614,13 @@
             "validate_libraries",
             "validate_school_name",
             "validate_sso_domain"
+          ]
+        },
+        {
+          "source": "health_check",
+          "specifiers": [
+            "health_check",
+            "clear_cache"
           ]
         }
       ],
@@ -12184,12 +12879,12 @@
     },
     "skills/nature-figure/SKILL.md": {
       "filePath": "skills/nature-figure/SKILL.md",
-      "contentHash": "5aefe708a2531c5ddaa8ee74d5155d747e96c0f21a33143d38316b7c5c88ffc4",
+      "contentHash": "27a52e6d048677199d036542645fa8c7524e284c3e0cc51cc392acfb05cdbae6",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 146,
+      "totalLines": 148,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/agents/openai.yaml": {
@@ -13617,12 +14312,12 @@
     },
     "skills/nature-figure/references/api.md": {
       "filePath": "skills/nature-figure/references/api.md",
-      "contentHash": "1ec51840fdc45017735511b1275cada5e09f5d3e7dc44f35b2d8ba052809a4bc",
+      "contentHash": "ed4f072034890243a9ef38f17d143a1da09e3a77d4d485020a3b7493659bfb81",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 577,
+      "totalLines": 591,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/asset-adaptation.md": {
@@ -13657,12 +14352,12 @@
     },
     "skills/nature-figure/references/common-patterns.md": {
       "filePath": "skills/nature-figure/references/common-patterns.md",
-      "contentHash": "5f176c70bb846744374a27a342d03761ff9c0a0c7844f87867add3a66c448581",
+      "contentHash": "d51e417c76cded9529ae21b3a392f8b08235a559e12fa7b508d9fe44af9d4438",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 372,
+      "totalLines": 373,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/demos.md": {
@@ -13677,12 +14372,12 @@
     },
     "skills/nature-figure/references/design-theory.md": {
       "filePath": "skills/nature-figure/references/design-theory.md",
-      "contentHash": "e8b31da9dec01f552acca6aeffbd06c8dbf53e737d7138075d1f97619c43a47e",
+      "contentHash": "bc890992c6729e10f93f3dc47251bdbadd6c8f16ac5faa80e85f0b118667138c",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 468,
+      "totalLines": 485,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/figure-contract.md": {
@@ -13697,12 +14392,12 @@
     },
     "skills/nature-figure/references/figure-legend-conventions.md": {
       "filePath": "skills/nature-figure/references/figure-legend-conventions.md",
-      "contentHash": "7d00fc1839d5b152b289c8d892e723549be06c38ea75761763108a5ac34303fd",
+      "contentHash": "837343b1df538aff0d9a04a7f06a8bb12bf2f8c412bf1f2d00e13a2d060ae487",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 91,
+      "totalLines": 95,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/multipanel-evidence-architecture.md": {
@@ -13747,12 +14442,12 @@
     },
     "skills/nature-figure/references/qa-contract.md": {
       "filePath": "skills/nature-figure/references/qa-contract.md",
-      "contentHash": "4f31375cdb614d74eddb8aa7691c0bdfc8a8f20defcca27ce4a36192308748a8",
+      "contentHash": "10f251d463f83d7bbe6165f3e0a49a34fbbfb7416d2f3dd0448dbcc7a5527761",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 397,
+      "totalLines": 422,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/r-template-index.md": {
@@ -13767,7 +14462,7 @@
     },
     "skills/nature-figure/references/r-workflow.md": {
       "filePath": "skills/nature-figure/references/r-workflow.md",
-      "contentHash": "99af2cf2d9b715ce009b5fe01034f7d22998276baae1324027b66de5b6e326d4",
+      "contentHash": "2261cb140e0ee9f820f9f124ccdc77f9c60d212ab2c21b7212bf16b4ef0ec35b",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -13777,32 +14472,32 @@
     },
     "skills/nature-figure/references/template-catalog.md": {
       "filePath": "skills/nature-figure/references/template-catalog.md",
-      "contentHash": "f3dfe03d7ad6d004d17cb1f576e39020f55d1aa6d26f115a3be9ce6279e7d244",
+      "contentHash": "b16bd991f5e50ae5cee5a606e5713a66a5ebeefe350ac5fafcef3c677f7e648f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 34,
+      "totalLines": 39,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/tutorials.md": {
       "filePath": "skills/nature-figure/references/tutorials.md",
-      "contentHash": "0fbd92cedc8da312ec4b8655127d61ce2ba68f218b70a346d6716977ab4861d6",
+      "contentHash": "73928fda3825953f2d8d0d40997fb4be4dbbafb07a1aa2f192591e73ffcffcc1",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 261,
+      "totalLines": 271,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/vector-schematic-style-rules.md": {
       "filePath": "skills/nature-figure/references/vector-schematic-style-rules.md",
-      "contentHash": "fa96f0452b67deded2ce0437dc6bde7bedeae9dd438f18e22525d61953b32ee5",
+      "contentHash": "6cb6e20ed880d413100b13d5283536739d2322bc66536d2cbd1da047154b066f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 130,
+      "totalLines": 136,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/references/vector-schematic-workflow.md": {
@@ -14255,6 +14950,30 @@
             "Iterable",
             "Sequence"
           ]
+        },
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
+          ]
         }
       ],
       "exports": [
@@ -14299,7 +15018,7 @@
     },
     "skills/nature-figure/scripts/audit_panel_alignment.py": {
       "filePath": "skills/nature-figure/scripts/audit_panel_alignment.py",
-      "contentHash": "4ed2d6afe9db45aaf6ca26aeb264cfc251ae92b49ee9fbf117d926e1956acf56",
+      "contentHash": "052da805c67ed18919b5e5ad8d9ab9eb6013eeb28dc99f97afa121590c694f6e",
       "functions": [
         {
           "name": "_atomic_write_text",
@@ -14356,7 +15075,7 @@
           ],
           "returnType": "tuple[dict[str, Any] | None, list[str]]",
           "exported": true,
-          "lineCount": 124
+          "lineCount": 139
         },
         {
           "name": "_is_exempt",
@@ -14392,6 +15111,15 @@
           "returnType": "dict[str, Any]",
           "exported": true,
           "lineCount": 24
+        },
+        {
+          "name": "_title_findings",
+          "params": [
+            "layout"
+          ],
+          "returnType": "list[dict[str, Any]]",
+          "exported": true,
+          "lineCount": 25
         },
         {
           "name": "audit_layout_manifest",
@@ -14473,6 +15201,17 @@
           "lineCount": 12
         },
         {
+          "name": "_measure_title_gaps",
+          "params": [
+            "fig",
+            "axes",
+            "manifest"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 42
+        },
+        {
           "name": "matplotlib_layout_manifest",
           "params": [
             "fig",
@@ -14485,7 +15224,7 @@
           ],
           "returnType": "dict[str, Any]",
           "exported": true,
-          "lineCount": 100
+          "lineCount": 101
         },
         {
           "name": "require_matplotlib_panel_alignment",
@@ -14616,6 +15355,7 @@
         "_is_exempt",
         "_metric_spread",
         "_finding",
+        "_title_findings",
         "audit_layout_manifest",
         "exit_code",
         "render_text",
@@ -14624,13 +15364,14 @@
         "_alphabetic_id",
         "_font_is_bold",
         "_matplotlib_panel_label_anchor",
+        "_measure_title_gaps",
         "matplotlib_layout_manifest",
         "require_matplotlib_panel_alignment",
         "run_self_tests",
         "build_parser",
         "main"
       ],
-      "totalLines": 936,
+      "totalLines": 1025,
       "hasStructuralAnalysis": true
     },
     "skills/nature-figure/scripts/audit_pdf_text.py": {
@@ -14991,8 +15732,17 @@
     },
     "skills/nature-figure/scripts/figure_safety.py": {
       "filePath": "skills/nature-figure/scripts/figure_safety.py",
-      "contentHash": "0e3e9601aacdafca32ef5fbf1967bdeec0abbf7f564edfd711875432bd47c212",
+      "contentHash": "2c8deacbfe5414723493e9d6cc0dcef7cc8fe42ad7c3cab05d777f4200b6c3c7",
       "functions": [
+        {
+          "name": "apply_journal_suptitle_spacing",
+          "params": [
+            "fig"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 17
+        },
         {
           "name": "interp_monotone",
           "params": [
@@ -15029,13 +15779,20 @@
           "specifiers": [
             "np"
           ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "rcParamsDefault"
+          ]
         }
       ],
       "exports": [
+        "apply_journal_suptitle_spacing",
         "interp_monotone",
         "label_y_above"
       ],
-      "totalLines": 51,
+      "totalLines": 70,
       "hasStructuralAnalysis": true
     },
     "skills/nature-figure/scripts/generate_openrouter_schematic.py": {
@@ -15372,7 +16129,7 @@
     },
     "skills/nature-figure/scripts/plot_templates.py": {
       "filePath": "skills/nature-figure/scripts/plot_templates.py",
-      "contentHash": "e9a8b02768361910758f7188b35dab3e79b94b0783aea662017ef796ee7c736e",
+      "contentHash": "9f0dccdf6256bf5ef68a7a2f5b72345336f366ec0cf8365232b92a13c1fcdeae",
       "functions": [
         {
           "name": "require_dependencies",
@@ -15386,7 +16143,7 @@
           "params": [],
           "returnType": "None",
           "exported": true,
-          "lineCount": 23
+          "lineCount": 24
         },
         {
           "name": "normalize_prefix",
@@ -15408,6 +16165,15 @@
           "lineCount": 3
         },
         {
+          "name": "template_figure",
+          "params": [
+            "args"
+          ],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
           "name": "save_bundle",
           "params": [
             "fig",
@@ -15415,7 +16181,7 @@
           ],
           "returnType": "dict[str, str]",
           "exported": true,
-          "lineCount": 12
+          "lineCount": 19
         },
         {
           "name": "write_qa",
@@ -15523,7 +16289,7 @@
           ],
           "returnType": "tuple[dict[str, str], dict[str, Any]]",
           "exported": true,
-          "lineCount": 60
+          "lineCount": 70
         },
         {
           "name": "plot_roc",
@@ -15532,7 +16298,7 @@
           ],
           "returnType": "tuple[dict[str, str], dict[str, Any]]",
           "exported": true,
-          "lineCount": 35
+          "lineCount": 36
         },
         {
           "name": "plot_dotplot",
@@ -15541,7 +16307,7 @@
           ],
           "returnType": "tuple[dict[str, str], dict[str, Any]]",
           "exported": true,
-          "lineCount": 55
+          "lineCount": 56
         },
         {
           "name": "plot_marginal",
@@ -15559,7 +16325,7 @@
           ],
           "returnType": "tuple[dict[str, str], dict[str, Any]]",
           "exported": true,
-          "lineCount": 46
+          "lineCount": 47
         },
         {
           "name": "add_common_arguments",
@@ -15633,6 +16399,60 @@
             "Any",
             "Iterable"
           ]
+        },
+        {
+          "source": ".audit_panel_alignment",
+          "specifiers": [
+            "require_matplotlib_panel_alignment"
+          ]
+        },
+        {
+          "source": "audit_panel_alignment",
+          "specifiers": [
+            "require_matplotlib_panel_alignment"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "mpl"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.colors",
+          "specifiers": [
+            "LinearSegmentedColormap"
+          ]
+        },
+        {
+          "source": "matplotlib.lines",
+          "specifiers": [
+            "Line2D"
+          ]
+        },
+        {
+          "source": ".figure_safety",
+          "specifiers": [
+            "apply_journal_suptitle_spacing"
+          ]
+        },
+        {
+          "source": "figure_safety",
+          "specifiers": [
+            "apply_journal_suptitle_spacing"
+          ]
         }
       ],
       "exports": [
@@ -15640,6 +16460,7 @@
         "configure_style",
         "normalize_prefix",
         "with_extension",
+        "template_figure",
         "save_bundle",
         "write_qa",
         "read_csv_rows",
@@ -15660,12 +16481,12 @@
         "build_parser",
         "main"
       ],
-      "totalLines": 615,
+      "totalLines": 652,
       "hasStructuralAnalysis": true
     },
     "skills/nature-figure/scripts/validate_figure.py": {
       "filePath": "skills/nature-figure/scripts/validate_figure.py",
-      "contentHash": "efe65ff2ed243a7c09819bf3093a7cc167f6e829fe31a6f3e6fa0d9c99d72d31",
+      "contentHash": "c35813c8f4069058c035a2e2a6c5ccdc743736faddc95bb8aee46268da02fc8d",
       "functions": [
         {
           "name": "finding",
@@ -15878,6 +16699,16 @@
           "returnType": "Finding",
           "exported": true,
           "lineCount": 12
+        },
+        {
+          "name": "check_title_spacing",
+          "params": [
+            "source",
+            "backend"
+          ],
+          "returnType": "Finding",
+          "exported": true,
+          "lineCount": 43
         },
         {
           "name": "check_sampling",
@@ -16095,6 +16926,7 @@
         "check_resolution",
         "candidate_widths_mm",
         "check_dimensions",
+        "check_title_spacing",
         "check_sampling",
         "check_exclusions",
         "check_demo_data",
@@ -16109,7 +16941,7 @@
         "build_parser",
         "main"
       ],
-      "totalLines": 850,
+      "totalLines": 896,
       "hasStructuralAnalysis": true
     },
     "skills/nature-figure/static/core/contract.md": {
@@ -16124,7 +16956,7 @@
     },
     "skills/nature-figure/static/core/stance.md": {
       "filePath": "skills/nature-figure/static/core/stance.md",
-      "contentHash": "c7e6860e955a2ee9c24a30dbe88e28741da4eef8290c019e849c6b220ea0f07a",
+      "contentHash": "ba943542e2b291c1f830ba673f80a6bf4be35af6e8a4002c9cef9fefcbccb1a8",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -16134,17 +16966,17 @@
     },
     "skills/nature-figure/static/fragments/backend/python.md": {
       "filePath": "skills/nature-figure/static/fragments/backend/python.md",
-      "contentHash": "1d4809e4ec4ed2d40995d74828732012a6a72c941dfec341745a3118e9312865",
+      "contentHash": "14a2b47d26906b836184c48aa8f4e735d7c8474e7eed5917cd0b956c0db4fb15",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 57,
+      "totalLines": 67,
       "hasStructuralAnalysis": false
     },
     "skills/nature-figure/static/fragments/backend/r.md": {
       "filePath": "skills/nature-figure/static/fragments/backend/r.md",
-      "contentHash": "4839a77846f0f71a7a44f077ee8fc665460033e7006cb18a884562712d667e2d",
+      "contentHash": "7445d71462b6a2b23a83103a49ddfa1d8c01bd70404a1bcb5aab4122896b0b23",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -16351,6 +17183,660 @@
         "ResponseUrlSafetyTests"
       ],
       "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/README.md": {
+      "filePath": "skills/nature-gds-figure/README.md",
+      "contentHash": "87e48ff5943445349bc8d36633afc76483856be84e778199241eeb4fdd84f1d8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/README_EN.md": {
+      "filePath": "skills/nature-gds-figure/README_EN.md",
+      "contentHash": "fd0cd87ce8cbdc2ebae98f06df90ce71a32d265668acc80b0d309f178f5e5db9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/SKILL.md": {
+      "filePath": "skills/nature-gds-figure/SKILL.md",
+      "contentHash": "7f1aaf0a5dcf2256d8d0f9cfabb78d5fc909b4b48672e57a7f46b35a7de874f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 92,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/UPSTREAM-LICENSE.txt": {
+      "filePath": "skills/nature-gds-figure/UPSTREAM-LICENSE.txt",
+      "contentHash": "0b184c1c29cc663fcb26914736a9d2d1f6f9ad34014b3457315040361fad943b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/agents/openai.yaml": {
+      "filePath": "skills/nature-gds-figure/agents/openai.yaml",
+      "contentHash": "51f01808ccb4ba4729f262f98cef1d068d893786038932302419f1b8b13d6194",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/assets/tutorial.webp": {
+      "filePath": "skills/nature-gds-figure/assets/tutorial.webp",
+      "contentHash": "377afcf915dffc2c02baae60e683381856c46488752e254498e127ab73e48d2e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3940,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/examples/cantilever/cantilever.gds": {
+      "filePath": "skills/nature-gds-figure/examples/cantilever/cantilever.gds",
+      "contentHash": "d421b9604b366c88e5c838c669d5e2e9944e29cdd4545944bfc51aa90349ac5d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/examples/cantilever/process_plan.json": {
+      "filePath": "skills/nature-gds-figure/examples/cantilever/process_plan.json",
+      "contentHash": "29d97bac9c7a519603bb1d1f4f09f8b4b0920fe7e209bd8bc2aaf5f50dceca02",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/manifest.yaml": {
+      "filePath": "skills/nature-gds-figure/manifest.yaml",
+      "contentHash": "b0f1de39b529dd3d3d590f0204d77abdc3d828b37897a110224a1e491079dadf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/references/contracts.md": {
+      "filePath": "skills/nature-gds-figure/references/contracts.md",
+      "contentHash": "6458cfeff01669854e6ac8ed97ffc6fe9281580167bd2800689508e9bbe7b906",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "skills/nature-gds-figure/scripts/gds_figure.py": {
+      "filePath": "skills/nature-gds-figure/scripts/gds_figure.py",
+      "contentHash": "3c546ba4b7701ce99ba2d057c08f913938e6b9f07b6d3df0198acc391ed70c9d",
+      "functions": [
+        {
+          "name": "write_json",
+          "params": [
+            "path",
+            "obj"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_plan",
+          "params": [
+            "plan",
+            "audit",
+            "states"
+          ],
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "overview",
+          "params": [
+            "folder",
+            "steps",
+            "exploded"
+          ],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "run",
+          "params": [
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 84
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "unicodedata",
+          "specifiers": [
+            "unicodedata"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "xml.sax.saxutils",
+          "specifiers": [
+            "escape"
+          ]
+        },
+        {
+          "source": "inspect_gds",
+          "specifiers": [
+            "inspect"
+          ]
+        },
+        {
+          "source": "make_demo",
+          "specifiers": [
+            "make_demo"
+          ]
+        },
+        {
+          "source": "validate_process",
+          "specifiers": [
+            "validate_process"
+          ]
+        }
+      ],
+      "exports": [
+        "write_json",
+        "check_plan",
+        "overview",
+        "run",
+        "main"
+      ],
+      "totalLines": 231,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/scripts/inspect_gds.py": {
+      "filePath": "skills/nature-gds-figure/scripts/inspect_gds.py",
+      "contentHash": "818e34bfe5722faeaaf1b96a54082ad085f6535860616037fd52d72055f51acc",
+      "functions": [
+        {
+          "name": "digest",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "inspect",
+          "params": [
+            "input_path",
+            "cell_name"
+          ],
+          "exported": true,
+          "lineCount": 93
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "klayout.db",
+          "specifiers": [
+            "pya"
+          ]
+        }
+      ],
+      "exports": [
+        "digest",
+        "inspect"
+      ],
+      "totalLines": 111,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/scripts/make_demo.py": {
+      "filePath": "skills/nature-gds-figure/scripts/make_demo.py",
+      "contentHash": "268f6c48529c98428160d2f22ce2a60b80722feaec994b98a80196d91e78cc43",
+      "functions": [
+        {
+          "name": "make_demo",
+          "params": [
+            "source"
+          ],
+          "exported": true,
+          "lineCount": 95
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "klayout.db",
+          "specifiers": [
+            "pya"
+          ]
+        },
+        {
+          "source": "inspect_gds",
+          "specifiers": [
+            "inspect"
+          ]
+        }
+      ],
+      "exports": [
+        "make_demo"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/scripts/render.py": {
+      "filePath": "skills/nature-gds-figure/scripts/render.py",
+      "contentHash": "a7585cf27d68510701c4cc3f918ead5b7d221951783cf76ad60d89cbb3396883",
+      "functions": [
+        {
+          "name": "pigment",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "area",
+          "params": [
+            "ring"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "contains",
+          "params": [
+            "ring",
+            "centers"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "triangulate",
+          "params": [
+            "rings"
+          ],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "measure",
+          "params": [
+            "mesh",
+            "scale"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "build_part",
+          "params": [
+            "part",
+            "layer",
+            "origin_um",
+            "scale",
+            "pigment_name"
+          ],
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "studio",
+          "params": [
+            "objects"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "separate",
+          "params": [
+            "parts",
+            "distance"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "export",
+          "params": [
+            "folder",
+            "stem",
+            "exploded",
+            "render"
+          ],
+          "exported": true,
+          "lineCount": 126
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "bmesh",
+          "specifiers": [
+            "bmesh"
+          ]
+        },
+        {
+          "source": "bpy",
+          "specifiers": [
+            "bpy"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "mathutils",
+          "specifiers": [
+            "Vector",
+            "geometry"
+          ]
+        }
+      ],
+      "exports": [
+        "pigment",
+        "area",
+        "contains",
+        "triangulate",
+        "measure",
+        "build_part",
+        "studio",
+        "separate",
+        "export"
+      ],
+      "totalLines": 350,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/scripts/validate_process.py": {
+      "filePath": "skills/nature-gds-figure/scripts/validate_process.py",
+      "contentHash": "d44336b4196997ea4160113151a155282450f3781094484a770dd570f54d3f57",
+      "functions": [
+        {
+          "name": "require",
+          "params": [
+            "condition",
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "text",
+          "params": [
+            "value",
+            "where"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "number",
+          "params": [
+            "value",
+            "where",
+            "positive"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "identifiers",
+          "params": [
+            "value",
+            "where"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "validate_process",
+          "params": [
+            "manifest"
+          ],
+          "exported": true,
+          "lineCount": 127
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        }
+      ],
+      "exports": [
+        "require",
+        "text",
+        "number",
+        "identifiers",
+        "validate_process"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "skills/nature-gds-figure/tests/test_gds_figure.py": {
+      "filePath": "skills/nature-gds-figure/tests/test_gds_figure.py",
+      "contentHash": "0734cfdfe3e3b945dc8165a7f2ac808c3e450ae5acccdec95fd326722d2bf682",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LayoutTests",
+          "methods": [
+            "setUp",
+            "validate",
+            "test_datatypes_holes_and_release",
+            "test_cantilever_release",
+            "test_hierarchy_units_and_text",
+            "test_plan_must_match_source",
+            "test_incomplete_or_duplicate_map",
+            "test_pending_material_blocks_render",
+            "test_invalid_transitions",
+            "test_invalid_thickness",
+            "test_svg_links_and_escaped_text",
+            "test_exclusive_output"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 133
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "xml.etree",
+          "specifiers": [
+            "ElementTree"
+          ]
+        },
+        {
+          "source": "klayout",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "gds_figure",
+          "specifiers": [
+            "check_plan",
+            "overview",
+            "write_json"
+          ]
+        },
+        {
+          "source": "inspect_gds",
+          "specifiers": [
+            "digest",
+            "inspect"
+          ]
+        },
+        {
+          "source": "make_demo",
+          "specifiers": [
+            "make_demo"
+          ]
+        },
+        {
+          "source": "validate_process",
+          "specifiers": [
+            "validate_process"
+          ]
+        }
+      ],
+      "exports": [
+        "LayoutTests"
+      ],
+      "totalLines": 152,
       "hasStructuralAnalysis": true
     },
     "skills/nature-image2ppt/README.md": {
@@ -16732,6 +18218,12 @@
           "specifiers": [
             "Image"
           ]
+        },
+        {
+          "source": "pypdfium2",
+          "specifiers": [
+            "pdfium"
+          ]
         }
       ],
       "exports": [
@@ -16868,6 +18360,13 @@
           "source": "split_alpha_components",
           "specifiers": [
             "parse_names"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw"
           ]
         }
       ],
@@ -17433,6 +18932,15 @@
           "source": "deck_run_state",
           "specifiers": [
             "resolve_inside"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageColor",
+            "ImageDraw",
+            "ImageFont"
           ]
         }
       ],
@@ -18014,6 +19522,21 @@
           "specifiers": [
             "draw_overlay",
             "page_text_hints"
+          ]
+        },
+        {
+          "source": "runtime_env",
+          "specifiers": [
+            "config_path",
+            "read_config_file"
+          ]
+        },
+        {
+          "source": "paddle_text_hints",
+          "specifiers": [
+            "DEFAULT_MODEL",
+            "build_page_hints",
+            "submit_and_fetch"
           ]
         }
       ],
@@ -19057,6 +20580,30 @@
           "specifiers": [
             "urljoin",
             "urlparse"
+          ]
+        },
+        {
+          "source": ".runtime_env",
+          "specifiers": [
+            "config_path"
+          ]
+        },
+        {
+          "source": "runtime_env",
+          "specifiers": [
+            "config_path"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "openai",
+          "specifiers": [
+            "OpenAI"
           ]
         }
       ],
@@ -20591,6 +22138,13 @@
           "specifiers": [
             "Tuple"
           ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageFilter"
+          ]
         }
       ],
       "exports": [
@@ -20909,6 +22463,18 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
           ]
         }
       ],
@@ -22643,6 +24209,12 @@
           "specifiers": [
             "resolve_inside"
           ]
+        },
+        {
+          "source": "pypdfium2",
+          "specifiers": [
+            "pdfium"
+          ]
         }
       ],
       "exports": [
@@ -23228,17 +24800,18 @@
     },
     "skills/nature-image2ppt/tests/test_console_portability.py": {
       "filePath": "skills/nature-image2ppt/tests/test_console_portability.py",
-      "contentHash": "836116baa0e2b0ca87c4ee8157130bd1b668320f42f4864ea65b67e166a470f9",
+      "contentHash": "6f559664e5fd929964b0c87673ea6b47542beae05c1abad3fae165191c5f00e9",
       "functions": [],
       "classes": [
         {
           "name": "ConsolePortabilityTests",
           "methods": [
+            "test_runtime_errors_preserve_chinese_paths_on_legacy_windows_codepage",
             "test_page_qa_json_is_ascii_safe_on_legacy_windows_codepage"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 16
+          "lineCount": 40
         }
       ],
       "imports": [
@@ -23287,14 +24860,16 @@
         {
           "source": "support",
           "specifiers": [
-            "SCRIPTS"
+            "SCRIPTS",
+            "image2ppt_runtime_script",
+            "write_json"
           ]
         }
       ],
       "exports": [
         "ConsolePortabilityTests"
       ],
-      "totalLines": 34,
+      "totalLines": 58,
       "hasStructuralAnalysis": true
     },
     "skills/nature-image2ppt/tests/test_deck_slide_size.py": {
@@ -23843,7 +25418,7 @@
     },
     "skills/nature-image2ppt/tests/test_migration_parity.py": {
       "filePath": "skills/nature-image2ppt/tests/test_migration_parity.py",
-      "contentHash": "b952380ef9668e2d1f67a0058ad7e1b9e1529834f580a65e6940642e4626e2a3",
+      "contentHash": "7a9de5ef972cd7a9d1260927925569c1d09e71b7646363749b5f547f94c9bf0a",
       "functions": [],
       "classes": [
         {
@@ -23880,7 +25455,7 @@
       "exports": [
         "MigrationParityTests"
       ],
-      "totalLines": 54,
+      "totalLines": 56,
       "hasStructuralAnalysis": true
     },
     "skills/nature-image2ppt/tests/test_multi_agent_backend.py": {
@@ -24486,6 +26061,48 @@
             "binarize_page",
             "measure_leaves",
             "xy_cut"
+          ]
+        },
+        {
+          "source": "text_hints",
+          "specifiers": [
+            "attach_font_sizes"
+          ]
+        },
+        {
+          "source": "text_hints",
+          "specifiers": [
+            "cluster_glyph_heights"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "_json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "_os"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "_sub"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "paddle_text_hints",
+          "specifiers": [
+            "text_blocks_to_lines"
           ]
         }
       ],
@@ -26215,6 +27832,12 @@
           "specifiers": [
             "Any"
           ]
+        },
+        {
+          "source": "fitz",
+          "specifiers": [
+            "fitz"
+          ]
         }
       ],
       "exports": [
@@ -27340,6 +28963,30 @@
           "specifiers": [
             "sys"
           ]
+        },
+        {
+          "source": "cnipa_epub_parse",
+          "specifiers": [
+            "EpubSearchHit"
+          ]
+        },
+        {
+          "source": "playwright",
+          "specifiers": [
+            "playwright"
+          ]
+        },
+        {
+          "source": "cnipa_epub_crawler",
+          "specifiers": [
+            "search_epub_keyword"
+          ]
+        },
+        {
+          "source": "cnipa_epub_parse",
+          "specifiers": [
+            "hits_to_jsonable"
+          ]
         }
       ],
       "exports": [
@@ -27408,6 +29055,12 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "mammoth",
+          "specifiers": [
+            "mammoth"
           ]
         }
       ],
@@ -27575,6 +29228,30 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "mathtext"
+          ]
+        },
+        {
+          "source": "matplotlib.font_manager",
+          "specifiers": [
+            "FontProperties"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "matplotlib"
           ]
         }
       ],
@@ -27980,6 +29657,12 @@
             "Pt",
             "RGBColor"
           ]
+        },
+        {
+          "source": "math_render",
+          "specifiers": [
+            "render_markdown_math"
+          ]
         }
       ],
       "exports": [
@@ -28166,6 +29849,12 @@
           "specifiers": [
             "Path"
           ]
+        },
+        {
+          "source": "math_render",
+          "specifiers": [
+            "render_markdown_math"
+          ]
         }
       ],
       "exports": [
@@ -28267,6 +29956,18 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "pptx",
+          "specifiers": [
+            "Presentation"
+          ]
+        },
+        {
+          "source": "pptx.enum.shapes",
+          "specifiers": [
+            "MSO_SHAPE_TYPE"
           ]
         }
       ],
@@ -28501,6 +30202,12 @@
           "specifiers": [
             "qn"
           ]
+        },
+        {
+          "source": "latex2mathml.converter",
+          "specifiers": [
+            "convert"
+          ]
         }
       ],
       "exports": [
@@ -28648,6 +30355,25 @@
           "source": "pathlib",
           "specifiers": [
             "Path"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "ImageFont"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "PIL"
           ]
         }
       ],
@@ -30161,6 +31887,30 @@
           "specifiers": [
             "uuid"
           ]
+        },
+        {
+          "source": "msvcrt",
+          "specifiers": [
+            "msvcrt"
+          ]
+        },
+        {
+          "source": "fcntl",
+          "specifiers": [
+            "fcntl"
+          ]
+        },
+        {
+          "source": "pymupdf",
+          "specifiers": [
+            "fitz"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
         }
       ],
       "exports": [
@@ -30748,7 +32498,7 @@
     },
     "skills/nature-paper2ppt/scripts/audit_pptx_quality.py": {
       "filePath": "skills/nature-paper2ppt/scripts/audit_pptx_quality.py",
-      "contentHash": "e6a707c4c14c6325cb57bb66cfbea0066b8d794074c7443e7a3e6eb0aaa65e9d",
+      "contentHash": "6968617d61568aacefe2fce713f2f316825982fecbe39d370f1c1df3ae53f656",
       "functions": [
         {
           "name": "parse_xml",
@@ -30847,10 +32597,11 @@
           "name": "transformed_bounds",
           "params": [
             "bounds",
-            "transform"
+            "transform",
+            "straight_connector"
           ],
           "exported": true,
-          "lineCount": 10
+          "lineCount": 15
         },
         {
           "name": "extract_shapes",
@@ -30859,7 +32610,7 @@
           ],
           "returnType": "list[ShapeInfo]",
           "exported": true,
-          "lineCount": 24
+          "lineCount": 28
         },
         {
           "name": "chars_per_square_inch",
@@ -30929,7 +32680,7 @@
           ],
           "returnType": "None",
           "exported": true,
-          "lineCount": 21
+          "lineCount": 25
         },
         {
           "name": "audit_pptx",
@@ -31108,7 +32859,7 @@
         "parse_args",
         "main"
       ],
-      "totalLines": 436,
+      "totalLines": 451,
       "hasStructuralAnalysis": true
     },
     "skills/nature-paper2ppt/static/core/output-and-quality.md": {
@@ -35265,12 +37016,12 @@
     },
     "skills/nature-writing/references/experiments.md": {
       "filePath": "skills/nature-writing/references/experiments.md",
-      "contentHash": "ba4f469b4e65f5ee042d0d5891ff5182512fde60b66f014a7b035993ae1d4548",
+      "contentHash": "93821d15e0701b7b4320e96ac5d931acf7211e4bf63fff57d4259d729e0a33b8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 114,
+      "totalLines": 165,
       "hasStructuralAnalysis": false
     },
     "skills/nature-writing/references/introduction.md": {
@@ -35535,12 +37286,12 @@
     },
     "skills/nature-writing/static/fragments/section/experiments.md": {
       "filePath": "skills/nature-writing/static/fragments/section/experiments.md",
-      "contentHash": "299182cbc369969f203237058bccf4abd439ca5459290fe075fe3a3be4ed1f5d",
+      "contentHash": "8e279d0a5ad5d5548e5b9f7b99f920c7df10d31feb886a4f83d598b425220979",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 63,
+      "totalLines": 67,
       "hasStructuralAnalysis": false
     },
     "skills/nature-writing/static/fragments/section/intro.md": {

@@ -1,43 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T04:51:55Z",
+  "generatedAt": "2026-12-26T09:14:13Z",
   "files": {
-    ".agents/plugins/marketplace.json": {
-      "overview": "把仓库根目录登记为本地插件来源，将 Nature Skills 列入 Research 类别并声明安装与认证策略。",
-      "sections": []
-    },
-    ".codex-plugin/plugin.json": {
-      "overview": "这份插件声明把 Nature Skills 作为可发现的 Codex 插件登记起来。第 19 行把插件级元数据衔接到实际保存各科研技能的目录。",
-      "sections": [
-        {
-          "title": "确认插件身份",
-          "lineRange": [
-            2,
-            18
-          ],
-          "explanation": "名称、版本、作者、仓库和许可证共同描述这个插件的身份。关键词覆盖文献、写作、引用与科研绘图，可与首页的技能范围相互对照。",
-          "tourOrder": 1
-        },
-        {
-          "title": "找到技能目录",
-          "lineRange": [
-            19,
-            30
-          ],
-          "explanation": "skills 字段统一指向 ./skills/，因此同一插件可以暴露多个技能目录。其后的 interface 字段给出界面分类和概览，具体工作流要继续到相应 SKILL.md 查看。",
-          "tourOrder": 1
-        },
-        {
-          "title": "从示例请求开始",
-          "lineRange": [
-            31,
-            36
-          ],
-          "explanation": "defaultPrompt 给出三种可作为对话起点的英文请求。第三项把文献整理与引文工作流放进一个任务，读者可沿导览下一步查看检索工具怎样承接它。",
-          "tourOrder": 1
-        }
-      ]
-    },
     ".gitattributes": {
       "overview": "指示 Git 将 Markdown 作为文本处理，并在各操作系统上统一使用 LF 行尾。",
       "sections": []
@@ -75,25 +39,25 @@
             3,
             33
           ],
-          "explanation": "拉取请求只要涉及技能目录、双语 README、指定检查脚本或本工作流便可能触发。推送事件还要求分支是 main，因此只改图谱文件的学习分支提交不满足这里的路径条件。",
+          "explanation": "拉取请求和推送共用一组路径条件，覆盖双语 README、技能目录、列出的检查脚本和工作流本身。对推送事件还要检查分支，只有推送到 `main` 且改动匹配路径时才触发。",
           "tourOrder": 9
         },
         {
-          "title": "执行仓库检查",
+          "title": "运行仓库检查",
           "lineRange": [
             35,
             51
           ],
-          "explanation": "任务使用只读仓库权限，在 Ubuntu 运行器上检出代码并准备 Python 3.11。随后运行 python3 scripts/validate-repository.py，对应导览下一份源文件。",
+          "explanation": "任务只需读取仓库内容，运行环境为 Ubuntu 和 Python 3.11。顺着 `run` 字段可以找到 `python3 scripts/validate-repository.py`，下一份文件解释它如何检查技能目录和索引。",
           "tourOrder": 9
         },
         {
-          "title": "验证生成内容",
+          "title": "核对生成内容",
           "lineRange": [
             53,
             59
           ],
-          "explanation": "单元测试单独检查趋势图渲染。最后重新运行参考目录生成器，并用 git diff --exit-code 检查生成结果与提交内容是否一致。",
+          "explanation": "单元测试单独验证仓库星标趋势图的渲染。接下来运行 `scripts/update-reference-tocs.py` 重新生成参考文档目录。若生成结果改变了已跟踪文件，`git diff --exit-code` 就会返回非零状态，提醒维护者更新目录。",
           "tourOrder": 9
         }
       ]
@@ -127,12 +91,12 @@
           "tourOrder": 4
         },
         {
-          "title": "区分样本与区组",
+          "title": "区分样地与区组",
           "lineRange": [
             16,
             20
           ],
-          "explanation": "三个种植垄各含五种处理，共 15 个独立样地。现有记录只能确认这个设计，不能按样本编号后缀补回地块与垄的对应。因而当前排序用于探索，正式的区组置换 P 值记为不可用。",
+          "explanation": "试验采用随机完全区组设计，三个种植垄各有五种遮阴处理，共 15 个独立样地。重复编号的后缀无法确定样地所属的垄，因此现有冗余分析没有校正区组，只能用于探索。正式的区组置换 P 值目前不可得，不能据此判断差异是否显著。",
           "tourOrder": 4
         },
         {
@@ -150,7 +114,7 @@
             32,
             38
           ],
-          "explanation": "公开的工作簿去除了含逐条原始值的异常标记页，并保留其余统计表的数值。分析脚本引用私有输入工作簿及可选区组映射，复算时需要另外提供这些原始条件。",
+          "explanation": "公开工作簿去掉了含单次原始测量值的异常标记表，保留的统计结果表已逐单元格核对。查看现有结果无需运行 R。另行复算需要指定的 R 包和私有源数据，脚本引用的可选区组映射也未公开。",
           "tourOrder": 4
         }
       ]
@@ -168,52 +132,92 @@
       "sections": []
     },
     "README.md": {
-      "overview": "中文首页把科研任务、可安装单元和代码目录联系起来。第一次阅读时，可以从一个具体交付物出发，再到技能索引找到对应的入口与支持材料。",
+      "overview": "中文首页用典型请求介绍科研任务，再通过索引把 25 个可调用技能连到各自的说明页。沿着一项任务找到技能名后，可以对照目录树辨认智能体要读取的文件，以及安装时要保留的共享依赖。",
       "sections": [
         {
-          "title": "按交付物选入口",
+          "title": "找到安装入口",
           "lineRange": [
-            127,
-            142
+            1,
+            31
           ],
-          "explanation": "从表中的一组对照开始读：双语读本和中文组会幻灯片都可以从同一篇 PDF 开始，但各自交付的文件不同。明确目标产物后，再到索引查看对应技能的输入要求。",
+          "explanation": "顶部的技能数量徽章和“技能索引”链接都指向第 6 节。第 1 节给出一条完整安装请求，适用于支持安装技能的智能体。",
           "tourOrder": 1
         },
         {
-          "title": "识别共享依赖",
+          "title": "按交付物描述任务",
           "lineRange": [
-            144,
-            172
+            35,
+            50
           ],
-          "explanation": "每个顶层技能目录都是一个安装单元。示例中单装 Reader 要一并选取 nature-shared，原因是读本流程还要访问共享术语材料。",
+          "explanation": "同一篇论文可以做成带原图的双语 Markdown，也可以做成十分钟的中文组会幻灯片。示例把输入、输出和需要保留的证据写进请求。已经选定技能时，可以直接点名 `nature-reader` 等技能，再到详情页确认额外依赖。",
           "tourOrder": 1
         },
         {
-          "title": "沿索引进入技能",
+          "title": "对照两种制图入口",
           "lineRange": [
-            483,
-            512
+            130,
+            144
           ],
-          "explanation": "索引每行同时给出技能状态、用途、触发词和详情页。查找一个名称后，沿详情页对照实际输入和交付物。表头之前说明了共享包没有单独计入这 24 个工作流。",
+          "explanation": "表格把用途、状态、触发词和详情页并排列出。比较前两行，绘制数据图可选 `nature-figure`，从 GDSII 版图和工艺记录建模则选 `nature-gds-figure`。表头单列说明了 `nature-shared` 的用途，完整安装包含它，技能数只统计可调用的条目。",
           "tourOrder": 1
         },
         {
-          "title": "分清目录职责",
+          "title": "沿索引找相邻任务",
           "lineRange": [
-            516,
-            545
+            145,
+            160
           ],
-          "explanation": "目录树给出了从用户说明到执行规范的路径。读者可先用 README 查用法，再查 SKILL.md 的调度步骤，遇到具体场景时才进入 manifest、static 或 references。",
+          "explanation": "`nature-reader` 交付带来源定位的全文读本，`nature-paper-card` 把实验与结论编排成精读卡。制作汇报时也要看输入，`nature-paper2ppt` 从论文组织内容，`nature-image2ppt` 从图片或扫描页重建可编辑对象。核验引文、查找文献和获取全文另有各自的入口。",
+          "tourOrder": 1
+        },
+        {
+          "title": "读懂技能目录",
+          "lineRange": [
+            162,
+            193
+          ],
+          "explanation": "共享原则要求给出规则依据和可直接使用的产物。目录树中，路由型技能用 `manifest.yaml` 和 `static/` 组织规则，方案写作示例还列出了脚本与模板。遇到 `../nature-shared` 这样的相对路径，沿目录向上一级就能找到应当并排保留的共享包。",
+          "tourOrder": 1
+        },
+        {
+          "title": "区分文档读者",
+          "lineRange": [
+            195,
+            225
+          ],
+          "explanation": "新技能目录有三个必需文件。智能体在触发后读取 `SKILL.md`，读者从中英文 README 判断任务范围、输入与产出。较长的规则和实现细节有独立的位置，详情页只需指明去哪里查。",
+          "tourOrder": 1
+        },
+        {
+          "title": "核对双语结构",
+          "lineRange": [
+            227,
+            284
+          ],
+          "explanation": "两份模板都按用途、典型请求、所需材料、产出、边界和相关技能排列。加入运行依赖或示例预览时，两种语言要在相同位置增加相应章节。提交前的命令会调用 README 校验器，并展示如何检查语言切换链接与二级标题数量。",
+          "tourOrder": 1
+        },
+        {
+          "title": "登记技能与状态",
+          "lineRange": [
+            286,
+            314
+          ],
+          "explanation": "提交指南要求配套简短教程，在 `SKILL.md` 的文件头声明 `name` 和 `description`，并为首页补上索引行。状态标签反映验证进度，`Draft` 表示已定义规则，`Beta` 表示通过示例测试，`Stable` 表示已用真实学术内容验证。",
           "tourOrder": 1
         }
       ]
     },
     "README_EN.md": {
-      "overview": "面向英文读者介绍各平台安装方式、科研任务示例和 24 项可触发技能，并通过索引链接到各包的英文说明。",
+      "overview": "用英文介绍安装方式与常用任务，索引 25 项技能的英文说明，列出社区资源和贡献指南。",
       "sections": []
     },
     "assets/star-history-data.json": {
-      "overview": "按日期缓存上游项目每日新增的 GitHub Star 数量，为增量生成累计趋势图提供基线。",
+      "overview": "按日期缓存上游仓库每日新增的 GitHub Star 数量，供更新脚本计算累计趋势并绘制历史曲线。",
+      "sections": []
+    },
+    "docs/UA_ONBOARDING.md": {
+      "overview": "沿九步导览说明技能入口、清单和脚本的关系。以精读卡页码测试演示如何核对证据引用，并标出值得深入阅读的模块。",
       "sections": []
     },
     "docs/nature-paper-card-tutorial.md": {
@@ -225,8 +229,63 @@
       "sections": []
     },
     "docs/open-source-agent-frameworks.md": {
-      "overview": "说明 OpenClaw、OpenCode 和 Hermes 如何发现完整技能目录，保留共享依赖，并选择一组能先运行的科研技能。",
-      "sections": []
+      "overview": "接入教程说明 OpenClaw、OpenCode 和 Hermes 从哪里发现技能。选好一个技能后，以 `nature-reader` 为例，可以追踪它和 `nature-shared` 如何从同一份仓库进入各框架的搜索路径。",
+      "sections": [
+        {
+          "title": "保留完整目录",
+          "lineRange": [
+            1,
+            24
+          ],
+          "explanation": "示例把仓库克隆到固定位置，后续在原处执行 `git pull`。保留整个技能目录及其引用的同级共享包，才能让入口文件继续找到规则与脚本。涉及 MCP、脚本或外部服务时，还要按各技能的 README 配置依赖和本机凭据。",
+          "tourOrder": 1
+        },
+        {
+          "title": "链接 OpenClaw 工作区",
+          "lineRange": [
+            26,
+            56
+          ],
+          "explanation": "在 `~/.openclaw/workspace/skills` 下分别为读本技能和共享包建立符号链接，两个链接都指向仓库中的目录。拉取更新后，链接仍然指向同一份文件。如果环境只适合复制目录，更新仓库后还要同步复制的版本。",
+          "tourOrder": 1
+        },
+        {
+          "title": "确定 OpenCode 可见范围",
+          "lineRange": [
+            58,
+            76
+          ],
+          "explanation": "OpenCode 通过 `.agents/skills/**/SKILL.md` 发现技能。放在用户主目录的链接可供各个项目使用，放在项目根目录下的链接仅供该项目使用。两种示例都让共享包与读本技能保持同级。",
+          "tourOrder": 1
+        },
+        {
+          "title": "核对配置格式",
+          "lineRange": [
+            78,
+            101
+          ],
+          "explanation": "教程列出两种声明额外目录的写法，一种把路径直接放在 `skills` 数组中，另一种使用 `skills.paths`。选择与所用版本匹配的结构后，可启动 OpenCode 并点名调用 `nature-reader`，检查能否找到该技能。",
+          "tourOrder": 1
+        },
+        {
+          "title": "检查 Hermes 的写权限",
+          "lineRange": [
+            103,
+            134
+          ],
+          "explanation": "`~/.hermes/config.yaml` 中的 `skills.external_dirs` 可直接指向仓库的 `skills/`，随后可用 `/nature-reader` 发起请求。如果允许 Hermes 修改技能且目录可写，改动会落到仓库原文件。共享仓库可设为只读，或者先把需要的目录复制到 Hermes 自己的技能目录。",
+          "tourOrder": 1
+        },
+        {
+          "title": "选择接入范围",
+          "lineRange": [
+            136,
+            159
+          ],
+          "explanation": "表格把阅读、润色、审稿等七种常见需求映射到技能名，便于先选择少量技能试用。批量示例遍历 `nature-*`，因此共享包也会一起链接。示例的目标是 OpenCode 全局目录，OpenClaw 要换成工作区路径，Hermes 则推荐直接声明外部目录。",
+          "tourOrder": 1
+        }
+      ]
     },
     "docs/open-source-agent-frameworks_EN.md": {
       "overview": "提供英文版 OpenClaw、OpenCode 与 Hermes 接入示例，说明本地仓库、技能发现目录及共享引用之间的关系。",
@@ -237,7 +296,7 @@
       "sections": []
     },
     "index.html": {
-      "overview": "提供支持中英文切换的静态项目网站，展示科研工作流、技能条目与安装命令，供访问者浏览和复制。",
+      "overview": "为项目网站提供双语界面，按科研任务展示技能、使用说明与安装命令。三维器件图条目介绍从 GDSII 版图和工艺记录制作模型的用途。",
       "sections": []
     },
     "pr-body-readme-mirror.md": {
@@ -325,11 +384,15 @@
       "sections": []
     },
     "scripts/tests/test_nature_figure_script_regressions.py": {
-      "overview": "检查绘图模板路径中的点、英寸与毫米换算、R 赋值语法、后端配置类型和无效布局输入。",
+      "overview": "运行配对热图教程，核对实测零值、差值和不可用标记。另检查输出路径中的点号、图宽单位换算、R 赋值语法、绘图后端与无效布局输入。",
       "sections": []
     },
     "scripts/tests/test_nature_figure_svg_audit.py": {
       "overview": "生成最小 SVG 样本，检验字号继承、视框和变换缩放、边界裁切、外部引用与不受支持的文档。",
+      "sections": []
+    },
+    "scripts/tests/test_nature_figure_title_spacing.py": {
+      "overview": "在期刊图宽下用 Matplotlib 实测面板标题和总标题的间距，验证源码预检、布局清单与严格审计。还检查火山图导出后的宽度、基因标签数量和碰撞报告。",
       "sections": []
     },
     "scripts/tests/test_nature_introduction_guidance.py": {
@@ -353,7 +416,7 @@
       "sections": []
     },
     "scripts/tests/test_paper2ppt_group_bounds.py": {
-      "overview": "用合成幻灯片 XML 检查组合形状的平移、缩放、旋转和翻转，验证质量审计能识别真实的越界对象。",
+      "overview": "构造幻灯片 XML 和临时 PPTX，核对组合对象的平移、缩放、旋转和翻转。验证直线、折线及曲线连接符的越界结果，并排除连接符引起的对齐误报。",
       "sections": []
     },
     "scripts/tests/test_update_reference_tocs.py": {
@@ -385,24 +448,24 @@
       "sections": []
     },
     "scripts/validate-repository.py": {
-      "overview": "这一 Python 工具用标准库检查科研技能仓库的发布结构。它把各类问题收集成带路径的报告，让本地和 CI 可以共用同一个入口。",
+      "overview": "这个 Python 脚本用标准库检查技能目录、配置、参考文档和双语 README。当前仓库有 26 个技能目录，其中 `nature-shared` 存放共享资料，所以索引和数量徽章应列出 25 个可调用技能。",
       "sections": [
         {
-          "title": "区分共享包和公开技能",
+          "title": "确定检查对象",
           "lineRange": [
             19,
             46
           ],
-          "explanation": "脚本从自身位置定位仓库和中英文 README，并将 nature-shared 排除在公开技能索引的期望集合之外。ValidationError 保存路径和原因，输出时把仓库内绝对路径转换成相对路径。",
+          "explanation": "`skill_dirs()` 枚举 `skills/` 下的全部一级目录，`EXCLUDED_INDEX_DIRS` 单独标明索引要排除的 `nature-shared`。因此共享包仍会参与目录结构检查。`ValidationError` 保存出错路径与原因，输出时将路径转换为仓库相对路径。",
           "tourOrder": 9
         },
         {
-          "title": "校验目录与配置",
+          "title": "检查文件与配置",
           "lineRange": [
             49,
             73
           ],
-          "explanation": "每个技能必须具备入口、双语 README 和 manifest.yaml 四个文件。结构化配置检查递归读取技能目录中的 JSON 和 TOML，以标准库解析器报告具体语法问题。",
+          "explanation": "每个目录都要包含 `SKILL.md`、`README.md`、`README_EN.md` 和 `manifest.yaml`。接着脚本递归查找 JSON 和 TOML 文件并尝试解析，读取或解析失败时会记录错误。这里对 YAML 清单只检查文件是否存在。",
           "tourOrder": 9
         },
         {
@@ -411,25 +474,25 @@
             76,
             93
           ],
-          "explanation": "对于 references 下超过 100 行的 Markdown，脚本查找前 40 行是否具有认可的目录标题。这样较长的指南可从文件开头导航。",
+          "explanation": "脚本递归查找各技能 `references/` 下的 Markdown 文件。超过 100 行时，前 40 行必须出现二级标题 `Contents`、`Table of Contents` 或“目录”，方便读者从开头导航。",
           "tourOrder": 9
         },
         {
-          "title": "比对索引和徽章",
+          "title": "核对徽章与链接",
           "lineRange": [
             96,
             134
           ],
-          "explanation": "脚本用实际公开技能目录计算徽章数量，也比较双语 README 的链接集合以发现遗漏和多余项。随后核查列出的技能目录确实包含可打开的 README.md。",
+          "explanation": "`expected` 去除共享目录后，脚本用集合大小校验首个技能数量徽章。接着从 README 链接中提取目录名，用 `expected - linked` 找遗漏项，反向相减找多余项。最后逐个检查链接所指目录下的 `README.md` 是否存在。",
           "tourOrder": 9
         },
         {
-          "title": "汇总检查状态",
+          "title": "读取校验结果",
           "lineRange": [
             137,
             163
           ],
-          "explanation": "主函数运行目录、配置和导航检查，再分别验证两个顶层 README。遇到错误时一次性列出具体路径并返回 1，全部通过时报告检查过的目录数并返回 0。",
+          "explanation": "`main()` 汇总前面的检查结果，并分别核对中英文 README。发现错误时会将问题写入标准错误并返回 1，成功时返回 0。成功消息取 `len(skills)`，因此这里显示的是包含共享包的 26 个目录。",
           "tourOrder": 9
         }
       ]
@@ -447,11 +510,11 @@
       "sections": []
     },
     "skills/nature-academic-search/README.md": {
-      "overview": "中文指南演示跨来源检索、标识符查询和引用影响审计，说明 MCP 服务与 OpenAlex 脚本的使用条件。",
+      "overview": "以中文示例介绍跨来源检索、标识符查询和引用影响审计。区分学术数据库、网页检索和正文读取工具的角色，说明如何核对候选文献。",
       "sections": []
     },
     "skills/nature-academic-search/README_EN.md": {
-      "overview": "英文指南演示跨来源检索、标识符查询和引用影响审计，说明 MCP 服务与 OpenAlex 脚本的使用条件。",
+      "overview": "为英文用户说明六类学术检索任务的输入与产物，列出 OpenAlex、MCP 服务及可选网页检索和读取工具的使用条件。",
       "sections": []
     },
     "skills/nature-academic-search/SKILL.md": {
@@ -481,7 +544,7 @@
             43,
             55
           ],
-          "explanation": "先按核心规则挑选 MCP 工具和回退来源，再执行片段中的步骤。去重、解析和格式转换按任务补充。某个工具失败要记录具体失败并继续可用来源，读者可在服务代码中看到对应的错误汇总。",
+          "explanation": "核心规则先给出可用的 MCP 工具与分层回退顺序，再由工作流按需引入去重、解析或格式转换脚本。工具报错时应记录具体失败并继续使用其他来源。若检索成功但没有结果，下一步是放宽检索词。",
           "tourOrder": 2
         }
       ]
@@ -515,7 +578,7 @@
       "sections": []
     },
     "skills/nature-academic-search/mcp-server/academic_search_server.py": {
-      "overview": "这里将文献数据源包装成 FastMCP 工具。沿 search_papers 追到并发分发函数，可看到每个来源的成功记录、错误以及返回计数是怎样产生的。",
+      "overview": "这个 FastMCP 服务把五个文献来源封装成可调用的工具。按 DOI 核对单篇论文时，可以沿 `get_paper_by_id` 找到 Crossref 调用。跨库检索则从 `search_papers` 进入，返回值中分别保留书目记录和各来源的错误。",
       "sections": [
         {
           "title": "识别来源与标识符",
@@ -523,52 +586,61 @@
             25,
             80
           ],
-          "explanation": "服务启动时为 Crossref、PubMed、arXiv、Scopus 和 ScienceDirect 各准备一个适配器实例。辅助函数按格式识别 DOI、PMID 或 arXiv 编号，并给成功与失败结果提供统一 JSON 表达。",
+          "explanation": "服务初始化时创建五个可复用的数据源实例。自动识别 DOI 要求去除两端空白后以 `10.` 开头并且包含斜杠，PMID 与 arXiv 编号另有匹配模式。`_json_error` 将错误信息和可选的来源名编码成 JSON 字符串。",
           "tourOrder": 2
         },
         {
-          "title": "并发汇集来源",
+          "title": "并发汇集检索结果",
           "lineRange": [
             87,
             156
           ],
-          "explanation": "_search_all 为选中的来源创建任务，同时保存来源顺序。gather 保留各项异常，使代码能够用这一顺序把单个服务的失败写进 errors，同时将其他成功的结果汇入列表。",
+          "explanation": "`asyncio.to_thread` 将同步检索交给线程，`_search_all` 按创建任务的顺序记录来源。`gather` 保留各任务抛出的异常，便于把失败写入 `errors` 并继续合并成功的记录。`total` 累加各来源报告的总数，`result_count` 只统计本次实际汇集的条目，此处没有跨库去重。",
           "tourOrder": 2
         },
         {
-          "title": "打开搜索工具",
+          "title": "检查多源检索参数",
           "lineRange": [
             163,
-            212
+            211
           ],
-          "explanation": "@mcp.tool() 把 search_papers 暴露给客户端。考察查询词、来源与条数参数如何经过检查再交给分发层，就能区分服务端收到的参数与各来源真正执行的调用。",
+          "explanation": "`@mcp.tool()` 注册 `search_papers`，默认查询 Crossref、PubMed 和 arXiv。Scopus 与 ScienceDirect 需要显式选择，并可能消耗接口配额。函数拒绝空查询和未知来源，把每个来源的 `rows` 限制在 1 到 50 条，合并后的结果可以超过这个上限。",
           "tourOrder": 2
         },
         {
-          "title": "核对一篇论文",
+          "title": "查找来源专用工具",
+          "lineRange": [
+            214,
+            451
+          ],
+          "explanation": "Scopus 工具分别处理文献、被引概览、作者、机构和期刊等请求，ScienceDirect 另有文章元数据接口。以被引概览为例，`date` 与 `citation` 会连同文献标识传给适配器。各接口在捕获 `DataSourceError` 时保留来源名，便于定位故障。",
+          "tourOrder": 2
+        },
+        {
+          "title": "按标识核对论文",
           "lineRange": [
             454,
             498
           ],
-          "explanation": "get_paper_by_id 先识别标识符，再选择 Crossref 的 DOI、PubMed 的 PMID 或 arXiv 的取数函数。一个数据源报错时，工具返回带来源信息的错误，调用方据此决定是否换路。",
+          "explanation": "`get_paper_by_id` 拒绝空输入，再用 `_resolve_id_type` 确定类型。DOI 交给 `_crossref.get_by_doi`，PMID 和 arXiv 编号则分别进入相应的单篇查询。每次只调用一个来源，若遇到 `DataSourceError` 就把来源和错误返回给调用方。",
           "tourOrder": 2
         },
         {
           "title": "生成引用格式",
           "lineRange": [
             501,
-            555
+            610
           ],
-          "explanation": "get_citation 直接向 Crossref 请求 DOI 的格式化引文。对于 PMID 或 arXiv 编号，它先取元数据，再交由本地格式化函数组成引用。",
+          "explanation": "`get_citation` 将 DOI 和指定样式直接交给 Crossref。对 PMID 或 arXiv 编号，工具先获取元数据，再交由 `_format_basic_citation` 拼接引文。这个本地函数只为 `nature` 和 `ieee` 单列分支，其余样式使用近似 APA 的默认格式。",
           "tourOrder": 2
         },
         {
-          "title": "注册受控词查询",
+          "title": "注册主题词查询",
           "lineRange": [
             613,
             651
           ],
-          "explanation": "lookup_mesh 将词条交给 PubMed 适配器查询，返回主题词匹配信息。文件末尾以 stdio 启动 MCP 服务，前面的工具装饰器在同一个进程内生效。",
+          "explanation": "`lookup_mesh` 检查输入后调用 PubMed 适配器查询 MeSH 主题词，返回匹配的描述词与标识符。直接运行此文件会通过标准输入输出启动服务，客户端由此调用前面注册的工具。",
           "tourOrder": 2
         }
       ]
@@ -578,7 +650,7 @@
       "sections": []
     },
     "skills/nature-academic-search/mcp-server/requirements.txt": {
-      "overview": "约束 MCP、HTTP 请求、XML 处理和 Elsevier 数据源客户端的 Python 依赖。",
+      "overview": "限定 MCP、requests、TOML、XML 解析器和 pybliometrics 的版本，以便启动检索服务并接入 Elsevier。",
       "sections": []
     },
     "skills/nature-academic-search/mcp-server/sources/__init__.py": {
@@ -698,7 +770,7 @@
       "sections": []
     },
     "skills/nature-academic-search/references/source-tiers.md": {
-      "overview": "按可靠性和用途为学术数据源分级，规定来源不可用时的替代路径。",
+      "overview": "按可靠性与用途对检索来源分级，注明 T3 网页结果只提供线索。用 DOI、PMID 等标识符和权威记录核实正式引文。",
       "sections": []
     },
     "skills/nature-academic-search/references/workflows/wf1-multi-source-search.md": {
@@ -722,7 +794,7 @@
       "sections": []
     },
     "skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md": {
-      "overview": "界定自引、合作者引与严格他引，核对引用者身份及证据，并规范影响力审计表格。",
+      "overview": "区分自引、合作者引用和严格他引，核对施引论文与作者身份。说明怎样复核从 Google Scholar 等可选渠道找到的施引记录及 DOI。",
       "sections": []
     },
     "skills/nature-academic-search/scripts/academic_search.py": {
@@ -742,7 +814,7 @@
       "sections": []
     },
     "skills/nature-academic-search/static/core/routing-and-ops.md": {
-      "overview": "依据任务选择检索来源，给出运行环境、备用入口和错误处理约定。",
+      "overview": "依据查询任务选择学术数据库及备用通道，说明 WebRouter、TinyFish 和 SearchApi 等可选工具的检索、页面读取与失败处理边界。",
       "sections": []
     },
     "skills/nature-academic-search/static/core/tools.md": {
@@ -802,7 +874,7 @@
       "sections": []
     },
     "skills/nature-citation/static/core/principles.md": {
-      "overview": "规定默认期刊范围、证据来源层级和引文选择原则。",
+      "overview": "规定期刊范围、证据来源和引文选择原则。使用 TinyFish Fetch 等工具读取页面后，仍需核对文献身份和支持论断的具体证据。",
       "sections": []
     },
     "skills/nature-citation/static/core/workflow.md": {
@@ -942,7 +1014,7 @@
       "sections": []
     },
     "skills/nature-downloader/requirements.txt": {
-      "overview": "登记 PDF 文本读取与机构配置校验所需的 Python 软件包。",
+      "overview": "指定 pdfplumber 和 pypdf 提取 PDF 文本，并用 PyYAML 与 jsonschema 读取和校验机构配置。",
       "sections": []
     },
     "skills/nature-downloader/scripts/batch_download.mjs": {
@@ -1202,51 +1274,69 @@
       "sections": []
     },
     "skills/nature-figure/SKILL.md": {
-      "overview": "本文把科学结论、绘图后端与最终文件检查串联在一起。沿着多面板数据图的路径阅读，可以找到脚本预检、渲染时对齐与最终 PDF 碰撞审查这三类检查各自在何时起作用。",
+      "overview": "这份入口按图件类型选择工作流，并说明如何验证最终版面。阅读统计图路径时，先看渲染后怎样测量面板与标题的间距，再跟到导出 PDF 上的碰撞审计。两次检查使用的对象不同，分别能发现布局偏差和文字遮挡。",
       "sections": [
         {
-          "title": "识别图件类型",
+          "title": "确定图件与任务",
           "lineRange": [
-            16,
-            41
+            1,
+            27
           ],
-          "explanation": "图形摘要和可编辑矢量示意图有独立的简报及审查路径。只有需要把观测值绘成图或拼装数据面板时，才进入下面的 Python 或 R 选择流程。",
+          "explanation": "入口涵盖论文图的创建、修改、审查与导出。涉及 AI 的图形摘要要先明确受众和信息，核对目标期刊的现行政策，并安排人工科学审查。只做规划或审阅时，可以先处理这些问题，无需确定绘图语言。",
           "tourOrder": 5
         },
         {
-          "title": "确认实际绘图后端",
+          "title": "分开处理示意图",
+          "lineRange": [
+            29,
+            41
+          ],
+          "explanation": "明确要求用图像生成服务时，按清单读取相应指南，生成结果作为示意草稿使用，不能据此补出实验数值。手工搭建可编辑矢量图时，先确认图示内容，再用 `audit_svg_schematic.py` 检查 SVG。绘制数据或组装论文图时才进入后面的绘图后端选择。",
+          "tourOrder": 5
+        },
+        {
+          "title": "选定绘图后端",
           "lineRange": [
             43,
             67
           ],
-          "explanation": "入口先读制图约定，再按当前要求、已有源文件、任务中已确定的选择和保存的偏好判断后端。确定后仅载入相应片段，以便绘制、导出和预览采用一致的代码与尺寸设置。",
+          "explanation": "`manifest.yaml` 把 `backend` 的取值映射到 Python 或 R 的规则文件。先看本次明确要求及输入文件的语言，再查同一任务已经确定的选择和保存的偏好。仍无法判断时只询问一次，等待期间可继续只读审查。确定后只加载对应片段，绘制、预览与导出都沿用这一后端。",
           "tourOrder": 5
         },
         {
-          "title": "把结论交给面板",
+          "title": "安排面板的证据",
           "lineRange": [
             69,
-            91
+            78
           ],
-          "explanation": "先写出这张图回答的科学问题与证据关系，多面板图再给不同面板分配推断职责。选定后端的排版规则和审查步骤由此有了明确依据，能检查面板是否支持同一个结果问题。",
+          "explanation": "先写出核心结论和证据链，再确定版式与期刊交付要求。多面板图围绕一个结果问题组织，每个面板承担不同的论证任务。检查时分别核对绘图源码、渲染布局、PDF 文字和碰撞，最后按成图尺寸逐个查看面板及整图。",
           "tourOrder": 5
         },
         {
-          "title": "审查最终导出物",
+          "title": "实测面板与标题间距",
           "lineRange": [
-            93,
-            120
+            80,
+            99
           ],
-          "explanation": "这里给出对成稿 PDF 运行碰撞脚本的调用和结果处置。有阻断项便调整并重新导出，对可能是有意安排的叠放按实际物理尺寸核对，叠加标记 PDF 供定位使用。",
+          "explanation": "最终布局绘制完成后，Python 图调用 `require_matplotlib_panel_alignment()`，带标题的单面板图也要检查标题间距。R 的 patchwork 图按实际导出尺寸写出布局清单，再交给共用审计器。对齐检查默认容差为 `1.5 pt`，同一行占用相同网格跨度的三到四个面板要核对实际绘图区的宽、高和间隔。跨行面板按网格边界识别，刻意改变宽度则单独记录 `panel-width` 例外并保留对齐报告。",
           "tourOrder": 5
         },
         {
-          "title": "按期刊核对交付",
+          "title": "复查最终 PDF",
           "lineRange": [
-            122,
-            145
+            101,
+            122
           ],
-          "explanation": "旗舰刊 Nature 与 Nature Machine Intelligence 分别引用自己的阶段、版式和图注说明。综合刊样例提供视觉参考，真正的提交限制仍要对照目标期刊文件。",
+          "explanation": "每次生成或修改图件后都要重新导出 PDF，并运行 `audit_figure_collisions.py`。`--json-out` 保存报告，`--overlay-pdf` 可把问题标在诊断副本上。退出码 1 要求修图并重新检查，退出码 2 表示无法完成审计。对 `REVIEW REQUIRED` 中的警告要按最终尺寸逐项确认，有意安排的重叠要记录理由。",
+          "tourOrder": 5
+        },
+        {
+          "title": "按目标期刊核对",
+          "lineRange": [
+            124,
+            147
+          ],
+          "explanation": "Nature 主刊和 Nature Machine Intelligence 各有独立的投稿与生产要求。后者的图注建议按整幅图计词，少于 300 词来自历史指南，遇到新的编辑指示应按新指示处理。查模板或版式示例时，可按清单加载对应参考文件，期刊的具体限制仍需回到该刊指南核实。",
           "tourOrder": 5
         }
       ]
@@ -1380,7 +1470,7 @@
       "sections": []
     },
     "skills/nature-figure/references/api.md": {
-      "overview": "汇总 Python 绘图样式、面板标签、配色与数值布局辅助函数，并给出可编辑图形导出的约定。",
+      "overview": "说明 Matplotlib 样式与版面函数、面板标签和配色。给出面板标题 3 pt 内边距、共享标题 8 pt 目标距离及导出前的布局检查顺序。",
       "sections": []
     },
     "skills/nature-figure/references/asset-adaptation.md": {
@@ -1396,7 +1486,7 @@
       "sections": []
     },
     "skills/nature-figure/references/common-patterns.md": {
-      "overview": "给出多指标条形面板、独立图例区、分类比较等可复用的拼版和标注方案。",
+      "overview": "用多指标面板、独立图例区和分类比较示范拼版与标注，区分大幅展示图和期刊 89 mm 或 183 mm 图件的排版需求。",
       "sections": []
     },
     "skills/nature-figure/references/demos.md": {
@@ -1404,7 +1494,7 @@
       "sections": []
     },
     "skills/nature-figure/references/design-theory.md": {
-      "overview": "从字体、轴线、配色、布局与导出约束解释如何在期刊最终尺寸下保持图件可读。",
+      "overview": "把最终尺寸、字体与配色约束落实到比较设计。配对误差图共用色标，有正负方向的差值图以零为中心。",
       "sections": []
     },
     "skills/nature-figure/references/figure-contract.md": {
@@ -1412,7 +1502,7 @@
       "sections": []
     },
     "skills/nature-figure/references/figure-legend-conventions.md": {
-      "overview": "从 Nature Communications 的计算机科学论文样本归纳图表题注的结构、时态、标签及独立可读性。",
+      "overview": "从 Nature Communications 论文样本归纳图注的结构、时态和面板标签写法，说明图号和整图标题在稿件图注中的位置。",
       "sections": []
     },
     "skills/nature-figure/references/multipanel-evidence-architecture.md": {
@@ -1432,7 +1522,7 @@
       "sections": []
     },
     "skills/nature-figure/references/qa-contract.md": {
-      "overview": "将统计图注、图像完整性、脚本预检和渲染后的碰撞及对齐检查串为交付前质量审查。",
+      "overview": "列出脚本预检与成图复核项目。面板标题距离超过 6 pt 或共享标题距离超过 12 pt 时提示复核，另检查碰撞、对齐与配对数值。",
       "sections": []
     },
     "skills/nature-figure/references/r-template-index.md": {
@@ -1440,19 +1530,19 @@
       "sections": []
     },
     "skills/nature-figure/references/r-workflow.md": {
-      "overview": "给出 R 后端从制图约定、ggplot2 与 patchwork 拼版到面板对齐验证、导出的步骤。",
+      "overview": "说明用 ggplot2 与 patchwork 制作拼图的步骤，涵盖标题边距、面板对齐检查及按指定物理尺寸导出。",
       "sections": []
     },
     "skills/nature-figure/references/template-catalog.md": {
-      "overview": "列出五类 CSV 驱动的 Python 模板及其列结构、统计边界、异常输入检查与导出格式。",
+      "overview": "列出 CSV 绘图模板的字段、统计边界及输入校验，说明 --title 的用途和导出时如何查看 .alignment.json 检查记录。",
       "sections": []
     },
     "skills/nature-figure/references/tutorials.md": {
-      "overview": "用分组条形图、消融比较、图例面板等演示从原始指标到发表版图形的组织过程。",
+      "overview": "用条形图、消融比较、独立图例和配对误差热图演示科研制图，区分实测零值与缺失结果，并核对差值方向。",
       "sections": []
     },
     "skills/nature-figure/references/vector-schematic-style-rules.md": {
-      "overview": "约束可编辑矢量示意图的字体、配色、箭头、层次及编号，确保缩至期刊版心后仍能阅读。",
+      "overview": "约束矢量示意图的字体、配色、层次和编号。按阶段组织节点，沿真实的数据使用关系绘制箭头，避免把评分参考值误画成预测输入。",
       "sections": []
     },
     "skills/nature-figure/references/vector-schematic-workflow.md": {
@@ -1467,48 +1557,48 @@
       "overview": "碰撞检查读取已经导出的 PDF 页面。它把文字、描边、填色和图像位置放入同一坐标系，从而能够对 Python 或 R 绘制的成图应用一致的几何规则。",
       "sections": [
         {
-          "title": "组织逐页对象",
+          "title": "组织逐页几何对象",
           "lineRange": [
-            40,
-            92
+            34,
+            90
           ],
-          "explanation": "TextBox 和 StrokePath 分别保留文字边界与描边线段，PageGeometry 按页聚合它们。发现对象同时保存严重程度、定位框和相关文本，使后续报告可以回到确切位置。",
+          "explanation": "`TextBox` 保存文字和边界框，`StrokePath` 另外保存线宽与线段。`PageGeometry` 按页组织文字、字形轨迹、描边、填充与图像。`CollisionFinding` 记录严重程度、页码和相关对象的位置，便于把报告中的问题标回对应页面。",
           "tourOrder": 5
         },
         {
           "title": "度量相交程度",
           "lineRange": [
             93,
-            215
+            247
           ],
-          "explanation": "矩形重叠量使用较小矩形的面积作分母，因而小标签被大对象压住时也能被察觉。线段与矩形相交另用裁剪算法判断，三次曲线先拆成可检测的线段。",
+          "explanation": "`rect_overlap_ratio` 用交集面积除以较小矩形的面积，小标签被大对象压住时也能获得较高的重叠比例。`segment_intersects_rect` 用 Liang–Barsky 算法判断线段是否碰到矩形。解析路径时，三次曲线默认拆成 16 条线段，用同一套相交判断处理。",
           "tourOrder": 5
         },
         {
           "title": "从 PDF 重建几何",
           "lineRange": [
             250,
-            363
+            361
           ],
-          "explanation": "用 PyMuPDF 读取文字行、绘制轨迹、描边、填充和图片。脚本尝试用字形轨迹修正文字的宽松边界，这会直接影响后续对轻微相交的判断。",
+          "explanation": "`extract_pdf_geometry` 用 PyMuPDF 逐页读取文字行、字形轨迹和绘图对象。它先合并同一行的文字框，再尝试用重叠比例至少为 0.3 的未用轨迹修正边界，未匹配到轨迹时保留原框。描边、填充和图像分别记录，以便应用不同规则。",
           "tourOrder": 5
         },
         {
           "title": "区分失败与警告",
           "lineRange": [
-            379,
+            364,
             489
           ],
-          "explanation": "两段文字明显重叠、描边穿过文字或文字越过页面边缘会产生失败项。文字部分压住填充或图像时先保留警告，因为图内数值或图像标注可能是有意安排。",
+          "explanation": "按默认阈值，两个文字框的重叠达到较小框面积的 5%、描边穿过收缩后并考虑线宽的文字框，或文字轨迹越出页面超过 0.5 pt，都会触发 `FAIL`。对填充和图像，脚本先跳过占页面面积至少 20% 的背景区域。完全容纳文字的区域只计数，达到阈值的局部边缘重叠才记为 `WARN`，供人判断是否有意安排。",
           "tourOrder": 5
         },
         {
           "title": "汇总并生成定位图",
           "lineRange": [
             492,
-            615
+            614
           ],
-          "explanation": "按页积累发现，再根据几何对象和可审查程度产生总结果。可选输出会在 PDF 副本上画框标记相关对象，便于把报告与最终版面对应起来。",
+          "explanation": "若整份文档既没有文字框也没有文字轨迹，`audit_geometries` 会返回 `NOT AUDITABLE`。其余情况按失败、警告、通过的优先级给出结论。`write_overlay_pdf` 用实线框出文字，用虚线标记关联对象，并阻止将诊断副本写回原 PDF。",
           "tourOrder": 5
         },
         {
@@ -1517,22 +1607,31 @@
             617,
             656
           ],
-          "explanation": "文本报告列出总数与各项发现，exit_code 将状态映射为命令行退出码。严格模式把警告也当作阻断条件，调用方可据此选择人工复核或要求先修图。",
+          "explanation": "文本报告按页码、问题类型与位置列出发现。`exit_code` 在无法审计时返回 2，有失败项时返回 1。只有警告时默认退出码为 0，开启 `--strict` 后则返回 1，因此调用方还要结合报告判断是否需要人工复核。",
+          "tourOrder": 5
+        },
+        {
+          "title": "验证几何规则",
+          "lineRange": [
+            659,
+            690
+          ],
+          "explanation": "自测用内存中的页面对象模拟三种排版情况，不需要实际打开 PDF。第一例文字与线段分离，第二例线段穿过文字并触发失败。第三例文字完全置于填色块内，预期通过并记录一次包含关系。",
           "tourOrder": 5
         },
         {
           "title": "接入交付流程",
           "lineRange": [
             693,
-            755
+            756
           ],
-          "explanation": "命令行可接收阈值、报告文件和叠加图路径，再将参数传给 audit_pdf。报告便于机器读取，只有实际发现了问题且请求叠图时才生成加框的 PDF。",
+          "explanation": "命令行可以选择自测，或检查阈值范围及文件头后调用 `audit_pdf`。`--json-out` 用于保存机器可读的报告，`--overlay-pdf` 仅在有发现时生成标记副本。最后按选项输出 JSON 或文本，并把审计结果转换为进程退出码。",
           "tourOrder": 5
         }
       ]
     },
     "skills/nature-figure/scripts/audit_panel_alignment.py": {
-      "overview": "在物理点单位下测量面板边界、标签锚点与间距，对共享行列的偏差生成审查报告或叠加图。",
+      "overview": "以点为单位审查面板边界、标签锚点、行列间距和标题留白。可从 Matplotlib 提取布局清单或直接读取清单，生成审计报告与叠加图。",
       "sections": []
     },
     "skills/nature-figure/scripts/audit_pdf_text.py": {
@@ -1544,7 +1643,7 @@
       "sections": []
     },
     "skills/nature-figure/scripts/figure_safety.py": {
-      "overview": "提供单调网格插值和基于误差范围安排标签高度的数值辅助函数。",
+      "overview": "为期刊宽度的约束布局调整自动总标题间距，并提供严格单调网格插值和依据误差范围放置标签的数值辅助函数。",
       "sections": []
     },
     "skills/nature-figure/scripts/generate_openrouter_schematic.py": {
@@ -1560,11 +1659,11 @@
       "sections": []
     },
     "skills/nature-figure/scripts/plot_templates.py": {
-      "overview": "读取 CSV 生成火山图、ROC、气泡图、边际分布图或配对图，一并输出矢量、位图和样本计数记录。",
+      "overview": "以统一约束布局从 CSV 或示例数据绘制火山图、ROC 曲线、气泡图、边际分布图和配对图。先审计标题与面板间距，再导出矢量图、位图及样本计数记录。",
       "sections": []
     },
     "skills/nature-figure/scripts/validate_figure.py": {
-      "overview": "在渲染前静态检查 Python 或 R 制图脚本的语法、字体、数据处理、后端一致性和导出格式。",
+      "overview": "在渲染前静态检查 Python 或 R 制图脚本的语法、尺寸、字体、数据处理、绘图后端和导出格式。对期刊宽度的 Python 图额外检查显式标题留白参数。",
       "sections": []
     },
     "skills/nature-figure/static/core/contract.md": {
@@ -1572,15 +1671,15 @@
       "sections": []
     },
     "skills/nature-figure/static/core/stance.md": {
-      "overview": "规定科研图件的配色和沟通立场、用户资料隐私及任务适用范围。",
+      "overview": "界定任务范围、隐私和视觉表达原则。按读者需要选择趋势标注或完整数值矩阵，保留零值并单独定义缺失标记。",
       "sections": []
     },
     "skills/nature-figure/static/fragments/backend/python.md": {
-      "overview": "串联 Matplotlib 和 seaborn 的 Python 路径，由样式初始化、面板对齐进入可编辑导出。",
+      "overview": "给出 Matplotlib 的约束布局与导出示例。先调整共享标题间距，再检查单图标题和多面板对齐，按原定尺寸保存 SVG、PDF 和 TIFF。",
       "sections": []
     },
     "skills/nature-figure/static/fragments/backend/r.md": {
-      "overview": "给出 ggplot2、patchwork 和 ComplexHeatmap 等 R 后端的起步方式和后续质量检查入口。",
+      "overview": "展示 ggplot2、patchwork 和 ComplexHeatmap 等 R 工具的起步方式，给出标题下边距的设置和后续质量检查入口。",
       "sections": []
     },
     "skills/nature-figure/tests/test_figure_safety.py": {
@@ -1589,6 +1688,134 @@
     },
     "skills/nature-figure/tests/test_schematic_url_safety.py": {
       "overview": "在离线测试中核对示意图生成器对返回的远程图像地址、协议及本地目标的处理。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/README.md": {
+      "overview": "以五层悬臂梁为例，说明从 GDSII 版图核查到三维建模、工艺对照和爆炸图制作各需哪些输入。提供夹具与悬臂梁的复现命令，并说明示意层厚、预览分辨率和本地数据保管要求。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/README_EN.md": {
+      "overview": "面向英文读者介绍 KLayout 与 Blender 的安装、示例运行及输出检查。用释放前后的悬臂梁说明如何核对通孔与锚点，并说明如何一起移动 SVG 和链接的 PNG。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/SKILL.md": {
+      "overview": "`nature-gds-figure` 用 GDSII 版图确定器件几何，用工艺记录确定各层含义和每一步保留的材料。沿悬臂梁示例阅读，可以先在版图中核对通孔，再追踪移除间隔层后哪些结构仍与锚点相连。",
+      "sections": [
+        {
+          "title": "区分几何与工艺",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "入口将器件模型、爆炸图和加工过程图交给 KLayout 与 Blender 处理，普通数据图可转到 `nature-figure`。版图提供形状，工艺记录解释层的用途。私有设计、中间几何和渲染结果留在本地，版图及计划中的文字按数据处理。",
+          "tourOrder": 5
+        },
+        {
+          "title": "按材料限定输出",
+          "lineRange": [
+            17,
+            29
+          ],
+          "explanation": "只有版图时先审计并列出缺失的映射，给出明确层叠关系后才能建立装配状态。工艺步骤要有记录支持，爆炸图还要指定拆解哪一个状态。运行前检查 `klayout.db` 和 Blender，缺少 Blender 时仍能核对版图与工艺计划。",
+          "tourOrder": 5
+        },
+        {
+          "title": "核对版图单元",
+          "lineRange": [
+            31,
+            40
+          ],
+          "explanation": "`gds_figure.py audit` 将单元、数据库单位、面积、边界与孔洞写入 `audit.json`。遇到 `needs_cell_selection` 时要确认目标单元，再用 `--cell` 和新的输出路径重跑。同一层号下的不同数据类型要分开保留，文字标注也要排除在实体之外。",
+          "tourOrder": 5
+        },
+        {
+          "title": "绑定工艺记录",
+          "lineRange": [
+            42,
+            56
+          ],
+          "explanation": "把选定单元和输入文件摘要写入 `process_plan.json`，发现不一致时先核对掩模是否变化。要确认多边形表示保留材料，刻蚀窗口或反向掩模须另行确定保留区域。实际厚度未知时记为 `null`，示意高度单独记录。每一步从前一状态推导，便于逐项检查移除的部件。",
+          "tourOrder": 5
+        },
+        {
+          "title": "选择构建模式",
+          "lineRange": [
+            58,
+            66
+          ],
+          "explanation": "`build` 接受版图、工艺计划和新的输出目录，`--explode-step` 指定爆炸图对应的步骤。只需 Blender 工程时可用 `--model-only` 跳过栅格化，只检查版图和状态时则用 `--no-render`。",
+          "tourOrder": 5
+        },
+        {
+          "title": "对照相邻状态",
+          "lineRange": [
+            68,
+            78
+          ],
+          "explanation": "按 `process_states.json` 核对部件、孔数、接触位置、比例与层序，用固定视角比较相邻步骤。释放只表示移除了有记录的材料，推断弯曲、应力或实际姿态还需要额外证据。按成图尺寸检查细孔、裁切和标注，交付时让 `overview.svg` 与它引用的 PNG 保持相邻。",
+          "tourOrder": 5
+        },
+        {
+          "title": "验证悬臂梁示例",
+          "lineRange": [
+            80,
+            91
+          ],
+          "explanation": "合成示例最后只移除 `61/7` 的定位件，`61/4` 的框架和导向环仍保留。五层悬臂梁示例中，先检查 `4/0` 上的 20 个通孔，再把步骤 03 的爆炸图与步骤 04 移除间隔层后的状态对应起来。梁仍应保持锚固，两个示例的高度都只作示意。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "skills/nature-gds-figure/UPSTREAM-LICENSE.txt": {
+      "overview": "保留上游 GDS Process 3D 的 MIT 许可与 czechiuu 的版权声明，说明复制和分发时应保留的声明以及免责条款。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/agents/openai.yaml": {
+      "overview": "配置技能在客户端的显示名称和默认提示。示例请求复现悬臂梁释放前后的差异，核对 20 个通孔并保存可编辑的 Blender 工程。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/assets/tutorial.webp": {
+      "overview": "用约 22 秒的双语动画介绍悬臂梁示例的制图操作，配合技能说明展示从版图到三维图件的流程。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/examples/cantilever/cantilever.gds": {
+      "overview": "提供 MEMS_CANTILEVER 单元的五层合成 GDSII 版图，4/0 层的梁上有 20 个通孔。配套工艺记录指定各层的材料、显示高度和释放顺序。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/examples/cantilever/process_plan.json": {
+      "overview": "通过 SHA-256 和单元名绑定示例版图，把 1/0 至 5/0 分别映射为衬底、锚点、牺牲层、梁和金走线。四步示意流程在第 04 步仅移除牺牲层，各部件的物理厚度均留空。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/manifest.yaml": {
+      "overview": "声明版图制图技能的用途，指定按需读取工艺格式与悬臂梁示例的条件，并登记命令行入口、几何检查、状态校验和 Blender 导出脚本。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/references/contracts.md": {
+      "overview": "定义版图审查结果、工艺计划和逐步零件清单的字段与约束，说明如何确认掩模保留区域和来源依据。给出多顶层单元选择、爆炸图、导出模式、模型属性及测试的核验方法。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/scripts/gds_figure.py": {
+      "overview": "提供 audit、demo 和 build 三个命令，串联版图审查、工艺校验和 Blender 导出。支持只做检查、仅保存模型，或生成透明图片和含可编辑文字的 SVG 总览。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/scripts/inspect_gds.py": {
+      "overview": "用 KLayout 递归展开选定单元的实例和阵列，只合并图层号与数据类型均相同的几何。以微米记录轮廓、孔洞、净面积和边界，将文字及其位置单独保存。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/scripts/make_demo.py": {
+      "overview": "生成带底板、定位块、框架和导向环的合成夹具版图，并在回读后核对框架五孔和导向环单孔。配套四步计划演示如何仅移除 61/7 定位块并保留同层的 61/4 框架。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/scripts/render.py": {
+      "overview": "在 Blender 后台将带孔多边形拉伸为可编辑网格，核对净面积、拓扑与体积。各工艺场景共用零件网格和固定视角，可另建分层爆炸场景并输出透明 PNG。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/scripts/validate_process.py": {
+      "overview": "仅用 Python 标准库校验第 1 版工艺计划，检查来源、材料、尺寸和各步零件增减条件。按原始零件顺序输出每步保留清单，汇总待确认事项并标明是否允许预览。",
+      "sections": []
+    },
+    "skills/nature-gds-figure/tests/test_gds_figure.py": {
+      "overview": "通过合成夹具与随附悬臂梁验证几何审查、图层映射、工艺状态、SVG 输出和已有文件保护。还覆盖多顶层单元、阵列变换、文字分离与无效输入，不依赖 Blender 渲染。",
       "sections": []
     },
     "skills/nature-image2ppt/README.md": {
@@ -1600,51 +1827,69 @@
       "sections": []
     },
     "skills/nature-image2ppt/SKILL.md": {
-      "overview": "当素材已经是幻灯片截图、扫描件或仅含图像的演示文稿时，这条流程逐页重建可编辑对象。每一页的状态、图形和视觉复核有不同的记录，最终由各页清单重新组装演示文稿。",
+      "overview": "`nature-image2ppt` 根据幻灯片截图、扫描页或纯图片演示文稿，逐页重建可编辑的文字与图形。跟踪一页的任务状态、对象清单和渲染对照记录，就能看出这页何时可以并入最终的 PPTX。",
       "sections": [
         {
-          "title": "识别入口和清单",
+          "title": "区分三份清单",
           "lineRange": [
             8,
             48
           ],
-          "explanation": "本地 cli/image2ppt/cli.py 提供确定性的命令入口。page_jobs.json 记录任务状态，每页 manifest.json 保存页面内容，deck_manifest.json 用于最终组装。",
+          "explanation": "本地命令统一从 `cli/image2ppt/cli.py` 进入。`page_jobs.json` 记录任务状态，各页的 `manifest.json` 描述内容，`deck_manifest.json` 控制整稿组装。补充检查只报告问题，页面状态由规定的命令更新。",
           "tourOrder": 8
         },
         {
-          "title": "界定写入与素材",
+          "title": "隔离各页文件",
           "lineRange": [
             50,
-            94
+            62
           ],
-          "explanation": "页面相关输出留在对应页目录，整套演示文稿的最终文件在运行目录中通过临时文件发布。图像后端和素材来源的选择需与运行记录一致。",
+          "explanation": "每页的素材、预览和报告都保存在该页目录里，外部图像结果须先通过指定入口导入。最终文件在运行目录内先写入临时文件，构建成功后再原子替换。这样可以避免把未完成的文件当成最终演示文稿。",
           "tourOrder": 8
         },
         {
-          "title": "建立任务并领页",
+          "title": "选择图形与素材来源",
+          "lineRange": [
+            64,
+            93
+          ],
+          "explanation": "能准确测量的简单对象优先使用原生形状，重画会损失细节的复杂区域可以保留为局部图片。图像工具优先选用 `builtin-imagegen`，只有满足列出的条件才能改用命令行服务。`imagegen-jobs.json` 记录实际生成来源和改用其他工具的原因。",
+          "tourOrder": 8
+        },
+        {
+          "title": "预检与认领页面",
           "lineRange": [
             95,
             137
           ],
-          "explanation": "预检后，prepare 创建一次运行，run hints 可以重建文字提示。run next、工作提示生成脚本和 run dispatch 串起获取任务、生成指令与认领页面的流程。",
+          "explanation": "运行 `doctor` 检查环境，再用 `prepare` 创建任务。本地 `builtin-ink` 只能测量文字区域，无法识别字符。用 `run next` 查看待处理页，生成该页指令后以 `run dispatch` 认领，单页任务使用 `--local`。",
           "tourOrder": 8
         },
         {
-          "title": "还原对象并验收",
+          "title": "按对象还原页面",
           "lineRange": [
             139,
-            185
+            157
           ],
-          "explanation": "先按语义区域测量图形和连接，再将每个对象的表示方式记录到版本为 2 的页面清单。逐页构建、渲染对照和 QA 合格后才能用 run record 登记完成。",
+          "explanation": "结构化页面先分成三到五个语义区域，再测量每个节点和连接关系。细箭头用一条带箭头的连接线，实心箭头和居中文字放进同一个形状。第 2 版页面清单通过 `kind` 和 `representation` 记录对象种类与表现方式，并要求为质量检查写下具体观察。",
           "tourOrder": 8
         },
         {
-          "title": "合并并重验整稿",
+          "title": "对照原图验收",
+          "lineRange": [
+            159,
+            185
+          ],
+          "explanation": "首次执行页面检查会生成复核模板，页面仍处于待确认状态。对照 `source.png` 与 `render/rendered.png`，填写与本次图像匹配的证据文件并重跑检查。标准校验、区域、箭头和渲染检查都通过后，才能用 `run record` 登记完成。",
+          "tourOrder": 8
+        },
+        {
+          "title": "重建并复核整稿",
           "lineRange": [
             187,
             210
           ],
-          "explanation": "run finalize 读取各页清单重建 PPTX，并保留源演讲者备注。最终脚本重新渲染所有幻灯片、检查箭头结构和备注完整性，把结果写入 final/image2ppt_qa.json。",
+          "explanation": "`run finalize` 根据各页清单重建 PPTX，并保留源文件的讲者备注。最终检查会重新渲染所有幻灯片，核对箭头结构与备注，逐页复查后将结果写入 `final/image2ppt_qa.json`。交付时还需说明哪些复杂图形仍是可替换位图。",
           "tourOrder": 8
         }
       ]
@@ -1878,7 +2123,7 @@
       "sections": []
     },
     "skills/nature-image2ppt/tests/test_console_portability.py": {
-      "overview": "用旧版 Windows 代码页验证页面 QA 的 JSON 输出可正常写入控制台。",
+      "overview": "模拟 Windows 的 cp1252 控制台，检查页面质检的 JSON 可按 ASCII 读取，并验证文稿收尾和 OCR 输入错误仍以 UTF-8 完整显示中文路径。",
       "sections": []
     },
     "skills/nature-image2ppt/tests/test_deck_slide_size.py": {
@@ -1914,7 +2159,7 @@
       "sections": []
     },
     "skills/nature-image2ppt/tests/test_migration_parity.py": {
-      "overview": "比较运行资源与迁移基线，检验基础提示词和配置补充的组合顺序。",
+      "overview": "校对迁移后的运行脚本与 SHA-256 基线，其中包含中文错误输出修复后的文稿收尾和 OCR 脚本。另验证页面重建提示词保留基础规则和补充层的应用顺序。",
       "sections": []
     },
     "skills/nature-image2ppt/tests/test_multi_agent_backend.py": {
@@ -2058,7 +2303,7 @@
             24,
             58
           ],
-          "explanation": "对 PDF 或 Reader 的来源映射运行 prepare_paper.py，获得 source_bundle.json。只有经过核验的 PDF 页索引可作为页码引用，缺页号的材料仍可借章节、图表或来源块定位。",
+          "explanation": "PDF 或 Reader 的来源映射要经内置 `prepare_paper.py` 生成 `source_bundle.json`。映射中的可靠 PDF 页索引归入 `pages`，缺失或无效的页码归入 `unlocated_blocks`。这类内容要用章节、图表或来源块定位，不能把缺失的页码补成第一页。",
           "tourOrder": 3
         },
         {
@@ -2076,16 +2321,16 @@
             87,
             102
           ],
-          "explanation": "外部核查有特定用途和来源状态，作者自己的背景叙述应保留其出处。最终按固定 16 节写入 paper-card.md，材料不足的位置显式标注可评估范围。",
+          "explanation": "外部检索限于第 04 节、第 15 节、书目信息核对或明确要求的查新，需记录背景信息的核验程度。`paper-card.md` 保留全部 16 个编号章节，遇到材料不足或内容不适用时明确标注。提出研究设想前还要查阅第 16 节的专门规则。",
           "tourOrder": 3
         },
         {
-          "title": "核验成稿锚点",
+          "title": "核验成稿中的出处",
           "lineRange": [
             104,
-            139
+            148
           ],
-          "explanation": "审查器根据页码可用性接收相应参数，并输出审查报告。人工复核重点包括数字是否与原文一致、主要图表是否覆盖、作者陈述与精读者推论是否分明。",
+          "explanation": "页码可靠时，`audit_paper_card.py` 同时读取卡片和来源包，另外两种定位模式则只传卡片及模式等参数。审查出错要先解决，警告需结合原文判断。人工复核还要区分 PDF 页索引和印刷页码、作者原话和分析者推论。若内置审查器无法运行，需说明故障并按已有清单手动检查。",
           "tourOrder": 3
         },
         {
@@ -2472,7 +2717,7 @@
       "sections": []
     },
     "skills/nature-paper-trans/requirements.txt": {
-      "overview": "声明拆分 PDF 与处理生成页面图像所需的 PyMuPDF 和 Pillow。",
+      "overview": "指定用 PyMuPDF 拆分和读取 PDF 页面，用 Pillow 处理生成的图像。",
       "sections": []
     },
     "skills/nature-paper-trans/scripts/pages.py": {
@@ -2532,33 +2777,42 @@
       "sections": []
     },
     "skills/nature-paper2ppt/SKILL.md": {
-      "overview": "它从论文或阅读笔记组织学术汇报，交付物是一份含原文图件和讲者备注的中文演示文稿。读这份入口能看到，文章中的证据类型如何改变幻灯片的讲述顺序。",
+      "overview": "`nature-paper2ppt` 从论文或阅读笔记制作含原图和讲者备注的中文演示文稿，也能修改已有幻灯片。先看论文类型如何影响叙事顺序，再看制作流程怎样保持图表和术语与原文一致。",
       "sections": [
         {
           "title": "区分新稿与改稿",
           "lineRange": [
             8,
-            23
+            22
           ],
-          "explanation": "已有演示文稿的局部修改会复用原有论文、素材与叙事。新稿读取 manifest 及常驻的九步流程、质量规则和共享术语清单。",
+          "explanation": "局部改稿时复用原论文、叙事、术语和素材，同时检查受影响的跨页引用。新建演示文稿时，先按 `manifest.yaml` 读取核心规则、九步工作流和共享术语清单。",
           "tourOrder": 8
         },
         {
-          "title": "选择汇报叙事",
+          "title": "按论文类型安排叙事",
           "lineRange": [
             24,
             39
           ],
-          "explanation": "路由把文章分为发现、方法、资源、临床、材料与综述六类。例如方法论文沿问题到解决方案展开，而资源论文沿构建到验证展开。",
+          "explanation": "`paper_type` 有六种选项，默认的 `discovery` 从科学问题讲到证据。方法论文沿问题和解决方案展开，资源论文则从构建过程讲到验证。确定类型后，只需读取该类型对应的结构说明。",
           "tourOrder": 8
         },
         {
-          "title": "交付并审查幻灯片",
+          "title": "制作幻灯片与备注",
           "lineRange": [
             41,
+            53
+          ],
+          "explanation": "制作时先确立论证主线，再结合工具、论文类型和九步工作流安排每一页。阅读论文时同步建立术语清单，使模型名、数据集、指标和缩写在幻灯片与讲者备注中保持一致。",
+          "tourOrder": 8
+        },
+        {
+          "title": "检查图件和成稿",
+          "lineRange": [
+            55,
             63
           ],
-          "explanation": "建稿时先确立论证主线，再依次应用工具链、文体片段、制作流程与质量规则。生成 PPTX 后调用 scripts/audit_pptx_quality.py，修复高严重性问题后重跑并记录最终报告。",
+          "explanation": "版式、原图提取和质量复查各有独立的参考指南。生成 PPTX 后，只要 `scripts/audit_pptx_quality.py` 可用就要执行检查。高严重性问题会阻止交付，修复后需重新检查并把结果写入 `output/qa_report.md`。",
           "tourOrder": 8
         }
       ]
@@ -2584,7 +2838,7 @@
       "sections": []
     },
     "skills/nature-paper2ppt/scripts/audit_pptx_quality.py": {
-      "overview": "读取 PPTX XML，检查文字密度、对象越界、图片裁剪及对齐，按严重程度输出 Markdown 质检报告。",
+      "overview": "读取 PPTX 中的幻灯片 XML，检查文字密度、对象及连接符越界、图片裁剪和对象对齐。将组合变换映射至幻灯片坐标，按问题严重程度导出 Markdown 报告。",
       "sections": []
     },
     "skills/nature-paper2ppt/static/core/output-and-quality.md": {
@@ -2978,7 +3232,7 @@
             44,
             55
           ],
-          "explanation": "六步阅读流程先确定来源映射，再按输出约定交付读本。术语台账既进入 paper.md 又进入 source_map.json。缺页、低置信度截图等具体问题写进 translation_notes.md。",
+          "explanation": "完整读本按六步流程先建立原文位置映射，再依据输出规范核查文件。翻译时同步维护术语表，它会写入 `paper.md` 和 `source_map.json`。若缺页、缺图或裁图置信度低，保留读本草稿并在 `translation_notes.md` 标明问题。",
           "tourOrder": 3
         },
         {
@@ -3093,33 +3347,33 @@
       "sections": []
     },
     "skills/nature-response/SKILL.md": {
-      "overview": "返修流程站在作者一侧，把编辑决定和审稿意见映射到实际的手稿修改。它分别生成审稿人可见的答复，内部跟踪表保留全局进度。",
+      "overview": "`nature-response` 帮助作者从编辑来信和审稿意见出发，拟写、审查或修改逐点回复。内部跟踪表记录全局进度，每位审稿人收到的答复只包含适合向其披露的内容。",
       "sections": [
         {
-          "title": "确定处理范围",
+          "title": "确定返修范围",
           "lineRange": [
             16,
             41
           ],
-          "explanation": "新任务先载入立场和工作流，再识别写作、审查、修订等模式。完整回复包需要编辑决定，已有回复的一句局部改写可在决定类型未知时进行。",
+          "explanation": "先从编辑来信或任务背景中提取决定类型，不能根据意见数量或语气推断大修、小修。拟订整套返修策略时需要确认决定类型。只修改一句回复或检查现有答复时，可以把决定类型标为未知并继续。",
           "tourOrder": 7
         },
         {
-          "title": "从意见追到修改",
+          "title": "将答复对应到改稿",
           "lineRange": [
             43,
             54
           ],
-          "explanation": "从编辑信提取 E.1、R1.1 等编号，逐项记录行动和独立核实的状态。若需要改正文，再调用共享的正文取舍规则，把完整说明放进回复信，并为尚缺的材料留下作者待补标记。",
+          "explanation": "先用 `E.1`、`R1.1` 等编号区分编辑要求和审稿意见，再逐项记录应采取的行动并核实完成状态。每项声称已完成的修改都应指向稿件位置，待作者补充的内容标为 `AUTHOR_INPUT_NEEDED`。回复信里要完整回答问题，正文则只保留读者理解所需的改动。",
           "tourOrder": 7
         },
         {
-          "title": "对照三份材料",
+          "title": "复核三份材料",
           "lineRange": [
             56,
             60
           ],
-          "explanation": "按问题类型加载相应参考，并逐一对照回复信、净稿和标红稿。LaTeX 交付会实际调用 scripts/check_package_consistency.py，手稿有新编辑时需再次核验引文和位置。",
+          "explanation": "质量清单检查答复是否完整、诚实、语气恰当，一致性审计逐项对照回复信、净稿和标红稿。对 LaTeX 返修包，完整初稿形成后、每次改稿后以及交付前都要运行 `scripts/check_package_consistency.py`。这能及时发现手稿修改后失效的逐字引文和页码。",
           "tourOrder": 7
         }
       ]
@@ -3277,42 +3531,42 @@
       "sections": []
     },
     "skills/nature-reviewer/SKILL.md": {
-      "overview": "该技能从审稿人的视角评估尚未投稿的论文或片段。三份报告分别保留评审人的依据，后续综合才能显示哪些问题真正获得了独立关注。",
+      "overview": "`nature-reviewer` 从审稿人视角评估投稿前的论文或片段，默认生成三份相互独立的报告，再汇总共识与分歧。读报告时，可以沿问题编号找到原文主张和证据，再核对哪些发现来自单独的编辑审计。",
       "sections": [
         {
-          "title": "建立审稿边界",
+          "title": "确定评审边界",
           "lineRange": [
             14,
             51
           ],
-          "explanation": "各审稿人获得同一份不可变资料包和预先设定的关注重点。只有部分稿件时，评审必须标明可评范围，并将有疑问的主张定位到可核验的证据。",
+          "explanation": "每位审稿人只接收相同的稿件资料、期刊标准和自己的评审重点。评审要在隔离环境中进行，无法保证相互独立时须说明限制。若只收到摘要或图注，就要列明可评范围与缺失材料。",
           "tourOrder": 7
         },
         {
-          "title": "冻结报告再综合",
+          "title": "区分共识与审计",
           "lineRange": [
             53,
-            67
+            64
           ],
-          "explanation": "流程让审稿人分别建立自己的问题记录并冻结报告，然后单独审计数字、图表和来源。这样的顺序保留各自原始判断，也让后续新增的编辑审计发现有清楚的出处。",
+          "explanation": "各位审稿人独立记录问题，报告定稿后才开始交叉比较。至少两份报告独立指出同一问题，汇总时才能将其列为共识。另行检查数字、图表和来源时发现的问题单列，保留每份原报告的判断。",
           "tourOrder": 7
         },
         {
-          "title": "阅读评审交付物",
+          "title": "追踪一条评审意见",
           "lineRange": [
-            68,
+            66,
             126
           ],
-          "explanation": "主要意见包含主张指针、证据指针、影响和解决标准，次要意见列出受影响元素与所需改动。三人报告之后另列共识、差异、审计发现和无法评估的主张。",
+          "explanation": "以 `R1-M1` 为例，读者可从主张和证据的位置查到问题所在，再看其影响及解决标准。`Blocking` 字段说明该问题是否妨碍核心论点成立。三份报告之后，汇总表另列共同发现、判断分歧、审计结果和无法评估的主张。",
           "tourOrder": 7
         },
         {
-          "title": "查证评审标准",
+          "title": "核对问题依据",
           "lineRange": [
             128,
             173
           ],
-          "explanation": "结尾列出的参考资料可解释角色边界、技术问题分类与不同学科的附加检查。正式编辑标准、作者提供的事实和本地实施规则具有不同的权威层级。",
+          "explanation": "发现可疑数字时，要取得算术证明或原始数据才能认定有误。末尾的资料表列出各项检查的依据，来源顺序从本地收录的编辑标准、作者提供的稿件事实，到具体实施规则和学科检查指南。",
           "tourOrder": 7
         }
       ]
@@ -3510,42 +3764,60 @@
       "sections": []
     },
     "skills/nature-shared/core/nature-results-discussion.md": {
-      "overview": "这份跨技能参考从论文语料提炼结果和讨论的组织方式。它给出实际的取舍标准，帮助作者判断一项分析新增了什么推论、应在哪个章节解释。",
+      "overview": "这份共享指南用 Nature 和 Nature Machine Intelligence 的论文示例说明结果与讨论的分工。结果部分给出实验直接支持的判断，讨论部分再综合多项发现，说明它们与既有研究的关系及适用范围。采用这些写作经验时，目标期刊现行要求与论文的实际证据优先。",
       "sections": [
         {
-          "title": "辨认局部推论",
+          "title": "用结果引出问题",
           "lineRange": [
             25,
             57
           ],
-          "explanation": "结果段可以用紧邻的数据回答本小节的问题。把这些局部结论连起来看，下一节应增加一个能由新证据支持的判断。",
+          "explanation": "每个结果小节回答一个科学问题，并给出一项新主张。可以先描述现象，再追查来源或检验必要条件，让上一节留下的问题引出下一项实验。相邻小节即使用了同一批数据，只要得出的推论有实质区别，就有理由分别保留。",
           "tourOrder": 6
         },
         {
-          "title": "选择证据结构",
+          "title": "选择证据顺序",
           "lineRange": [
             59,
-            124
+            101
           ],
-          "explanation": "当实验结果改变下一步检验时，可采用发现循环。一项能力经多种条件验证和多个逐级增强的能力主张，各自适合不同的章节结构。",
+          "explanation": "如果前一次实验会改变下一步检验，就保留那些推动假设修正的关键实验。若论文的核心是一项能力，可把偏差、安全性和适用条件放在一起验证。若要展示逐级增强的能力，每一级都要靠新证据支持更强的判断。",
           "tourOrder": 6
         },
         {
-          "title": "确定解释边界",
+          "title": "检查新增推论",
           "lineRange": [
-            125,
+            103,
+            137
+          ],
+          "explanation": "两个小节都只能得出“加入 X 有帮助”时，可以合并或压缩重复比较。若打乱特定对应关系后效果消失，后一个实验就能进一步检验这种对应关系是否必要。对机制的解释还要考虑实验设计、对照和其他可能原因。",
+          "tourOrder": 6
+        },
+        {
+          "title": "界定局部解释",
+          "lineRange": [
+            139,
             171
           ],
-          "explanation": "诊断性实验和失败样本能指出主张的适用条件。局部解释留在结果段时，读者应能在本小节看到对应证据、不确定性和替代解释。",
+          "explanation": "影响结论的失败样本和适用条件应写入正文，仅用于确认结论在另一个随机种子下仍然成立的检查可以放进补充材料。把解释留在结果段时，要能在当前小节找到相应证据，并说明不确定性和其他可能解释。需要综合多项研究的推断可留给讨论展开。",
           "tourOrder": 6
         },
         {
-          "title": "综合与复查",
+          "title": "综合多项发现",
           "lineRange": [
             173,
+            195
+          ],
+          "explanation": "讨论开头可以用一句话概括核心发现，再解释多项结果合起来说明什么。接下来联系已有理论、说明意义和局限，避免把整组比较、效应量和检验过程重写一遍。",
+          "tourOrder": 6
+        },
+        {
+          "title": "复核章节取舍",
+          "lineRange": [
+            197,
             215
           ],
-          "explanation": "讨论由中心发现转向跨结果综合、既有研究及局限。末尾用科学问题、新主张、决定性证据和推论增益等字段检查重复，帮助判断哪些段落可合并。",
+          "explanation": "表中的 `Inference gain` 要求作者设想删去一个小节后会失去哪条独立推论。把相邻小节的答案放在一起，能找出适合合并的重复论证。复查讨论时，再逐条核对重提某项发现能否帮助综合、比较、限定或延伸结论。",
           "tourOrder": 6
         }
       ]
@@ -3655,15 +3927,15 @@
       "sections": []
     },
     "skills/nature-statistics/SKILL.md": {
-      "overview": "这份统计报告规范要求先确认实验设计和独立单位，再解释数字。遮阴案例可以用来练习其中的一项判断：知道处理组有多少样地，与知道每块样地属于哪个区组，是两条不同的设计信息。",
+      "overview": "这份统计报告规范要求先确认实验设计和独立单位，再解释统计结果。对照遮阴试验时，可以分别核对每个处理有多少个独立样地，以及能否确定每个样地所属的区组。",
       "sections": [
         {
-          "title": "找到独立分析单位",
+          "title": "找到独立实验单位",
           "lineRange": [
             8,
             31
           ],
-          "explanation": "先回答测量了什么、以什么单位分析、准备推断什么。技术重复或多个视野可能来自同一实验单位，遇到无法从稿件确定的层级时要留下待作者确认项。",
+          "explanation": "先分清测量对象、分析单位和推断目标。默认用独立实验单位计算 `n`，同一单位的多个视野或重复读数可能只提供了技术重复。材料不足时，要把无法确定的设计信息列入 `AUTHOR_INPUT_NEEDED`。",
           "tourOrder": 4
         },
         {
@@ -3736,15 +4008,15 @@
       "sections": []
     },
     "skills/nature-writing/SKILL.md": {
-      "overview": "这是从证据起草论文和首次投稿材料的入口。读者可以从给定的图表、主张和目标期刊出发，追踪为什么任务会用到某一份章节规则。",
+      "overview": "`nature-writing` 根据作者给出的主张、图表和实验记录起草或重组论文，也处理首次投稿材料。沿着写作入口和清单，可以查到起草结果与讨论时分别需要哪些章节规则和共享指南。",
       "sections": [
         {
-          "title": "选取任务规则",
+          "title": "选取写作规则",
           "lineRange": [
-            12,
-            39
+            8,
+            38
           ],
-          "explanation": "入口先读 manifest 和常驻资料，再识别任务、论文类型、章节、语言与期刊。章节允许命中多个值，因此同时重构结果和讨论时可以加载两份章节说明。",
+          "explanation": "新任务先读 `manifest.yaml` 和常驻资料，再按任务、论文类型、章节、语言和期刊选择文件。重写结果和讨论可以同时选择两个章节，准备首次投稿材料则跳过章节选择。后续修改沿用已有选择，范围变化时再补充资料。",
           "tourOrder": 6
         },
         {
@@ -3757,21 +4029,21 @@
           "tourOrder": 6
         },
         {
-          "title": "调用共享指南",
+          "title": "查阅共享指南",
           "lineRange": [
             60,
             85
           ],
-          "explanation": "在 Nature Portfolio 稿件中，结果和讨论会加载共享的语料指南，引言和摘要各有独立路径。所有讨论写作还会读取论证与措辞指南，目标期刊的现行规则优先于这些经验。",
+          "explanation": "为 Nature Portfolio 期刊起草结果或讨论时，入口指向 `nature-results-discussion.md`。任何期刊的讨论部分还要查阅 `discussion-argument-language.md`，用证据强度决定措辞。期刊现行要求优先于语料经验，缺少关键证据时要留出占位并列明缺项。",
           "tourOrder": 6
         },
         {
-          "title": "分派相关任务",
+          "title": "查找专项资料",
           "lineRange": [
             87,
             125
           ],
-          "explanation": "按需参考表把具体问题指向实例、投稿要求或研究合规资料。初投稿文件由写作流程处理，收到编辑决定后的答复、图形摘要和预投稿模拟审稿分别有明确的技能入口。",
+          "explanation": "按需参考表将段落衔接、实例、期刊格式和研究合规等问题分别指向专门资料。准备首次投稿材料时可查阅 `references/submission-package.md`。编辑决定后的答复交给 `nature-response`，投稿前模拟评审交给 `nature-reviewer`。",
           "tourOrder": 6
         }
       ]
@@ -3781,15 +4053,15 @@
       "sections": []
     },
     "skills/nature-writing/manifest.yaml": {
-      "overview": "这份清单把写作入口的判断落实为文件路径。读者可以用“中文笔记起草讨论”一类任务，逐项查出应组合使用的材料。",
+      "overview": "写作入口用这份清单把五个选择维度对应到具体文件。以“根据中文实验记录为 Nature Machine Intelligence 起草讨论”为例，可以依次核对通用资料、章节与语言规则、期刊要求和按需参考资料。",
       "sections": [
         {
-          "title": "识别常驻材料",
+          "title": "定位常驻资料",
           "lineRange": [
             8,
             17
           ],
-          "explanation": "always_load 列出读者阅读顺序、论文分类、伦理和术语清单四份跨技能资料。写作技能自己的立场、工作流和交付格式也在此加载。",
+          "explanation": "`always_load` 先列出四份共享资料，涵盖读者阅读流程、论文分类、伦理和术语。路径中的 `../nature-shared/` 指向同级共享目录，后面三条 `static/core/` 路径指向写作技能自己的立场、工作流和交付格式。",
           "tourOrder": 6
         },
         {
@@ -3798,25 +4070,25 @@
             19,
             47
           ],
-          "explanation": "任务先分为手稿和首次投稿包，再从五种论文体裁中选择合适结构。两个维度均为单选，缺省分别采用 manuscript 和 research。",
+          "explanation": "`detect` 说明如何判断当前任务，`values` 将每个选项对应到一份文件。任务和论文体裁各选一项，默认值分别为 `manuscript` 和 `research`。若作者要准备首投附信，就把任务改为 `submission-package`。",
           "tourOrder": 6
         },
         {
-          "title": "组合章节语言期刊",
+          "title": "组合章节、语言和期刊",
           "lineRange": [
             49,
             92
           ],
-          "explanation": "章节可多选，语言和期刊各取一个值。目标为 Nature Machine Intelligence 时可以沿 nat-mach-intell 的路径直接找到专门的起草规则。",
+          "explanation": "章节允许多选，语言和期刊各选一项。中文实验记录对应 `zh-to-en`，起草讨论选 `discussion`，目标期刊 Nature Machine Intelligence 对应 `nat-mach-intell`。这三个值各自指向独立的写作规则。",
           "tourOrder": 6
         },
         {
-          "title": "按条件查参考资料",
+          "title": "匹配补充资料",
           "lineRange": [
             94,
             139
           ],
-          "explanation": "每个 condition 都与一个可解析的相对路径配对。目标期刊的结果与讨论稿会命中共享语料指南，而首投文件、合规材料和示例库各有自己的加载条件。",
+          "explanation": "`on_demand` 用成对的 `condition` 和 `path` 描述何时查阅哪份资料。为 Nature Machine Intelligence 起草讨论时，同时符合结果与讨论语料指南、讨论论证与措辞指南的条件。要核对具体字数或图表限制时，还可沿 `journal-formats` 路径找到该刊要求。",
           "tourOrder": 6
         }
       ]
@@ -3954,7 +4226,7 @@
       "sections": []
     },
     "skills/nature-writing/references/experiments.md": {
-      "overview": "按主张规划对照、消融、图表与解释，使每项实验回答具体问题并说明证据限度。",
+      "overview": "围绕论文主张组织对照、消融与实验解释。用具有共同有效样本的比较说明误差方向、配对分母和超时对结论的限制。",
       "sections": []
     },
     "skills/nature-writing/references/introduction.md": {
@@ -4062,7 +4334,7 @@
       "sections": []
     },
     "skills/nature-writing/static/fragments/section/experiments.md": {
-      "overview": "以主张带出各项实验，按现象确认、压力测试、排除替代解释和适用范围组织结果。",
+      "overview": "按现象、压力测试、替代解释与适用范围串联实验段落，报告成对比较的样本范围、差异方向和缺失条件。",
       "sections": []
     },
     "skills/nature-writing/static/fragments/section/intro.md": {
@@ -4090,19 +4362,19 @@
       "sections": []
     },
     "skills/nature-writing/templates/submission/declarations-and-reviewers.tex": {
-      "overview": "收集投稿声明与候选审稿人信息的 LaTeX 表格，为需作者确认的事实保留占位。",
+      "overview": "用 LaTeX 整理原创性、作者声明和候选审稿人信息，为待作者确认的内容保留占位符。",
       "sections": []
     },
     "skills/nature-writing/templates/submission/highlights-and-summary.tex": {
-      "overview": "为首投研究亮点和编辑摘要提供可填写的 LaTeX 模板，并提示核对期刊条目和字符限制。",
+      "overview": "将研究亮点与编辑摘要分别组织为 LaTeX 投稿材料，并提醒作者检查目标期刊的条数和字符限制。",
       "sections": []
     },
     "skills/nature-writing/templates/submission/initial-cover-letter.tex": {
-      "overview": "为首次投稿准备可编辑的 LaTeX 编辑附信，预留稿件信息、贡献和作者确认内容。",
+      "overview": "首次投稿的 LaTeX 附信模板，预留题名、贡献和通讯作者签名等需要作者确认的字段。",
       "sections": []
     },
     "skills/nature-writing/templates/submission/title-page.tex": {
-      "overview": "排版作者、单位、通讯信息等标题页内容，并提醒按投稿匿名要求单独整理。",
+      "overview": "用 LaTeX 排版作者、单位、通讯信息和声明，提醒双匿名送审时将标题页与正文分开提交。",
       "sections": []
     },
     "skills/nature-writing/tests/scoped-drafting.md": {
